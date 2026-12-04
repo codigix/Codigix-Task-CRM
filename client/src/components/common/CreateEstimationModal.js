@@ -473,7 +473,7 @@ const CreateEstimationModal = ({ isOpen, onClose, onSubmit, initialData }) => {
           {/* ================= SECTION 1: BASIC INFORMATION ================= */}
           <div className="bg-white rounded p-4 sm:p-5 border border-slate-200 shadow-sm">
             <div className="flex items-center gap-2 mb-4 pb-2 border-b border-slate-100">
-              <div className="w-7 h-7 rounded bg-blue-50 text-blue-600 flex items-center justify-center  text-xs">1</div>
+              <div className="w-7 h-7 rounded  text-blue-600 flex items-center justify-center  text-xs">1</div>
               <h3 className=" text-slate-900 text-sm sm:text-base">Basic Information</h3>
             </div>
 
@@ -561,7 +561,7 @@ const CreateEstimationModal = ({ isOpen, onClose, onSubmit, initialData }) => {
           <div className="bg-white rounded p-4 sm:p-5 border border-slate-200 shadow-sm">
             <div className="flex items-center justify-between mb-4 pb-2 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded bg-blue-50 text-blue-600 flex items-center justify-center  text-xs">2</div>
+                <div className="w-7 h-7 rounded  text-blue-600 flex items-center justify-center  text-xs">2</div>
                 <div>
                   <h3 className=" text-slate-900 text-sm sm:text-base">Related Information</h3>
                   <p className="text-[11px] text-slate-500">Primary link is Client + Lead (usually created during Lead Follow-up).</p>
@@ -652,7 +652,7 @@ const CreateEstimationModal = ({ isOpen, onClose, onSubmit, initialData }) => {
           <div className="bg-white rounded p-4 sm:p-5 border border-slate-200 shadow-sm">
             <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded bg-blue-50 text-blue-600 flex items-center justify-center  text-xs">3</div>
+                <div className="w-7 h-7 rounded  text-blue-600 flex items-center justify-center  text-xs">3</div>
                 <h3 className=" text-slate-900 text-sm sm:text-base">Client Requirement Summary</h3>
               </div>
               <span className="text-[11px] text-slate-400">Internal scope description</span>
@@ -671,7 +671,7 @@ const CreateEstimationModal = ({ isOpen, onClose, onSubmit, initialData }) => {
           <div className="bg-white rounded p-4 sm:p-5 border border-slate-200 shadow-sm">
             <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded bg-blue-50 text-blue-600 flex items-center justify-center  text-xs">4</div>
+                <div className="w-7 h-7 rounded  text-blue-600 flex items-center justify-center  text-xs">4</div>
                 <div>
                   <h3 className=" text-slate-900 text-sm sm:text-base">Work / Task Estimation</h3>
                   <p className="text-[11px] text-slate-500">Calculate resource effort and labor costs by module or task.</p>
@@ -789,7 +789,7 @@ const CreateEstimationModal = ({ isOpen, onClose, onSubmit, initialData }) => {
           <div className="bg-white rounded p-4 sm:p-5 border border-slate-200 shadow-sm">
             <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded bg-blue-50 text-blue-600 flex items-center justify-center  text-xs">5</div>
+                <div className="w-7 h-7 rounded  text-blue-600 flex items-center justify-center  text-xs">5</div>
                 <div>
                   <h3 className=" text-slate-900 text-sm sm:text-base">Additional / External Costs</h3>
                   <p className="text-[11px] text-slate-500">Servers, APIs, domain, licenses, and external expenses.</p>
@@ -887,7 +887,7 @@ const CreateEstimationModal = ({ isOpen, onClose, onSubmit, initialData }) => {
               <div>
                 <div className="flex items-center justify-between mb-4 pb-2 border-b border-slate-700/60">
                   <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded bg-blue-500/20 text-blue-400 flex items-center justify-center  text-xs">6</div>
+                    <div className="w-7 h-7 rounded 0/20 text-blue-400 flex items-center justify-center  text-xs">6</div>
                     <h3 className=" text-white text-sm sm:text-base">Cost Summary</h3>
                   </div>
                   <span className="text-[10px]  px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1">
@@ -936,7 +936,7 @@ const CreateEstimationModal = ({ isOpen, onClose, onSubmit, initialData }) => {
               <div>
                 <div className="flex items-center justify-between mb-4 pb-2 border-b border-slate-100">
                   <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded bg-emerald-50 text-emerald-600 flex items-center justify-center  text-xs">7</div>
+                    <div className="w-7 h-7 rounded  text-emerald-600 flex items-center justify-center  text-xs">7</div>
                     <div>
                       <h3 className=" text-slate-900 text-sm sm:text-base">Pricing & Profit Strategy</h3>
                       <p className="text-[11px] text-slate-500">Internal pricing model (strictly confidential).</p>
@@ -980,7 +980,7 @@ const CreateEstimationModal = ({ isOpen, onClose, onSubmit, initialData }) => {
 
                   <div className="col-span-2 sm:col-span-1">
                     <label className="block text-[11px]  text-slate-600 mb-1">Expected Profit</label>
-                    <div className="px-2.5 py-1.5 bg-emerald-50 border border-emerald-200 rounded text-xs  text-emerald-800">
+                    <div className="px-2.5 py-1.5  border border-emerald-200 rounded text-xs  text-emerald-800">
                       ₹{expectedProfit.toLocaleString('en-IN')}
                     </div>
                   </div>
@@ -1024,7 +1024,7 @@ const CreateEstimationModal = ({ isOpen, onClose, onSubmit, initialData }) => {
           <div className="bg-white rounded p-4 sm:p-5 border border-slate-200 shadow-sm">
             <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded bg-blue-50 text-blue-600 flex items-center justify-center  text-xs">8</div>
+                <div className="w-7 h-7 rounded  text-blue-600 flex items-center justify-center  text-xs">8</div>
                 <div>
                   <h3 className=" text-slate-900 text-sm sm:text-base">Timeline Estimation</h3>
                   <p className="text-[11px] text-slate-500">Estimated delivery schedule broken down into project phases.</p>
@@ -1137,7 +1137,7 @@ const CreateEstimationModal = ({ isOpen, onClose, onSubmit, initialData }) => {
             {/* SECTION 9: ASSUMPTIONS */}
             <div className="bg-white rounded p-4 sm:p-5 border border-slate-200 shadow-sm">
               <div className="flex items-center gap-2 mb-3 pb-2 border-b border-slate-100">
-                <div className="w-7 h-7 rounded bg-blue-50 text-blue-600 flex items-center justify-center  text-xs">9</div>
+                <div className="w-7 h-7 rounded  text-blue-600 flex items-center justify-center  text-xs">9</div>
                 <div>
                   <h3 className=" text-slate-900 text-sm">Assumptions</h3>
                   <p className="text-[10px] text-slate-500">Document assumptions made while preparing this estimation.</p>
@@ -1201,7 +1201,7 @@ const CreateEstimationModal = ({ isOpen, onClose, onSubmit, initialData }) => {
         {/* ================= MODAL FOOTER & ACTIONS ================= */}
         <div className="p-3 sm:p-4 border-t border-slate-200 bg-white sticky bottom-0 z-20 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs text-slate-500">
-            <span className="inline-block w-2 h-2 rounded bg-emerald-500"></span>
+            <span className="inline-block w-2 h-2 rounded 0"></span>
             <span>Total Rec. Price: <strong className="text-slate-900 ">₹{recommendedSellingPrice.toLocaleString('en-IN')}</strong></span>
             <span className="text-slate-300">|</span>
             <span>Est. Cost: <strong className="text-slate-700">₹{totalInternalCost.toLocaleString('en-IN')}</strong></span>

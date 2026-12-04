@@ -521,12 +521,12 @@ const ProjectDetailsPage = () => {
                     ))}
                   </div>
                 ) : (project.service_name || '-')],
-                ['Assigned Team', (project.team_name || assignedTeamName) ? <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded  border border-emerald-100 text-[10px]">{project.team_name || assignedTeamName}</span> : 'No team assigned'],
+                ['Assigned Team', (project.team_name || assignedTeamName) ? <span className="px-2 py-0.5  text-emerald-700 rounded  border border-emerald-100 text-[10px]">{project.team_name || assignedTeamName}</span> : 'No team assigned'],
                 ['Project Manager', `${project.manager_first_name || ''} ${project.manager_last_name || ''}`.trim() || 'Unassigned'],
                 ['Priority', <span className="text-red-500 bg-red-50 px-1.5 py-0.5 rounded text-[9px] font-medium border border-red-200">{project.priority || '-'}</span>],
                 ['Start Date', formatDate(project.start_date)],
                 ['End Date', formatDate(project.due_date || project.end_date)],
-                ['Status', <span className="text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded text-[9px] font-medium border border-blue-200">{project.status || '-'}</span>],
+                ['Status', <span className="text-blue-600  px-1.5 py-0.5 rounded text-[9px] font-medium border border-blue-200">{project.status || '-'}</span>],
                 ['Progress',
                   <div className="flex items-center gap-2 w-full">
                     <div className="flex-1 h-1 bg-gray-100 rounded"><div className="h-full bg-red-600 rounded" style={{ width: `${progress}%` }}></div></div>
@@ -552,7 +552,7 @@ const ProjectDetailsPage = () => {
             {(project?.team_name || assignedTeamName) ? (
               <div className="space-y-4">
                 <div>
-                  <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded  border border-emerald-100 text-[10px]">
+                  <span className="px-2 py-0.5  text-emerald-700 rounded  border border-emerald-100 text-[10px]">
                     {project?.team_name || assignedTeamName}
                   </span>
                 </div>
@@ -584,7 +584,7 @@ const ProjectDetailsPage = () => {
                           {m.avatar ? (
                             <img src={m.avatar} alt="A" className="w-5 h-5 rounded object-cover" />
                           ) : (
-                            <div className="w-5 h-5 bg-blue-50 text-blue-600 rounded flex items-center justify-center text-[9px] ">
+                            <div className="w-5 h-5  text-blue-600 rounded flex items-center justify-center text-[9px] ">
                               {m.first_name ? m.first_name[0].toUpperCase() : 'U'}
                             </div>
                           )}
@@ -714,12 +714,12 @@ const ProjectDetailsPage = () => {
                 </div>
               </td>
               <td className="p-3">
-                <span className={`px-2 py-0.5 rounded text-[9px] font-medium border ${t.priority === 'High' ? 'text-red-500 bg-red-50 border-red-100' : t.priority === 'Medium' ? 'text-orange-500 bg-orange-50 border-orange-100' : 'text-blue-500 bg-blue-50 border-blue-100'}`}>
+                <span className={`px-2 py-0.5 rounded text-[9px] font-medium border ${t.priority === 'High' ? 'text-red-500 bg-red-50 border-red-100' : t.priority === 'Medium' ? 'text-orange-500 bg-orange-50 border-orange-100' : 'text-blue-500  border-blue-100'}`}>
                   {t.priority || 'Medium'}
                 </span>
               </td>
               <td className="p-3">
-                <span className={`px-2 py-0.5 rounded text-[9px] font-medium border ${t.status === 'Completed' || t.status === 'DONE' ? 'text-green-600 bg-green-50 border-green-200' : t.status === 'In Progress' || t.status === 'IN PROGRESS' ? 'text-blue-600 bg-blue-50 border-blue-200' : 'text-gray-500 bg-gray-100 border-gray-200'}`}>
+                <span className={`px-2 py-0.5 rounded text-[9px] font-medium border ${t.status === 'Completed' || t.status === 'DONE' ? 'text-green-600 bg-green-50 border-green-200' : t.status === 'In Progress' || t.status === 'IN PROGRESS' ? 'text-blue-600  border-blue-200' : 'text-gray-500 bg-gray-100 border-gray-200'}`}>
                   {t.status || 'To Do'}
                 </span>
               </td>
@@ -888,7 +888,7 @@ const ProjectDetailsPage = () => {
                     <td className="p-3 text-gray-500">{formatDate(m.due_date)}</td>
                     <td className="p-3">
                       <span className={`px-2 py-0.5 rounded text-[9px] font-medium border ${m.status === 'Completed' ? 'text-green-600 bg-green-50 border-green-200' :
-                        m.status === 'In Progress' ? 'text-blue-600 bg-blue-50 border-blue-200' :
+                        m.status === 'In Progress' ? 'text-blue-600  border-blue-200' :
                           m.status === 'On Hold' ? 'text-amber-600 bg-amber-50 border-amber-200' :
                             'text-gray-500 bg-gray-100 border-gray-200'
                         }`}>
@@ -955,7 +955,7 @@ const ProjectDetailsPage = () => {
                   <td className="p-3">{displayRole}</td>
                   <td className="p-3">{m.department || project.department_name || '-'}</td>
                   <td className="p-3 text-blue-600 hover:underline cursor-pointer">{m.email}</td>
-                  <td className="p-3"><span className="text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded text-[9px] font-medium border border-emerald-100">Active</span></td>
+                  <td className="p-3"><span className="text-emerald-600  px-2 py-0.5 rounded text-[9px] font-medium border border-emerald-100">Active</span></td>
                   <td className="p-3">
                     <div className="flex items-center gap-4">
                       <div className="flex items-center gap-2 flex-1">
@@ -1101,7 +1101,7 @@ const ProjectDetailsPage = () => {
         <div className="grid grid-cols-5 gap-4">
           {[
             { label: 'Estimated Hours', val: `${estimatedHours}h`, icon: <Clock size={16} />, color: 'text-gray-500 bg-gray-50' },
-            { label: 'Logged Hours', val: `${totalHoursLogged}h`, icon: <PlayCircle size={16} />, color: 'text-blue-500 bg-blue-50' },
+            { label: 'Logged Hours', val: `${totalHoursLogged}h`, icon: <PlayCircle size={16} />, color: 'text-blue-500 ' },
             { label: 'Remaining Hours', val: `${Math.max(0, estimatedHours - totalHoursLogged)}h`, icon: <Clock size={16} />, color: 'text-orange-500 bg-orange-50' },
             { label: 'Billable', val: `${totalHoursLogged}h`, icon: <DollarSign size={16} />, color: 'text-green-500 bg-green-50' },
             { label: 'Non-Billable', val: '0h', icon: <DollarSign size={16} />, color: 'text-red-500 bg-red-50' }
@@ -1162,7 +1162,7 @@ const ProjectDetailsPage = () => {
       <div className="relative border-l border-gray-200 ml-4 space-y-6 pb-4">
         {activityLogs.length > 0 ? activityLogs.map(a => (
           <div key={a.id} className="pl-6 relative">
-            <div className="w-3 h-3 bg-blue-500 rounded border-4 border-white absolute -left-1.5 top-1"></div>
+            <div className="w-3 h-3 0 rounded border-4 border-white absolute -left-1.5 top-1"></div>
             <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 mb-1">
               <span className="font-medium text-sm text-gray-900">{a.action}</span>
               <span className="text-xs text-gray-400">
@@ -1203,7 +1203,7 @@ const ProjectDetailsPage = () => {
                 <p className="text-xs text-gray-500 mt-0.5">{r.desc}</p>
               </div>
             </div>
-            <button className="text-xs font-medium text-blue-600 bg-blue-50 border border-blue-100 px-4 py-1.5 rounded hover:bg-blue-100 transition">
+            <button className="text-xs font-medium text-blue-600  border border-blue-100 px-4 py-1.5 rounded hover:bg-blue-100 transition">
               Generate
             </button>
           </div>
@@ -1308,7 +1308,7 @@ const ProjectDetailsPage = () => {
         <div>
           <div className="flex items-center gap-3 mb-1">
             <h1 className="text-2xl  text-gray-900">{project.name || project.title}</h1>
-            <span className="px-2 py-0.5 rounded text-xs font-medium text-blue-600 bg-blue-50 border border-blue-100">
+            <span className="px-2 py-0.5 rounded text-xs font-medium text-blue-600  border border-blue-100">
               {project.status || 'In Progress'}
             </span>
           </div>
@@ -1390,7 +1390,7 @@ const ProjectDetailsPage = () => {
 
               <div className="flex justify-between items-center text-xs">
                 <span className="text-gray-500">Status</span>
-                <span className="px-2 py-0.5 rounded text-xs font-medium text-blue-600 bg-blue-50 border border-blue-200">
+                <span className="px-2 py-0.5 rounded text-xs font-medium text-blue-600  border border-blue-200">
                   {project.status || 'In Progress'}
                 </span>
               </div>
@@ -1409,7 +1409,7 @@ const ProjectDetailsPage = () => {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
             <div className="bg-white rounded border border-gray-200 p-4  flex flex-col justify-between h-20">
               <div className="flex items-start justify-between">
-                <div className="w-8 h-8 rounded bg-blue-50 flex items-center justify-center text-blue-500"><CheckSquare size={16} /></div>
+                <div className="w-8 h-8 rounded  flex items-center justify-center text-blue-500"><CheckSquare size={16} /></div>
                 <div className="text-right">
                   <div className="text-xs text-gray-500 font-medium">Tasks</div>
                   <div className="text-lg  text-gray-900 leading-tight">{project.completed_tasks || 0} / {project.total_tasks || 0}</div>
@@ -1419,7 +1419,7 @@ const ProjectDetailsPage = () => {
 
             <div className="bg-white rounded border border-gray-200 p-4  flex flex-col justify-between h-20">
               <div className="flex items-start justify-between">
-                <div className="w-8 h-8 rounded bg-emerald-50 flex items-center justify-center text-emerald-500"><Flag size={16} /></div>
+                <div className="w-8 h-8 rounded  flex items-center justify-center text-emerald-500"><Flag size={16} /></div>
                 <div className="text-right">
                   <div className="text-xs text-gray-500 font-medium">Milestones</div>
                   <div className="text-lg  text-gray-900 leading-tight">{milestones.filter(m => m.status === 'Completed').length} / {milestones.length}</div>
@@ -1450,7 +1450,7 @@ const ProjectDetailsPage = () => {
             ) : (
               <div className="bg-white rounded border border-gray-200 p-4  flex flex-col justify-between h-20">
                 <div className="flex items-start justify-between">
-                  <div className="w-8 h-8 rounded bg-blue-50 flex items-center justify-center text-blue-500"><CheckSquare size={16} /></div>
+                  <div className="w-8 h-8 rounded  flex items-center justify-center text-blue-500"><CheckSquare size={16} /></div>
                   <div className="text-right">
                     <div className="text-xs text-gray-500 font-medium">Progress</div>
                     <div className="text-lg  text-gray-900 leading-tight">{progress}%</div>

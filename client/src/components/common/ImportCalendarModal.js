@@ -166,7 +166,7 @@ const ImportCalendarModal = ({ isOpen, department, sprints = [], defaultSprintId
             <button
               onClick={() => fileRef.current?.click()}
               disabled={isBusy}
-              className="w-full border-2 border-dashed border-gray-300 rounded py-12 flex flex-col items-center gap-2 hover:border-blue-400 hover:bg-blue-50/30 transition disabled:opacity-60"
+              className="w-full border-2 border-dashed border-gray-300 rounded py-12 flex flex-col items-center gap-2 hover:border-blue-400 hover:/30 transition disabled:opacity-60"
             >
               <UploadCloud size={30} className="text-gray-400" />
               <span className="text-[14px] font-medium text-gray-700">
@@ -192,7 +192,7 @@ const ImportCalendarModal = ({ isOpen, department, sprints = [], defaultSprintId
 
               {/* Sheet Selector Dropdown */}
               {availableSheets.length > 0 && (
-                <div className="flex flex-wrap items-center justify-between gap-3 mb-3 bg-blue-50/70 p-2.5 rounded border border-blue-200">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-3 /70 p-2.5 rounded border border-blue-200">
                   <div className="flex items-center gap-2 flex-1 min-w-[240px]">
                     <label className="text-[12px]  text-blue-950 whitespace-nowrap">
                       Client Worksheet:
@@ -270,7 +270,7 @@ const ImportCalendarModal = ({ isOpen, department, sprints = [], defaultSprintId
                       {preview.rows.map(r => {
                         const off = excluded.has(rowId(r));
                         return (
-                          <tr key={rowId(r)} className={off ? 'opacity-40' : 'hover:bg-blue-50/40'}>
+                          <tr key={rowId(r)} className={off ? 'opacity-40' : 'hover:/40'}>
                             <td className="p-2 text-center">
                               <input type="checkbox" checked={!off} onChange={() => toggleRow(r)} className="cursor-pointer" />
                             </td>

@@ -753,7 +753,7 @@ const AddCompanyPage = () => {
                   </label>
                   <div className="flex flex-wrap gap-2 p-3 border border-[#E5E7EB] rounded  bg-white min-h-[40px]">
                     {selectedContacts.map((contact) => (
-                      <span key={contact.id} className="bg-blue-50 text-blue-700 px-3 py-1 rounded text-xs  flex items-center gap-2 border border-blue-200">
+                      <span key={contact.id} className=" text-blue-700 px-3 py-1 rounded text-xs  flex items-center gap-2 border border-blue-200">
                         <span className="w-5 h-5 rounded bg-blue-200 flex items-center justify-center text-xs">👤</span>
                         {contact.first_name} {contact.last_name}
                         <button

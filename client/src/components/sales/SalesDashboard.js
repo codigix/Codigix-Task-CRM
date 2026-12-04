@@ -311,7 +311,7 @@ const SalesDashboard = () => {
                 <span className="text-sm  text-slate-800">68%</span>
               </div>
               <div className="w-full h-2 bg-slate-100 rounded overflow-hidden">
-                <div className="h-full bg-emerald-400 rounded w-[68%] group-hover:bg-emerald-500 transition-colors" />
+                <div className="h-full bg-emerald-400 rounded w-[68%] group-hover:0 transition-colors" />
               </div>
             </div>
 
@@ -365,7 +365,7 @@ const SalesDashboard = () => {
               </div>
             </div>
 
-            <div className="flex items-start gap-3 p-3 bg-emerald-50 rounded border border-emerald-100/50 hover:bg-emerald-100/50 transition-colors cursor-pointer">
+            <div className="flex items-start gap-3 p-3  rounded border border-emerald-100/50 hover:bg-emerald-100/50 transition-colors cursor-pointer">
               <Target size={16} className="text-emerald-500 mt-0.5 shrink-0" />
               <div>
                 <p className="text-sm font-medium text-emerald-900">Hot Lead Assigned</p>

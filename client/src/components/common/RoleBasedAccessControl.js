@@ -257,7 +257,7 @@ const RoleBasedAccessControl = () => {
                   key={role.id}
                   onClick={() => setSelectedRole(role.id)}
                   className={`p-3 cursor-pointer transition-colors ${selectedRole === role.id
-                    ? 'bg-blue-50 border-l-4 border-red-600 '
+                    ? ' border-l-4 border-red-600 '
                     : 'hover:bg-gray-50'
                     }`}
                 >
@@ -385,7 +385,7 @@ const RoleBasedAccessControl = () => {
 
       {/* Access Control Legend */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-blue-50 rounded p-2   border border-blue-200">
+        <div className=" rounded p-2   border border-blue-200">
           <h3 className=" text-blue-900 mb-2">📋 Available Modules</h3>
           <div className="text-sm text-blue-800 space-y-1">
             {modules.map(module => (

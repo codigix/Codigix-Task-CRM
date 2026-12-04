@@ -41,7 +41,7 @@ const CompanyLogo = ({ name, color }) => (
 const Tag = ({ text }) => {
   const tagColors = {
     Active: 'bg-green-50 text-green-700 border-green-200',
-    Prospect: 'bg-blue-50 text-blue-700 border-blue-200',
+    Prospect: ' text-blue-700 border-blue-200',
     Inactive: 'bg-red-50 text-red-700 border-red-200',
   };
   const classes = tagColors[text] || 'bg-gray-50 text-gray-700 border-gray-200';
@@ -52,7 +52,7 @@ const StatusPill = ({ status }) => {
   const map = {
     Active: 'bg-green-500 text-white',
     Inactive: 'bg-red-500 text-white',
-    Prospect: 'bg-blue-500 text-white',
+    Prospect: '0 text-white',
   };
   return (
     <span className={`text-xs  p-1  rounded ${map[status] || 'bg-gray-500 text-white'}`}>

@@ -247,7 +247,7 @@ const EmployeeDailyAllocation = () => {
 
       {/* Team Insights */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-blue-50 rounded p-2   border border-blue-200">
+        <div className=" rounded p-2   border border-blue-200">
           <h3 className=" text-blue-900 mb-2">💡 Allocation Tips</h3>
           <ul className="text-sm text-blue-800 space-y-1">
             <li>✓ Recommended daily workload: 6-8 hours per employee</li>

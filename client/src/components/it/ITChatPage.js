@@ -65,7 +65,7 @@ const Avatar = ({ name, id, src, size = 'w-8 h-8', text = 'text-[11px]', online 
     {src
       ? <img src={toAbsoluteFileUrl(src)} alt={name} className={`${size} rounded object-cover`} />
       : <span className={`${size} ${text} rounded ${toneFor(id)} text-white font-semibold flex items-center justify-center`}>{initials(name)}</span>}
-    {online !== undefined && <span className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded border-2 border-white ${online ? 'bg-emerald-500' : 'bg-gray-300'}`} />}
+    {online !== undefined && <span className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded border-2 border-white ${online ? '0' : 'bg-gray-300'}`} />}
   </span>
 );
 
@@ -94,7 +94,7 @@ function RichText({ text, names, meName, onTicket }) {
         if (match) {
           const rest = tok.slice(1 + match.length);
           const mine = meName && match.toLowerCase() === meName.toLowerCase();
-          out.push(<span key={`${keyBase}-${k++}`} className={`px-0.5 rounded font-medium ${mine ? 'bg-amber-100 text-amber-900' : 'bg-blue-50 text-blue-700'}`}>@{tok.slice(1, 1 + match.length)}</span>);
+          out.push(<span key={`${keyBase}-${k++}`} className={`px-0.5 rounded font-medium ${mine ? 'bg-amber-100 text-amber-900' : ' text-blue-700'}`}>@{tok.slice(1, 1 + match.length)}</span>);
           if (rest) out.push(rest);
         } else out.push(tok);
       } else if (m[4]) out.push(<strong key={`${keyBase}-${k++}`}>{tok.slice(2, -2)}</strong>);
@@ -133,7 +133,7 @@ const Attachments = ({ items }) => {
       {files.map((a, i) => (
         <a key={i} href={toAbsoluteFileUrl(a.url)} target="_blank" rel="noopener noreferrer" download={a.name}
           className="flex items-center gap-2.5 max-w-sm p-2 rounded border border-gray-200 bg-white hover:bg-gray-50">
-          <span className="w-9 h-9 rounded bg-blue-50 text-blue-600 flex items-center justify-center shrink-0"><FileText size={17} /></span>
+          <span className="w-9 h-9 rounded  text-blue-600 flex items-center justify-center shrink-0"><FileText size={17} /></span>
           <span className="min-w-0 flex-1">
             <span className="block text-[13px] text-gray-900 truncate">{a.name}</span>
             <span className="block text-[11px] text-gray-500">{a.size ? formatFileSize(a.size) : 'File'}</span>
@@ -356,7 +356,7 @@ function RoomDetails({ room, me, people, pinned, onClose, onChanged, onJump, onL
           <div className="space-y-2">
             {files.map((f, i) => (
               <a key={i} href={toAbsoluteFileUrl(f.url)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 p-2 rounded border border-gray-200 hover:bg-gray-50">
-                {f.isImage ? <img src={toAbsoluteFileUrl(f.url)} alt={f.name} className="w-10 h-10 rounded object-cover" loading="lazy" /> : <span className="w-10 h-10 rounded bg-blue-50 text-blue-600 flex items-center justify-center"><FileText size={16} /></span>}
+                {f.isImage ? <img src={toAbsoluteFileUrl(f.url)} alt={f.name} className="w-10 h-10 rounded object-cover" loading="lazy" /> : <span className="w-10 h-10 rounded  text-blue-600 flex items-center justify-center"><FileText size={16} /></span>}
                 <span className="min-w-0 flex-1"><span className="block text-[12px] text-gray-900 truncate">{f.name}</span><span className="block text-[11px] text-gray-500">{f.sender} · {shortWhen(f.at)}</span></span>
               </a>
             ))}
@@ -779,7 +779,7 @@ export default function ITChatPage() {
   const newPeople = term ? people.filter(p => p.id !== me?.id && !dmIds.has(p.id) && `${p.name} ${p.email} ${p.department}`.toLowerCase().includes(term)).slice(0, 8) : [];
 
   const RoomRow = ({ r }) => (
-    <button onClick={() => setActiveId(r.id)} className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded text-left cursor-pointer ${activeId === r.id ? 'bg-blue-50' : 'hover:bg-gray-50'}`}>
+    <button onClick={() => setActiveId(r.id)} className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded text-left cursor-pointer ${activeId === r.id ? '' : 'hover:bg-gray-50'}`}>
       <RoomIcon room={r} />
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-1">
@@ -898,10 +898,10 @@ export default function ITChatPage() {
                 </div>
               </button>
               <div className="ml-auto flex items-center gap-0.5">
-                <button onClick={() => { setSearchOpen(s => !s); setSearchTerm(''); setSearchResults(null); }} className={`p-2 rounded cursor-pointer ${searchOpen ? 'bg-blue-50 text-blue-700' : 'text-gray-500 hover:bg-gray-100'}`} title="Search in this conversation"><Search size={16} /></button>
+                <button onClick={() => { setSearchOpen(s => !s); setSearchTerm(''); setSearchResults(null); }} className={`p-2 rounded cursor-pointer ${searchOpen ? ' text-blue-700' : 'text-gray-500 hover:bg-gray-100'}`} title="Search in this conversation"><Search size={16} /></button>
                 <button onClick={() => setPrefs({ starred: !active.starred })} className="p-2 rounded text-gray-500 hover:bg-gray-100 cursor-pointer" title={active.starred ? 'Unstar' : 'Star'}><Star size={16} className={active.starred ? 'fill-amber-400 text-amber-500' : ''} /></button>
                 <button onClick={() => setPrefs({ muted: !active.muted })} className="p-2 rounded text-gray-500 hover:bg-gray-100 cursor-pointer" title={active.muted ? 'Unmute' : 'Mute notifications'}>{active.muted ? <BellOff size={16} /> : <Bell size={16} />}</button>
-                <button onClick={() => setShowDetails(s => !s)} className={`p-2 rounded cursor-pointer ${showDetails ? 'bg-blue-50 text-blue-700' : 'text-gray-500 hover:bg-gray-100'}`} title="Details, members, pinned and files"><Info size={16} /></button>
+                <button onClick={() => setShowDetails(s => !s)} className={`p-2 rounded cursor-pointer ${showDetails ? ' text-blue-700' : 'text-gray-500 hover:bg-gray-100'}`} title="Details, members, pinned and files"><Info size={16} /></button>
               </div>
             </header>
 
@@ -932,7 +932,7 @@ export default function ITChatPage() {
             )}
 
             <div ref={scrollRef} onScroll={onScroll} className="relative flex-1 overflow-y-auto bg-[#f8fafc] px-4 py-3">
-              {dragOver && <div className="absolute inset-2 z-20 rounded-xl border-2 border-dashed border-blue-400 bg-blue-50/80 flex items-center justify-center text-blue-700 font-medium pointer-events-none">Drop files to share</div>}
+              {dragOver && <div className="absolute inset-2 z-20 rounded-xl border-2 border-dashed border-blue-400 /80 flex items-center justify-center text-blue-700 font-medium pointer-events-none">Drop files to share</div>}
               {loadingMsgs && <div className="flex justify-center py-2"><Loader2 size={16} className="animate-spin text-gray-400" /></div>}
               {!loadingMsgs && !hasMore && messages.length > 0 && (
                 <div className="text-center py-6">
@@ -985,7 +985,7 @@ export default function ITChatPage() {
                         <div className="flex flex-wrap gap-1 mt-1">
                           {Object.entries(m.reactions).map(([emoji, ids]) => (
                             <button key={emoji} onClick={() => react(m, emoji)} title={ids.map(id => (id === me?.id ? 'You' : peopleById.get(id) || 'Someone')).join(', ')}
-                              className={`h-6 px-1.5 rounded border text-[12px] flex items-center gap-1 cursor-pointer ${ids.includes(me?.id) ? 'bg-blue-50 border-blue-300 text-blue-800' : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'}`}>
+                              className={`h-6 px-1.5 rounded border text-[12px] flex items-center gap-1 cursor-pointer ${ids.includes(me?.id) ? ' border-blue-300 text-blue-800' : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'}`}>
                               <span>{emoji}</span><span className="text-[11px] font-medium">{ids.length}</span>
                             </button>
                           ))}
@@ -1042,7 +1042,7 @@ export default function ITChatPage() {
                 {mention && mentionOptions.length > 0 && (
                   <div className="absolute bottom-full left-2 mb-1 w-72 bg-white border border-gray-200 rounded shadow-xl py-1 z-30">
                     {mentionOptions.map((o, i) => (
-                      <button key={o.id} onMouseDown={e => { e.preventDefault(); pickMention(o); }} className={`w-full flex items-center gap-2 px-3 py-1.5 text-left cursor-pointer ${i === mentionIndex ? 'bg-blue-50' : 'hover:bg-gray-50'}`}>
+                      <button key={o.id} onMouseDown={e => { e.preventDefault(); pickMention(o); }} className={`w-full flex items-center gap-2 px-3 py-1.5 text-left cursor-pointer ${i === mentionIndex ? '' : 'hover:bg-gray-50'}`}>
                         {typeof o.id === 'number' ? <Avatar name={o.name} id={o.id} size="w-6 h-6" text="text-[9px]" /> : <span className="w-6 h-6 rounded bg-amber-100 text-amber-700 flex items-center justify-center"><AtSign size={12} /></span>}
                         <span className="min-w-0"><span className="block text-[13px] text-gray-900 truncate">{typeof o.id === 'number' ? o.name : `@${o.name}`}</span><span className="block text-[11px] text-gray-500 truncate">{o.sub}</span></span>
                       </button>

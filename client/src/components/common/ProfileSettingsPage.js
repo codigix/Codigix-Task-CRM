@@ -30,7 +30,7 @@ const getHeatmapBg = (intensity) => {
   switch (intensity) {
     case 1: return 'bg-emerald-100';
     case 2: return 'bg-emerald-300';
-    case 3: return 'bg-emerald-500';
+    case 3: return '0';
     case 4: return 'bg-emerald-700';
     default: return 'bg-gray-100';
   }
@@ -629,7 +629,7 @@ const ProfileSettingsPage = () => {
         <div className="xl:col-span-6 grid grid-cols-2 md:grid-cols-4 gap-2">
           <div className="bg-white border border-gray-100 rounded p-3  flex flex-col justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded bg-blue-50 text-blue-600 flex items-center justify-center">
+              <div className="w-8 h-8 rounded  text-blue-600 flex items-center justify-center">
                 <Calendar size={16} />
               </div>
               <span className="text-xs text-gray-550   tracking-wider">Member Since</span>
@@ -720,7 +720,7 @@ const ProfileSettingsPage = () => {
                   <span>Workspace tasks</span>
                 </div>
               </div>
-              <div className="w-10 h-10 rounded bg-blue-50 text-blue-600 flex items-center justify-center">
+              <div className="w-10 h-10 rounded  text-blue-600 flex items-center justify-center">
                 <FileText size={18} />
               </div>
             </div>
@@ -793,7 +793,7 @@ const ProfileSettingsPage = () => {
                   </span>
                 </div>
               </div>
-              <div className="w-10 h-10 rounded bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <div className="w-10 h-10 rounded  text-emerald-600 flex items-center justify-center">
                 <Shield size={18} />
               </div>
             </div>
@@ -912,7 +912,7 @@ const ProfileSettingsPage = () => {
                         </div>
                         <div className="w-full bg-gray-100 h-1.5 rounded overflow-hidden">
                           <div
-                            className={`h-full rounded transition-all duration-500 ${idx === 0 ? 'bg-red-600' : idx === 1 ? 'bg-emerald-500' : idx === 2 ? 'bg-purple-500' : idx === 3 ? 'bg-amber-500' : 'bg-rose-500'
+                            className={`h-full rounded transition-all duration-500 ${idx === 0 ? 'bg-red-600' : idx === 1 ? '0' : idx === 2 ? 'bg-purple-500' : idx === 3 ? 'bg-amber-500' : 'bg-rose-500'
                               }`}
                             style={{ width: `${Math.min(100, Math.max(userItem.workload, userItem.taskCount > 0 ? 10 : 0))}%` }}
                           ></div>
@@ -975,7 +975,7 @@ const ProfileSettingsPage = () => {
                 <div className="w-3 h-3 bg-gray-100 rounded"></div>
                 <div className="w-3 h-3 bg-emerald-100 rounded"></div>
                 <div className="w-3 h-3 bg-emerald-300 rounded"></div>
-                <div className="w-3 h-3 bg-emerald-500 rounded"></div>
+                <div className="w-3 h-3 0 rounded"></div>
                 <div className="w-3 h-3 bg-emerald-700 rounded"></div>
                 <span>More</span>
               </div>
@@ -1099,9 +1099,9 @@ const ProfileSettingsPage = () => {
                         <td className="p-4  text-blue-650 hover:underline cursor-pointer">{t.id}</td>
                         <td className="p-4  text-gray-800">{t.subject}</td>
                         <td className="p-4">
-                          <span className={`px-2 py-0.5 rounded text-xs  inline-block border ${t.status === 'In Progress' ? 'bg-blue-50 text-blue-600 border-blue-100' :
+                          <span className={`px-2 py-0.5 rounded text-xs  inline-block border ${t.status === 'In Progress' ? ' text-blue-600 border-blue-100' :
                             t.status === 'Open' ? 'bg-amber-50 text-amber-600 border-amber-100' :
-                              t.status === 'Resolved' ? 'bg-emerald-50 text-emerald-600 border-emerald-100' :
+                              t.status === 'Resolved' ? ' text-emerald-600 border-emerald-100' :
                                 'bg-gray-50 text-gray-500 border-gray-100'
                             }`}>
                             {t.status}
@@ -1254,8 +1254,8 @@ const ProfileSettingsPage = () => {
                       <tr key={idx} className="hover:bg-gray-50 transition">
                         <td className="p-4  text-gray-900">{p.name}</td>
                         <td className="p-4">
-                          <span className={`px-2 py-0.5 rounded text-xs  border inline-block ${p.status === 'In Progress' ? 'bg-blue-50 text-blue-600 border-blue-100' :
-                            p.status === 'Completed' ? 'bg-emerald-50 text-emerald-600 border-emerald-100' :
+                          <span className={`px-2 py-0.5 rounded text-xs  border inline-block ${p.status === 'In Progress' ? ' text-blue-600 border-blue-100' :
+                            p.status === 'Completed' ? ' text-emerald-600 border-emerald-100' :
                               'bg-amber-50 text-amber-600 border-amber-100'
                             }`}>
                             {p.status}
@@ -1264,7 +1264,7 @@ const ProfileSettingsPage = () => {
                         <td className="p-4 w-48">
                           <div className="flex items-center gap-2">
                             <div className="w-full bg-gray-100 h-2 rounded overflow-hidden">
-                              <div className={`h-full rounded ${p.progress === 100 ? 'bg-emerald-500' : 'bg-blue-500'
+                              <div className={`h-full rounded ${p.progress === 100 ? '0' : '0'
                                 }`} style={{ width: `${p.progress}%` }}></div>
                             </div>
                             <span className=" text-gray-600 text-xs">{p.progress}%</span>
@@ -1421,10 +1421,10 @@ const ProfileSettingsPage = () => {
                         <td className="p-4  text-gray-900">{t.name}</td>
                         <td className="p-4 text-gray-500 ">{t.project}</td>
                         <td className="p-4">
-                          <span className={`px-2 py-0.5 rounded text-xs  border inline-block ${t.status === 'In Progress' ? 'bg-blue-50 text-blue-600 border-blue-100' :
+                          <span className={`px-2 py-0.5 rounded text-xs  border inline-block ${t.status === 'In Progress' ? ' text-blue-600 border-blue-100' :
                             t.status === 'To Do' ? 'bg-amber-50 text-amber-600 border-amber-100' :
                               t.status === 'Review' ? 'bg-purple-50 text-purple-600 border-purple-100' :
-                                'bg-emerald-50 text-emerald-600 border-emerald-100'
+                                ' text-emerald-600 border-emerald-100'
                             }`}>
                             {t.status}
                           </span>
@@ -1603,7 +1603,7 @@ const ProfileSettingsPage = () => {
               <span className="text-xs text-gray-455   tracking-wider block">In Progress</span>
               <div className="flex items-center gap-2 mt-1 ">
                 <h3 className="text-2xl font-black text-gray-800">{kpiStats.inProgress}</h3>
-                <span className="text-xs text-blue-600 bg-blue-50 px-1 py-0.5 rounded ">Active</span>
+                <span className="text-xs text-blue-600  px-1 py-0.5 rounded ">Active</span>
               </div>
             </div>
 
@@ -2258,7 +2258,7 @@ const ProfileSettingsPage = () => {
             <div className="bg-white border border-gray-150 rounded p-2  flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded bg-violet-50 text-violet-650 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded  text-violet-650 flex items-center justify-center">
                     <Shield size={20} />
                   </div>
                   <div>
@@ -2275,7 +2275,7 @@ const ProfileSettingsPage = () => {
                 <span className="text-xs text-gray-550 font-black">STATUS: DISABLED</span>
                 <button
                   onClick={() => showSuccessToast('2FA setup active')}
-                  className="px-3.5 py-1.5 bg-violet-50 hover:bg-violet-100 text-violet-655 font-black rounded text-xs border border-violet-200 transition"
+                  className="px-3.5 py-1.5  hover:bg-violet-100 text-violet-655 font-black rounded text-xs border border-violet-200 transition"
                 >
                   Enable 2FA
                 </button>
@@ -2389,7 +2389,7 @@ const ProfileSettingsPage = () => {
                     <span>24 / 100</span>
                   </div>
                   <div className="w-full bg-gray-100 h-2 rounded overflow-hidden">
-                    <div className="h-full bg-blue-500" style={{ width: '24%' }}></div>
+                    <div className="h-full 0" style={{ width: '24%' }}></div>
                   </div>
                 </div>
 
@@ -2588,7 +2588,7 @@ const ProfileSettingsPage = () => {
                 <p className="text-xs text-gray-500 mt-1">Replace `your-ngrok-url.com` with your actual public tunneling domain when testing locally.</p>
               </div>
 
-              <div className="bg-blue-50 border border-blue-100 p-4 rounded text-xs text-blue-800">
+              <div className=" border border-blue-100 p-4 rounded text-xs text-blue-800">
                 <p className=" mb-1">GitHub Setup Instructions:</p>
                 <ol className="list-decimal list-inside space-y-1">
                   <li>Go to your GitHub Repository <strong>Settings &gt; Webhooks</strong>.</li>

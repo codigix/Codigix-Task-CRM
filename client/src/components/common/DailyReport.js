@@ -25,11 +25,11 @@ const hm = (h) => {
 };
 
 const BUCKETS = {
-  todo: { label: 'To do', chip: 'bg-blue-50 text-blue-800 ring-blue-200', tone: 'text-blue-700 font-medium', title: 'Scheduled for the day and not started yet' },
+  todo: { label: 'To do', chip: ' text-blue-800 ring-blue-200', tone: 'text-blue-700 font-medium', title: 'Scheduled for the day and not started yet' },
   pending: { label: 'Pending', chip: 'bg-amber-50 text-amber-800 ring-amber-200', tone: 'text-amber-700 font-semibold', title: 'Started but not finished, or scheduled earlier and still open' },
   hold: { label: 'Under discussion / Postponed', short: 'Discussion / Postponed', chip: 'bg-slate-100 text-slate-700 ring-slate-300', tone: 'text-slate-700 font-medium', title: 'Under discussion / on hold / postponed (scheduled that day, moved there that day, or worked on)' },
   review: { label: 'In review', chip: 'bg-purple-50 text-purple-800 ring-purple-200', tone: 'text-purple-700 font-medium', title: 'Their own tickets finished and waiting for the reporting manager to check' },
-  done: { label: 'Done', chip: 'bg-emerald-50 text-emerald-800 ring-emerald-200', tone: 'text-emerald-700 font-medium', title: 'Scheduled for the day and done. Counted on the assigned date, not the day the reporter approved it' }
+  done: { label: 'Done', chip: ' text-emerald-800 ring-emerald-200', tone: 'text-emerald-700 font-medium', title: 'Scheduled for the day and done. Counted on the assigned date, not the day the reporter approved it' }
 };
 const COLS = Object.keys(BUCKETS);
 
@@ -187,7 +187,7 @@ export default function DailyReport({ department: boardDepartment }) {
             <div className="grid grid-cols-7 gap-2">
               {data.trend.map(x => (
                 <button key={x.date} onClick={() => setDay(x.date)} title={`${shortDay(x.date)}: ${x.planned} planned, ${x.done} done`}
-                  className={`flex flex-col items-center gap-1 rounded p-1 cursor-pointer ${x.date === day ? 'bg-blue-50 ring-1 ring-blue-200' : 'hover:bg-gray-50'}`}>
+                  className={`flex flex-col items-center gap-1 rounded p-1 cursor-pointer ${x.date === day ? ' ring-1 ring-blue-200' : 'hover:bg-gray-50'}`}>
                   <div className="h-16 w-full flex items-end justify-center gap-[2px]">
                     <div className="w-3 rounded-t bg-gray-300" style={{ height: `${(x.planned / maxTrend) * 100}%`, minHeight: x.planned ? 2 : 0 }} />
                     <div className="w-3 rounded-t bg-[#1baf7a]" style={{ height: `${(x.done / maxTrend) * 100}%`, minHeight: x.done ? 2 : 0 }} />
@@ -220,7 +220,7 @@ export default function DailyReport({ department: boardDepartment }) {
                     const showMeetings = (!filter || filter === 'meetings') && r.meetingList.length > 0;
                     return (
                       <React.Fragment key={r.person}>
-                        <tr className={`border-b border-gray-100 cursor-pointer ${isOpen ? 'bg-blue-50/40' : 'hover:bg-gray-50'}`} onClick={() => toggle(r.person)}>
+                        <tr className={`border-b border-gray-100 cursor-pointer ${isOpen ? '/40' : 'hover:bg-gray-50'}`} onClick={() => toggle(r.person)}>
                           <td className="p-2.5 font-medium text-gray-900">
                             <span className="flex items-center gap-1.5">
                               <ChevronDown size={13} className={`text-gray-400 transition-transform ${isOpen ? '' : '-rotate-90'}`} />
@@ -259,7 +259,7 @@ export default function DailyReport({ department: boardDepartment }) {
                                 <div className="divide-y divide-gray-100 bg-white border border-gray-200 rounded">
                                   {tasks.map(k => (
                                     <div key={k.key} className="flex items-center gap-3 px-3 py-1.5 text-xs">
-                                      <span className={`shrink-0 w-28 truncate text-center px-1.5 py-0.5 rounded ring-1 ring-inset text-[10px] font-medium ${BUCKETS[k.bucket].chip}`} title={k.status}>{BUCKETS[k.bucket].short || BUCKETS[k.bucket].label}</span>
+                                      <span className={`shrink-0 w-28 truncate text-center  text-[10px] font-medium ${BUCKETS[k.bucket].chip}`} title={k.status}>{BUCKETS[k.bucket].short || BUCKETS[k.bucket].label}</span>
                                       <span className="shrink-0 font-mono text-[11px] text-gray-500 w-32 truncate">{k.key}</span>
                                       <span className="flex-1 min-w-0 truncate text-gray-800" title={k.title}>{k.title}</span>
                                       {k.carried && <span className="shrink-0 text-[10px] text-red-600" title="Scheduled earlier, still open">from {shortDay(k.scheduled)}</span>}
@@ -270,7 +270,7 @@ export default function DailyReport({ department: boardDepartment }) {
                                   ))}
                                   {showMeetings && r.meetingList.map(m => (
                                     <div key={`m-${m.id}`} className="flex items-center gap-3 px-3 py-1.5 text-xs">
-                                      <span className="shrink-0 w-28 text-center px-1.5 py-0.5 rounded ring-1 ring-inset text-[10px] font-medium bg-indigo-50 text-indigo-800 ring-indigo-200">Meeting</span>
+                                      <span className="shrink-0 w-28 text-center  text-[10px] font-medium bg-indigo-50 text-indigo-800 ring-indigo-200">Meeting</span>
                                       <span className="shrink-0 text-[11px] text-gray-500 w-32 tabular-nums">{clock(m.at)} · {m.durationMin} min</span>
                                       <span className="flex-1 min-w-0 truncate text-gray-800" title={m.title}>{m.title}</span>
                                       <span className={`shrink-0 text-[10px] ${m.attended === 0 ? 'text-red-600' : 'text-gray-500'}`}>{meetingState(m)}</span>

@@ -109,7 +109,7 @@ const ConvertLeadModal = ({ isOpen, onClose, onSubmit, convertType, leadData, co
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {convertType === 'contact' && (
             <>
-              <div className="bg-blue-50 border border-blue-200 rounded  p-3 mb-4">
+              <div className=" border border-blue-200 rounded  p-3 mb-4">
                 <p className="text-xs  text-blue-700  ">
                   Convert Lead to Contact & Company
                 </p>

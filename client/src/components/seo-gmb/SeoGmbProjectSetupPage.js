@@ -30,7 +30,7 @@ export default function SeoGmbProjectSetupPage() {
 
   // Edit Mode goals list
   const [goals, setGoals] = useState([
-    { text: 'Increase Organic Traffic by 20%', color: 'bg-blue-50 text-blue-700 border-blue-200' },
+    { text: 'Increase Organic Traffic by 20%', color: ' text-blue-700 border-blue-200' },
     { text: 'Rank 50 Keywords in Top 10', color: 'bg-green-50 text-green-700 border-green-200' },
     { text: 'Generate 200+ Qualified Leads', color: 'bg-amber-50 text-amber-700 border-amber-200' },
     { text: 'Improve Brand Visibility', color: 'bg-purple-50 text-purple-700 border-purple-200' },
@@ -291,7 +291,7 @@ export default function SeoGmbProjectSetupPage() {
   const addGoal = () => {
     if (!newGoalText.trim()) return;
     const colors = [
-      'bg-blue-50 text-blue-700 border-blue-200',
+      ' text-blue-700 border-blue-200',
       'bg-green-50 text-green-700 border-green-200',
       'bg-amber-50 text-amber-700 border-amber-200',
       'bg-purple-50 text-purple-700 border-purple-200',
@@ -369,7 +369,7 @@ export default function SeoGmbProjectSetupPage() {
                     key={s.step}
                     onClick={() => setCreateStep(s.step)}
                     className={`flex-1 min-w-[180px] text-left p-3 rounded border-none cursor-pointer flex items-center gap-3 transition-colors ${createStep === s.step
-                      ? 'bg-blue-50 text-blue-600 '
+                      ? ' text-blue-600 '
                       : 'bg-transparent text-slate-500 hover:bg-slate-50'
                       }`}
                   >
@@ -934,7 +934,7 @@ export default function SeoGmbProjectSetupPage() {
                 <button
                   onClick={handleNextTab}
                   disabled={activeTab === 'Monthly Roadmap'}
-                  className={`rounded p-2 text-xs  flex items-center gap-1.5 border-none cursor-pointer text-white transition-colors ${activeTab === 'Monthly Roadmap' ? 'bg-slate-300 cursor-not-allowed' : 'bg-blue-500 hover:bg-red-600'
+                  className={`rounded p-2 text-xs  flex items-center gap-1.5 border-none cursor-pointer text-white transition-colors ${activeTab === 'Monthly Roadmap' ? 'bg-slate-300 cursor-not-allowed' : '0 hover:bg-red-600'
                     }`}
                 >
                   Save &amp; Continue <ChevronRight size={14} />
@@ -959,7 +959,7 @@ export default function SeoGmbProjectSetupPage() {
                     key={tab.label}
                     onClick={() => setActiveTab(tab.label)}
                     className={`flex-1 flex items-center justify-center gap-2 py-3 px-1 rounded text-xs  cursor-pointer border-none outline-none transition-all ${isTabActive
-                      ? 'bg-blue-50 text-blue-600 border-b-2 border-blue-500 '
+                      ? ' text-blue-600 border-b-2 border-blue-500 '
                       : isTabCompleted
                         ? 'text-green-600 hover:bg-slate-50'
                         : 'text-slate-500 hover:bg-slate-50'
@@ -1117,8 +1117,8 @@ export default function SeoGmbProjectSetupPage() {
                   <h3 className="text-[14px]  text-slate-900 m-0 mb-4">Website Statistics (Current)</h3>
                   <div className="grid grid-cols-4 gap-4">
                     {[
-                      { label: 'Domain Authority', value: '32', icon: Shield, bg: 'bg-emerald-50 text-emerald-600 border-emerald-100' },
-                      { label: 'Page Authority', value: '28', icon: Activity, bg: 'bg-blue-50 text-blue-600 border-blue-100' },
+                      { label: 'Domain Authority', value: '32', icon: Shield, bg: ' text-emerald-600 border-emerald-100' },
+                      { label: 'Page Authority', value: '28', icon: Activity, bg: ' text-blue-600 border-blue-100' },
                       { label: 'Organic Traffic / Month', value: '1,250', icon: TrendingUp, bg: 'bg-purple-50 text-purple-600 border-purple-100' },
                       { label: 'Total Keywords', value: '420', icon: Target, bg: 'bg-amber-50 text-amber-600 border-amber-100' },
                     ].map((item, i) => (
@@ -1162,7 +1162,7 @@ export default function SeoGmbProjectSetupPage() {
                   <h3 className="text-[14px]  text-slate-900 m-0 mb-4">Business Goals for SEO</h3>
                   <div className="flex flex-wrap gap-2 text-xs">
                     {goals.map((g, i) => (
-                      <div key={i} className="flex items-center gap-1.5 bg-blue-50 text-blue-700 border border-blue-100 rounded p-2 ">
+                      <div key={i} className="flex items-center gap-1.5  text-blue-700 border border-blue-100 rounded p-2 ">
                         <CheckCircle size={13} className="text-blue-500" />
                         <span>{g.text}</span>
                         <button type="button" onClick={() => removeGoal(i)} className="bg-transparent border-none text-current hover:opacity-75 cursor-pointer  ml-1">×</button>
@@ -1178,14 +1178,14 @@ export default function SeoGmbProjectSetupPage() {
                           onChange={e => setNewGoalText(e.target.value)}
                           className="border-none outline-none text-xs  px-2 py-1 w-44"
                         />
-                        <button type="button" onClick={addGoal} className="bg-blue-500 text-white rounded px-2.5 py-1  border-none cursor-pointer">Save</button>
+                        <button type="button" onClick={addGoal} className="0 text-white rounded px-2.5 py-1  border-none cursor-pointer">Save</button>
                         <button type="button" onClick={() => setIsAddingGoal(false)} className="bg-transparent text-slate-500 border-none cursor-pointer">×</button>
                       </div>
                     ) : (
                       <button
                         type="button"
                         onClick={() => setIsAddingGoal(true)}
-                        className="border border-dashed border-blue-500 text-blue-500 hover:bg-blue-50/50 bg-white rounded p-2  flex items-center gap-1 cursor-pointer"
+                        className="border border-dashed border-blue-500 text-blue-500 hover:/50 bg-white rounded p-2  flex items-center gap-1 cursor-pointer"
                       >
                         <Plus size={13} /> Add Goal
                       </button>
@@ -1227,7 +1227,7 @@ export default function SeoGmbProjectSetupPage() {
                       onChange={e => setNewCompDomain(e.target.value)}
                       className="flex-1 border border-slate-200 rounded p-2.5 outline-none bg-white font-medium focus:border-blue-500"
                     />
-                    <button type="submit" className="bg-blue-500 hover:bg-red-600 border-none rounded px-5 py-2.5 text-white  cursor-pointer shrink-0 transition-colors">
+                    <button type="submit" className="0 hover:bg-red-600 border-none rounded px-5 py-2.5 text-white  cursor-pointer shrink-0 transition-colors">
                       Add Competitor
                     </button>
                   </form>
@@ -1288,7 +1288,7 @@ export default function SeoGmbProjectSetupPage() {
                           <td className="py-3 px-3  text-slate-800">{row.focus}</td>
                           <td className="py-3 px-3 text-slate-600">{row.activities}</td>
                           <td className="py-3 px-3">
-                            <span className="bg-blue-50 text-blue-600 text-xs  px-2.5 py-0.5 rounded border border-blue-100">
+                            <span className=" text-blue-600 text-xs  px-2.5 py-0.5 rounded border border-blue-100">
                               Upcoming
                             </span>
                           </td>
@@ -1317,7 +1317,7 @@ export default function SeoGmbProjectSetupPage() {
                 onClick={handleNextTab}
                 className={`rounded px-5 py-2.5 text-xs  border-none cursor-pointer transition-colors text-white ${activeTab === 'Monthly Roadmap'
                   ? 'bg-emerald-600 hover:bg-emerald-700'
-                  : 'bg-blue-500 hover:bg-red-600'
+                  : '0 hover:bg-red-600'
                   }`}
               >
                 {activeTab === 'Monthly Roadmap' ? 'Setup Complete' : 'Save & Continue'} &rarr;

@@ -3,7 +3,7 @@ import {
   ArrowLeft, Edit2, Download, Send, CheckCircle, XCircle,
   Calendar, CircleDollarSign, FileText, User, Building2,
   Briefcase, History, AlertTriangle, Layers, ArrowRight,
-  Sparkles, RefreshCw, Copy, Check, Clock, ShieldAlert, Tag, Lock
+  Sparkles, RefreshCw, Copy, Check, Clock, ShieldAlert, Tag, Lock, ChevronDown
 } from 'lucide-react';
 import Swal from 'sweetalert2';
 import { estimationsAPI } from '../../services/api';
@@ -19,6 +19,7 @@ const EstimationDetailsPage = ({ estimationId, onBack, onEdit }) => {
   const [error, setError] = useState('');
   const [activeTab, setActiveTab] = useState('overview');
   const [isProcessing, setIsProcessing] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
 
   useEffect(() => {
     if (estimationId) {
@@ -239,97 +240,95 @@ const EstimationDetailsPage = ({ estimationId, onBack, onEdit }) => {
   const taxAmount = parseFloat(estimation.tax_amount || 0);
   const grandTotal = parseFloat(estimation.total || estimation.amount || 0);
   const expiryStatus = calculateExpiryStatus();
+  const sym = currency === 'INR' ? '₹' : currency + ' ';
+  const money = (n) => sym + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  const fmtDay = (d) => (d ? new Date(d).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '—');
+  const daysLeft = estimation.expiry_date ? Math.ceil((new Date(estimation.expiry_date) - new Date().setHours(0, 0, 0, 0)) / 86400000) : null;
+  const STEPS = ['Draft', 'Sent', 'Accepted'];
+  const rejected = ['Declined', 'Rejected'].includes(estimation.status);
+  const stepIdx = estimation.status === 'Revised' ? 1 : STEPS.indexOf(estimation.status);
+  const totalLine = items.length;
+  const fmtDayHead = (d) => new Date(d).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 
   return (
     <div className="bg-slate-50 min-h-screen pb-12">
       {/* Header Bar */}
       <div className="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={onBack}
-              className="p-2 rounded border border-slate-200 text-slate-600 hover:bg-slate-100 transition-colors"
-              title="Back"
+              className="w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 transition-colors"
+              title="Back to estimations"
+              aria-label="Back to estimations"
             >
-              <ArrowLeft size={18} />
+              <ArrowLeft size={17} />
             </button>
-            <div>
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <h1 className="text-xl  text-slate-900">
-                  {estimation.estimation_number}
-                </h1>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-xs  bg-amber-50 text-amber-800 border border-amber-300">
-                  <Lock size={11} className="text-amber-700" /> INTERNAL DOCUMENT
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h1 className="text-xl font-semibold text-slate-900 tracking-tight">{estimation.estimation_number}</h1>
+                <span className={'inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-full border ' + getStatusColor(estimation.status)}>
+                  <span className="w-1.5 h-1.5 rounded-full bg-current opacity-70" />{estimation.status}
                 </span>
-                <span className="text-xs  px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">
-                  v{estimation.version || 1}
+                <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">v{estimation.version || 1}</span>
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200" title="Internal cost and pricing: not for sharing with the client">
+                  <Lock size={10} /> Internal
                 </span>
-                <span className={`text-xs  px-2.5 py-0.5 rounded border ${getStatusColor(estimation.status)}`}>
-                  {estimation.status}
-                </span>
-                {expiryStatus && (
-                  <span className={`text-xs font-medium px-2.5 py-0.5 rounded border ${expiryStatus.badgeClass}`}>
-                    {expiryStatus.label}
-                  </span>
-                )}
               </div>
-              <p className="text-xs text-slate-500 mt-1">
-                Client: <span className=" text-slate-700">{estimation.client_name || 'Client Unassigned'}</span>
+              <p className="text-xs text-slate-500 mt-1 flex items-center gap-x-2 gap-y-0.5 flex-wrap">
+                <span className="inline-flex items-center gap-1"><Building2 size={12} className="text-slate-400" /><span className="font-medium text-slate-700">{estimation.client_name || 'Client unassigned'}</span></span>
+                {estimation.project_name && <><span className="text-slate-300">•</span><span className="truncate max-w-[260px]">{estimation.project_name}</span></>}
+                {expiryStatus && <><span className="text-slate-300">•</span><span className={'inline-flex items-center gap-1 font-medium ' + (expiryStatus.isExpired ? 'text-rose-600' : expiryStatus.isWarning ? 'text-amber-600' : 'text-slate-600')}><Clock size={12} />{expiryStatus.isExpired || expiryStatus.isWarning ? expiryStatus.label : 'Valid until ' + fmtDayHead(estimation.expiry_date)}</span></>}
               </p>
             </div>
           </div>
 
-          {/* Header Action Buttons */}
-          <div className="flex items-center gap-2 flex-wrap">
-            <button
-              onClick={handleDownloadPDF}
-              className="px-3 py-2 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 rounded text-xs font-medium flex items-center gap-1.5 transition-colors shadow-sm"
-            >
-              <Download size={14} className="text-slate-500" /> Export PDF
-            </button>
-
-            <button
-              onClick={handleDuplicate}
-              disabled={isProcessing}
-              className="px-3 py-2 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 rounded text-xs font-medium flex items-center gap-1.5 transition-colors shadow-sm"
-            >
-              <Copy size={14} className="text-slate-500" /> Duplicate
-            </button>
-
-            <button
-              onClick={handleRevise}
-              disabled={isProcessing}
-              className="px-3 py-2 bg-indigo-50 border border-indigo-200 text-indigo-700 hover:bg-indigo-100 rounded text-xs font-medium flex items-center gap-1.5 transition-colors"
-            >
-              <RefreshCw size={14} className="text-indigo-600" /> Create Revision
-            </button>
-
-            {onEdit && (
-              <button
-                onClick={() => onEdit(estimation)}
-                className="px-3 py-2 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 rounded text-xs font-medium flex items-center gap-1.5 transition-colors shadow-sm"
-              >
-                <Edit2 size={14} className="text-slate-500" /> Edit
-              </button>
-            )}
-
+          {/* One row of actions: the two next steps stand out, the rest sit in More */}
+          <div className="flex items-center gap-2 relative">
             {estimation.status !== 'Accepted' && (
               <button
                 onClick={() => handleStatusChange('Accepted')}
                 disabled={isProcessing}
-                className="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-medium flex items-center gap-1.5 transition-colors shadow-sm"
+                className="h-9 px-3.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-sm"
               >
-                <CheckCircle size={14} /> Mark Accepted
+                <CheckCircle size={14} /> Mark accepted
               </button>
             )}
-
             <button
               onClick={handleConvertToProposal}
               disabled={isProcessing}
-              className="px-3 py-2 bg-red-600 hover:bg-blue-700 text-white rounded text-xs font-medium flex items-center gap-1.5 transition-colors shadow-sm"
+              className="h-9 px-3.5 bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-sm"
             >
-              <Sparkles size={14} /> Convert to Proposal
+              <Sparkles size={14} /> Convert to proposal
             </button>
+            {onEdit && (
+              <button
+                onClick={() => onEdit(estimation)}
+                className="h-9 px-3.5 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors"
+              >
+                <Edit2 size={14} className="text-slate-500" /> Edit
+              </button>
+            )}
+            <div className="relative">
+              <button
+                onClick={() => setMoreOpen(o => !o)}
+                aria-haspopup="menu"
+                aria-expanded={moreOpen}
+                className="h-9 px-3 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors"
+              >
+                More <ChevronDown size={14} className={'text-slate-500 transition-transform ' + (moreOpen ? 'rotate-180' : '')} />
+              </button>
+              {moreOpen && (
+                <>
+                  <div className="fixed inset-0 z-30" onClick={() => setMoreOpen(false)} />
+                  <div role="menu" className="absolute right-0 top-full mt-1.5 w-52 bg-white border border-slate-200 rounded-lg shadow-xl z-40 py-1 text-xs">
+                    <button role="menuitem" onClick={() => { setMoreOpen(false); handleDownloadPDF(); }} className="w-full px-3 py-2 text-left text-slate-700 hover:bg-slate-50 flex items-center gap-2"><Download size={14} className="text-slate-400" /> Export PDF</button>
+                    <button role="menuitem" disabled={isProcessing} onClick={() => { setMoreOpen(false); handleDuplicate(); }} className="w-full px-3 py-2 text-left text-slate-700 hover:bg-slate-50 flex items-center gap-2 disabled:opacity-50"><Copy size={14} className="text-slate-400" /> Duplicate</button>
+                    <button role="menuitem" disabled={isProcessing} onClick={() => { setMoreOpen(false); handleRevise(); }} className="w-full px-3 py-2 text-left text-indigo-700 hover:bg-indigo-50 flex items-center gap-2 disabled:opacity-50"><RefreshCw size={14} className="text-indigo-500" /> Create revision</button>
+                  </div>
+                </>
+              )}
+            </div>
           </div>
         </div>
 
@@ -389,195 +388,160 @@ const EstimationDetailsPage = ({ estimationId, onBack, onEdit }) => {
 
         {/* Tab 1: Overview & Scope */}
         {activeTab === 'overview' && (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-            {/* Left 2 Columns: Items Table & Scope details */}
-            <div className="lg:col-span-2 space-y-6">
-
-              {/* Itemized Table */}
-              <div className="bg-white rounded border border-slate-200 shadow-sm overflow-hidden">
-                <div className="p-4 border-b border-slate-100 flex items-center justify-between">
-                  <h3 className="text-sm  text-slate-800 flex items-center gap-2">
-                    <Layers size={16} className="text-blue-600" /> Estimate Line Items
-                  </h3>
-                  <span className="text-xs  bg-slate-100 text-slate-600 px-2 py-0.5 rounded">
-                    {items.length} {items.length === 1 ? 'item' : 'items'}
-                  </span>
+          <>
+            {/* Where this estimation stands */}
+            <div className="bg-white rounded-lg border border-slate-200 shadow-sm p-4 mb-5">
+              <div className="flex flex-wrap items-center gap-x-8 gap-y-4 justify-between">
+                <ol className="flex items-center gap-2 text-xs">
+                  {STEPS.map((st, i) => {
+                    const done = !rejected && i <= stepIdx;
+                    return (
+                      <li key={st} className="flex items-center gap-2">
+                        <span className={'w-6 h-6 rounded-full inline-flex items-center justify-center text-[11px] font-semibold ' + (done ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-400')}>{done ? <Check size={13} /> : i + 1}</span>
+                        <span className={done ? 'font-semibold text-slate-800' : 'text-slate-400'}>{st}</span>
+                        {i < STEPS.length - 1 && <span className={'w-8 h-px ' + (done && i < stepIdx ? '0' : 'bg-slate-200')} />}
+                      </li>
+                    );
+                  })}
+                  {rejected && <li className="ml-2 px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-medium">{estimation.status}</li>}
+                </ol>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-8 gap-y-2 text-xs">
+                  <div><p className="text-slate-400">Grand total</p><p className="text-base font-semibold text-slate-900 tabular-nums">{money(grandTotal)}</p></div>
+                  <div><p className="text-slate-400">Line items</p><p className="text-base font-semibold text-slate-900 tabular-nums">{totalLine}</p></div>
+                  <div><p className="text-slate-400">Estimate date</p><p className="text-sm font-medium text-slate-800 mt-0.5">{fmtDay(estimation.estimate_date)}</p></div>
+                  <div><p className="text-slate-400">Valid until</p><p className={'text-sm font-medium mt-0.5 ' + (daysLeft != null && daysLeft < 0 ? 'text-rose-600' : daysLeft != null && daysLeft <= 3 ? 'text-amber-600' : 'text-slate-800')}>{fmtDay(estimation.expiry_date)}{daysLeft != null && <span className="block text-[11px] font-normal">{daysLeft < 0 ? Math.abs(daysLeft) + ' days ago' : daysLeft === 0 ? 'expires today' : daysLeft + ' days left'}</span>}</p></div>
                 </div>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left border-collapse">
-                    <thead>
-                      <tr className="bg-slate-50 border-b border-slate-200 text-[11px]  text-slate-500 uppercase tracking-wider">
-                        <th className="p-3">Item / Service</th>
-                        <th className="p-3 text-center">Qty / Unit</th>
-                        <th className="p-3 text-right">Unit Rate</th>
-                        <th className="p-3 text-right">Discount</th>
-                        <th className="p-3 text-right">Tax</th>
-                        <th className="p-3 text-right">Total</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100 text-xs">
-                      {items.length === 0 ? (
-                        <tr>
-                          <td colSpan="6" className="p-6 text-center text-slate-400">
-                            No specific line items recorded. Base estimate amount: {currency} {grandTotal.toLocaleString()}
-                          </td>
+              {/* Left 2 Columns: Items Table & Scope details */}
+              <div className="lg:col-span-2 space-y-6">
+
+                {/* Itemized Table */}
+                <div className="bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
+                  <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+                    <h3 className="text-sm font-semibold text-slate-800 flex items-center gap-2">
+                      <Layers size={16} className="text-blue-600" /> Line items
+                    </h3>
+                    <span className="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">
+                      {items.length} {items.length === 1 ? 'item' : 'items'}
+                    </span>
+                  </div>
+
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse">
+                      <thead>
+                        <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                          <th className="px-4 py-2.5 w-10 text-center">#</th>
+                          <th className="px-3 py-2.5">Item / service</th>
+                          <th className="px-3 py-2.5 text-center">Qty</th>
+                          <th className="px-3 py-2.5 text-right">Rate</th>
+                          <th className="px-3 py-2.5 text-right">Discount</th>
+                          <th className="px-3 py-2.5 text-right">Tax</th>
+                          <th className="px-4 py-2.5 text-right">Amount</th>
                         </tr>
-                      ) : (
-                        items.map((item, idx) => {
-                          const itemQty = parseFloat(item.quantity || 1);
-                          const itemRate = parseFloat(item.rate || 0);
-                          const lineSubtotal = itemQty * itemRate;
-                          const discAmt = parseFloat(item.discount_amount || (lineSubtotal * (item.discount_percent || 0) / 100));
-                          const lineTax = parseFloat(item.tax_amount || 0);
-                          const lineTotal = item.total ? parseFloat(item.total) : (lineSubtotal - discAmt + lineTax);
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 text-[13px]">
+                        {items.length === 0 ? (
+                          <tr>
+                            <td colSpan="7" className="p-8 text-center text-slate-400">
+                              No line items recorded. Base estimate amount: {money(grandTotal)}
+                            </td>
+                          </tr>
+                        ) : (
+                          items.map((item, idx) => {
+                            const itemQty = parseFloat(item.quantity || 1);
+                            const itemRate = parseFloat(item.rate || 0);
+                            const lineSubtotal = itemQty * itemRate;
+                            const discAmt = parseFloat(item.discount_amount || (lineSubtotal * (item.discount_percent || 0) / 100));
+                            const lineTax = parseFloat(item.tax_amount || 0);
+                            const lineTotal = item.total ? parseFloat(item.total) : (lineSubtotal - discAmt + lineTax);
 
-                          return (
-                            <tr key={item.id || idx} className="hover:bg-slate-50 transition-colors">
-                              <td className="p-3">
-                                <p className=" text-slate-800">{item.item_name}</p>
-                                {item.description && (
-                                  <p className="text-[11px] text-slate-500 mt-0.5">{item.description}</p>
-                                )}
-                              </td>
-                              <td className="p-3 text-center text-slate-700 font-medium">
-                                {itemQty} {item.unit || 'units'}
-                              </td>
-                              <td className="p-3 text-right text-slate-700">
-                                {currency} {itemRate.toLocaleString()}
-                              </td>
-                              <td className="p-3 text-right text-slate-500">
-                                {discAmt > 0 ? `-${currency} ${discAmt.toLocaleString()}` : '-'}
-                              </td>
-                              <td className="p-3 text-right text-slate-500">
-                                {lineTax > 0 ? `${currency} ${lineTax.toLocaleString()}` : '-'}
-                              </td>
-                              <td className="p-3 text-right  text-slate-900">
-                                {currency} {lineTotal.toLocaleString()}
-                              </td>
-                            </tr>
-                          );
-                        })
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-
-                {/* Financial Summary Calculation Card */}
-                <div className="bg-slate-50 p-4 border-t border-slate-200 flex flex-col items-end space-y-2 text-xs">
-                  <div className="flex justify-between w-full max-w-xs text-slate-600">
-                    <span>Subtotal:</span>
-                    <span className=" text-slate-800">{currency} {subtotal.toLocaleString()}</span>
+                            return (
+                              <tr key={item.id || idx} className="hover:bg-slate-50/70 transition-colors align-top">
+                                <td className="px-4 py-3 text-center text-slate-400 tabular-nums">{idx + 1}</td>
+                                <td className="px-3 py-3">
+                                  <p className="font-medium text-slate-900">{item.item_name}</p>
+                                  {item.description && <p className="text-xs text-slate-500 mt-0.5 leading-snug">{item.description}</p>}
+                                </td>
+                                <td className="px-3 py-3 text-center text-slate-700 whitespace-nowrap tabular-nums">{itemQty} <span className="text-slate-400">{item.unit || 'units'}</span></td>
+                                <td className="px-3 py-3 text-right text-slate-700 tabular-nums whitespace-nowrap">{money(itemRate)}</td>
+                                <td className="px-3 py-3 text-right tabular-nums whitespace-nowrap text-slate-500">{discAmt > 0 ? '−' + money(discAmt) : '—'}</td>
+                                <td className="px-3 py-3 text-right tabular-nums whitespace-nowrap text-slate-500">{lineTax > 0 ? money(lineTax) : '—'}</td>
+                                <td className="px-4 py-3 text-right font-semibold text-slate-900 tabular-nums whitespace-nowrap">{money(lineTotal)}</td>
+                              </tr>
+                            );
+                          })
+                        )}
+                      </tbody>
+                    </table>
                   </div>
-                  {discountAmount > 0 && (
-                    <div className="flex justify-between w-full max-w-xs text-amber-600">
-                      <span>Discount ({estimation.discount_percentage || 0}%):</span>
-                      <span className="">-{currency} {discountAmount.toLocaleString()}</span>
-                    </div>
-                  )}
-                  {taxAmount > 0 && (
-                    <div className="flex justify-between w-full max-w-xs text-slate-600">
-                      <span>Tax ({estimation.tax_percentage || 0}% GST/VAT):</span>
-                      <span className="">{currency} {taxAmount.toLocaleString()}</span>
-                    </div>
-                  )}
-                  <div className="flex justify-between w-full max-w-xs pt-2 border-t border-slate-300 text-sm  text-slate-900">
-                    <span>Grand Total:</span>
-                    <span className="text-blue-700">{currency} {grandTotal.toLocaleString()}</span>
+
+                  {/* Totals */}
+                  <div className="bg-slate-50 px-5 py-4 border-t border-slate-200 flex justify-end">
+                    <dl className="w-full max-w-xs space-y-1.5 text-sm">
+                      <div className="flex justify-between text-slate-600"><dt>Subtotal</dt><dd className="tabular-nums text-slate-800">{money(subtotal)}</dd></div>
+                      {discountAmount > 0 && <div className="flex justify-between text-amber-700"><dt>Discount{estimation.discount_percentage ? ' (' + estimation.discount_percentage + '%)' : ''}</dt><dd className="tabular-nums">−{money(discountAmount)}</dd></div>}
+                      {taxAmount > 0 && <div className="flex justify-between text-slate-600"><dt>GST{estimation.tax_percentage ? ' (' + estimation.tax_percentage + '%)' : ''}</dt><dd className="tabular-nums text-slate-800">{money(taxAmount)}</dd></div>}
+                      <div className="flex justify-between items-baseline pt-2 border-t border-slate-300"><dt className="font-semibold text-slate-900">Grand total</dt><dd className="text-lg font-bold text-blue-700 tabular-nums">{money(grandTotal)}</dd></div>
+                    </dl>
                   </div>
                 </div>
+
+                {/* Notes & Scope Description */}
+                {estimation.description && (
+                  <div className="bg-white rounded border border-slate-200 p-5 shadow-sm">
+                    <h3 className="text-sm  text-slate-800 mb-2 flex items-center gap-2">
+                      <FileText size={16} className="text-blue-600" /> Scope & Description
+                    </h3>
+                    <div className="text-xs text-slate-600 leading-relaxed whitespace-pre-wrap bg-slate-50 p-3.5 rounded border border-slate-100">
+                      {estimation.description}
+                    </div>
+                  </div>
+                )}
               </div>
 
-              {/* Notes & Scope Description */}
-              {estimation.description && (
-                <div className="bg-white rounded border border-slate-200 p-5 shadow-sm">
-                  <h3 className="text-sm  text-slate-800 mb-2 flex items-center gap-2">
-                    <FileText size={16} className="text-blue-600" /> Scope & Description
+              {/* Right Column: Client & Deal Cards */}
+              <div className="space-y-6">
+
+                {/* Client */}
+                <div className="bg-white rounded-lg border border-slate-200 shadow-sm p-5">
+                  <h3 className="text-sm font-semibold text-slate-800 mb-2 flex items-center gap-2">
+                    <Building2 size={16} className="text-blue-600" /> Client
                   </h3>
-                  <div className="text-xs text-slate-600 leading-relaxed whitespace-pre-wrap bg-slate-50 p-3.5 rounded border border-slate-100">
-                    {estimation.description}
-                  </div>
+                  <dl className="text-xs">
+                    <div className="flex items-start justify-between gap-4 py-2 border-b border-slate-100 last:border-0"><dt className="text-slate-500 shrink-0">Company</dt><dd className="text-right font-medium text-slate-800 break-words min-w-0">{estimation.client_name || '—'}</dd></div>
+                    <div className="flex items-start justify-between gap-4 py-2 border-b border-slate-100 last:border-0"><dt className="text-slate-500 shrink-0">Contact</dt><dd className="text-right font-medium text-slate-800 break-words min-w-0">{estimation.contact_name || '—'}</dd></div>
+                    <div className="flex items-start justify-between gap-4 py-2 border-b border-slate-100 last:border-0"><dt className="text-slate-500 shrink-0">Billing address</dt><dd className="text-right font-medium text-slate-800 break-words min-w-0">{estimation.bill_to || '—'}</dd></div>
+                  </dl>
                 </div>
-              )}
+
+                {/* Deal */}
+                <div className="bg-white rounded-lg border border-slate-200 shadow-sm p-5">
+                  <h3 className="text-sm font-semibold text-slate-800 mb-2 flex items-center gap-2">
+                    <Briefcase size={16} className="text-blue-600" /> Deal
+                  </h3>
+                  <dl className="text-xs">
+                    <div className="flex items-start justify-between gap-4 py-2 border-b border-slate-100 last:border-0"><dt className="text-slate-500 shrink-0">Deal</dt><dd className="text-right font-medium text-slate-800 break-words min-w-0">{estimation.deal_id ? 'DEAL-' + estimation.deal_id : 'Not linked'}</dd></div>
+                    <div className="flex items-start justify-between gap-4 py-2 border-b border-slate-100 last:border-0"><dt className="text-slate-500 shrink-0">Project</dt><dd className="text-right font-medium text-slate-800 break-words min-w-0">{estimation.project_name || '—'}</dd></div>
+                    <div className="flex items-start justify-between gap-4 py-2 border-b border-slate-100 last:border-0"><dt className="text-slate-500 shrink-0">Prepared by</dt><dd className="text-right font-medium text-slate-800 break-words min-w-0">{estimation.creator_first_name ? `${estimation.creator_first_name} ${estimation.creator_last_name || ''}`.trim() : 'Not recorded'}</dd></div>
+                  </dl>
+                </div>
+
+                {/* Dates */}
+                <div className="bg-white rounded-lg border border-slate-200 shadow-sm p-5">
+                  <h3 className="text-sm font-semibold text-slate-800 mb-2 flex items-center gap-2">
+                    <Calendar size={16} className="text-blue-600" /> Dates
+                  </h3>
+                  <dl className="text-xs">
+                    <div className="flex items-start justify-between gap-4 py-2 border-b border-slate-100 last:border-0"><dt className="text-slate-500 shrink-0">Estimate date</dt><dd className="text-right font-medium text-slate-800 break-words min-w-0">{fmtDay(estimation.estimate_date)}</dd></div>
+                    <div className="flex items-start justify-between gap-4 py-2 border-b border-slate-100 last:border-0"><dt className="text-slate-500 shrink-0">Valid until</dt><dd className="text-right font-medium text-slate-800 break-words min-w-0">{fmtDay(estimation.expiry_date)}</dd></div>
+                  </dl>
+                </div>
+              </div>
             </div>
-
-            {/* Right Column: Client & Deal Cards */}
-            <div className="space-y-6">
-
-              {/* Client Info Card */}
-              <div className="bg-white rounded border border-slate-200 p-5 shadow-sm">
-                <h3 className="text-sm  text-slate-800 mb-3 flex items-center gap-2">
-                  <Building2 size={16} className="text-blue-600" /> Client Information
-                </h3>
-                <div className="space-y-3 text-xs">
-                  <div>
-                    <p className="text-slate-400 font-medium">Company Name</p>
-                    <p className=" text-slate-800 text-sm mt-0.5">{estimation.client_name || 'N/A'}</p>
-                  </div>
-                  {estimation.contact_name && (
-                    <div>
-                      <p className="text-slate-400 font-medium">Contact Person</p>
-                      <p className="font-medium text-slate-700 mt-0.5">{estimation.contact_name}</p>
-                    </div>
-                  )}
-                  {estimation.bill_to && (
-                    <div>
-                      <p className="text-slate-400 font-medium">Billing Address</p>
-                      <p className="text-slate-600 mt-0.5">{estimation.bill_to}</p>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Deal Info Card */}
-              <div className="bg-white rounded border border-slate-200 p-5 shadow-sm">
-                <h3 className="text-sm  text-slate-800 mb-3 flex items-center gap-2">
-                  <Briefcase size={16} className="text-blue-600" /> Deal Information
-                </h3>
-                <div className="space-y-3 text-xs">
-                  <div>
-                    <p className="text-slate-400 font-medium">Linked Deal ID</p>
-                    <p className=" text-slate-800 text-sm mt-0.5">
-                      {estimation.deal_id ? `#DEAL-${estimation.deal_id}` : 'Unassigned'}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-slate-400 font-medium">Project Name</p>
-                    <p className="font-medium text-slate-700 mt-0.5">{estimation.project_name || 'N/A'}</p>
-                  </div>
-                  <div>
-                    <p className="text-slate-400 font-medium">Sales Owner / Estimator</p>
-                    <p className="font-medium text-slate-700 mt-0.5">
-                      {estimation.creator_first_name ? `${estimation.creator_first_name} ${estimation.creator_last_name || ''}` : 'Sales Rep'}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Validity & Expiry Card */}
-              <div className="bg-white rounded border border-slate-200 p-5 shadow-sm">
-                <h3 className="text-sm  text-slate-800 mb-3 flex items-center gap-2">
-                  <Calendar size={16} className="text-blue-600" /> Estimation Dates
-                </h3>
-                <div className="space-y-2.5 text-xs">
-                  <div className="flex justify-between items-center bg-slate-50 p-2.5 rounded border border-slate-100">
-                    <span className="text-slate-500">Estimate Date:</span>
-                    <span className=" text-slate-800">
-                      {estimation.estimate_date ? new Date(estimation.estimate_date).toLocaleDateString() : 'N/A'}
-                    </span>
-                  </div>
-                  <div className="flex justify-between items-center bg-slate-50 p-2.5 rounded border border-slate-100">
-                    <span className="text-slate-500">Valid Until:</span>
-                    <span className=" text-slate-800">
-                      {estimation.expiry_date ? new Date(estimation.expiry_date).toLocaleDateString() : 'N/A'}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
+          </>
         )}
 
         {/* Tab 2: Revision History Inspector */}
@@ -591,7 +555,7 @@ const EstimationDetailsPage = ({ estimationId, onBack, onEdit }) => {
               {revisions.map((rev) => (
                 <div
                   key={rev.id}
-                  className={`p-4 rounded border transition-all ${rev.id === estimation.id ? 'border-blue-500 bg-blue-50/50 shadow-sm' : 'border-slate-200 bg-white hover:border-slate-300'
+                  className={`p-4 rounded border transition-all ${rev.id === estimation.id ? 'border-blue-500 /50 shadow-sm' : 'border-slate-200 bg-white hover:border-slate-300'
                     }`}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">

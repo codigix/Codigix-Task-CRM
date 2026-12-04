@@ -4,7 +4,7 @@ import { Briefcase, CheckCircle, Clock } from 'lucide-react';
 const ProjectKPISummary = ({ projects = [] }) => {
   const totalProjects = projects.length;
   const completedProjects = projects.filter(p => p.status === 'Completed').length;
-  const activeProjects = projects.filter(p => 
+  const activeProjects = projects.filter(p =>
     p.status && ['In Progress', 'Planning', 'Active'].includes(p.status)
   ).length;
 
@@ -16,7 +16,7 @@ const ProjectKPISummary = ({ projects = [] }) => {
       label: 'Total Projects',
       value: totalProjects,
       icon: Briefcase,
-      bgColor: 'bg-blue-50',
+      bgColor: '',
       textColor: 'text-white ',
       borderColor: 'border-blue-200',
     },

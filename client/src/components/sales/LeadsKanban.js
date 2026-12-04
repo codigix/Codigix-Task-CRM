@@ -225,7 +225,7 @@ const LeadsKanban = () => {
                     <p className="text-[12px] text-[#6B7280] ">{column.count} Leads - {column.totalValue}</p>
                   </div>
                   <div className="flex items-center gap-1">
-                    <button className=" hover:bg-blue-50 p-1 rounded transition-colors"><Plus size={15} /></button>
+                    <button className=" hover: p-1 rounded transition-colors"><Plus size={15} /></button>
                     <button className="text-gray-400 hover:bg-gray-100 p-1 border border-gray-200 rounded transition-colors"><MoreVertical size={16} /></button>
                   </div>
                 </div>

@@ -23,10 +23,10 @@ export const receiptPdfUrl = (id, download) => `${API_BASE_URL}/sales-pdf/receip
 export const statementPdfUrl = (companyId, from) => `${API_BASE_URL}/sales-pdf/statement/${companyId}${from ? `?from=${from}` : ''}`;
 
 export const INVOICE_STATUS_STYLE = {
-  Draft: 'bg-gray-100 text-gray-700 ring-gray-300', Sent: 'bg-blue-50 text-blue-800 ring-blue-200', 'Partially Paid': 'bg-amber-50 text-amber-800 ring-amber-200',
-  Overdue: 'bg-red-50 text-red-700 ring-red-200', Paid: 'bg-emerald-50 text-emerald-800 ring-emerald-200'
+  Draft: 'bg-gray-100 text-gray-700 ring-gray-300', Sent: ' text-blue-800 ring-blue-200', 'Partially Paid': 'bg-amber-50 text-amber-800 ring-amber-200',
+  Overdue: 'bg-red-50 text-red-700 ring-red-200', Paid: ' text-emerald-800 ring-emerald-200'
 };
-export const CUSTOMER_TYPE_STYLE = { Customer: 'bg-emerald-50 text-emerald-800 ring-emerald-200', Prospect: 'bg-sky-50 text-sky-800 ring-sky-200', Inactive: 'bg-gray-100 text-gray-600 ring-gray-300' };
+export const CUSTOMER_TYPE_STYLE = { Customer: ' text-emerald-800 ring-emerald-200', Prospect: 'bg-sky-50 text-sky-800 ring-sky-200', Inactive: 'bg-gray-100 text-gray-600 ring-gray-300' };
 export const monthLabel = (ym) => new Date(`${ym}-01T12:00:00`).toLocaleDateString('en-GB', { month: 'short', year: '2-digit' });
 export const shortMoney = (n) => {
   const v = Number(n) || 0; const a = Math.abs(v);
@@ -185,5 +185,5 @@ export const proposalApi = async (path, opts = {}) => {
 };
 export const proposalPdfUrl = (id, download) => `${API_BASE_URL}/sales-proposals/${id}/pdf${download ? '?download=1' : ''}`;
 export const PROPOSAL_STATUS_STYLE = {
-  Draft: 'bg-gray-100 text-gray-700 ring-gray-300', Sent: 'bg-blue-50 text-blue-800 ring-blue-200', Accepted: 'bg-emerald-50 text-emerald-800 ring-emerald-200', Declined: 'bg-red-50 text-red-700 ring-red-200'
+  Draft: 'bg-gray-100 text-gray-700 ring-gray-300', Sent: ' text-blue-800 ring-blue-200', Accepted: ' text-emerald-800 ring-emerald-200', Declined: 'bg-red-50 text-red-700 ring-red-200'
 };

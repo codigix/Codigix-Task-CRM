@@ -624,7 +624,7 @@ const SeoGmbPredictiveAnalysisPage = () => {
           <div className="space-y-3">
             {[
               { id: 'Traffic Forecast', label: 'Traffic Forecast', desc: 'Predict website traffic for the future', icon: TrendingUp, color: 'text-indigo-600', bg: 'bg-indigo-50' },
-              { id: 'Keyword Forecast', label: 'Keyword Forecast', desc: 'Predict keyword rankings and performance', icon: Search, color: 'text-blue-600', bg: 'bg-blue-50' },
+              { id: 'Keyword Forecast', label: 'Keyword Forecast', desc: 'Predict keyword rankings and performance', icon: Search, color: 'text-blue-600', bg: '' },
               { id: 'AI Visibility Forecast', label: 'AI Visibility Forecast', desc: 'Predict visibility in AI search engines', icon: Cpu, color: 'text-green-600', bg: 'bg-green-50' },
               { id: 'Conversions Forecast', label: 'Conversions Forecast', desc: 'Predict conversions and leads', icon: Link, color: 'text-orange-500', bg: 'bg-orange-50' },
               { id: 'Revenue Forecast', label: 'Revenue Forecast', desc: 'Predict revenue and business growth', icon: FileText, color: 'text-teal-600', bg: 'bg-teal-50' },

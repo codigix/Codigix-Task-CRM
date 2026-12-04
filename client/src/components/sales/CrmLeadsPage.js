@@ -289,8 +289,8 @@ const CrmLeadsPage = () => {
   };
 
   const statusColors = {
-    'New': { dot: 'bg-blue-500', light: 'bg-blue-50', text: 'text-blue-700' },
-    'Not Contacted': { dot: 'bg-blue-500', light: 'bg-blue-50', text: 'text-blue-700' },
+    'New': { dot: '0', light: '', text: 'text-blue-700' },
+    'Not Contacted': { dot: '0', light: '', text: 'text-blue-700' },
 
     'Contacted': { dot: '', light: 'bg-yellow-50', text: 'text-yellow-700' },
     'Qualified': { dot: 'bg-green-500', light: 'bg-green-50', text: 'text-green-700' },
@@ -300,7 +300,7 @@ const CrmLeadsPage = () => {
   const sourceColors = {
     'Website': { light: 'bg-indigo-50', text: 'text-indigo-700' },
     'Referral': { light: 'bg-pink-50', text: 'text-pink-700' },
-    'Social Media': { light: 'bg-blue-50', text: 'text-blue-700' },
+    'Social Media': { light: '', text: 'text-blue-700' },
     'Google Ads': { light: 'bg-orange-50', text: 'text-orange-700' },
     'LinkedIn': { light: 'bg-cyan-50', text: 'text-cyan-700' },
     'Email': { light: 'bg-teal-50', text: 'text-teal-700' },
@@ -574,11 +574,11 @@ const CrmLeadsPage = () => {
                     onDragOver={handleDragOver}
                     onDrop={() => handleDrop(statusObj.status)}
                   >
-                    <div className={`${statusColors[statusObj.status]?.light || 'bg-blue-50'} border-b-2 ${statusColors[statusObj.status]?.dot.replace('bg-', 'border-') || 'border-blue-500'} rounded-t-lg p-3 mb-4`}>
+                    <div className={`${statusColors[statusObj.status]?.light || ''} border-b-2 ${statusColors[statusObj.status]?.dot.replace('bg-', 'border-') || 'border-blue-500'} rounded-t-lg p-3 mb-4`}>
                       <div className="flex items-center justify-between">
                         <div>
                           <div className="flex items-center gap-3 mb-1">
-                            <div className={`w-2.5 h-2.5 rounded ${statusColors[statusObj.status]?.dot || 'bg-blue-500'} `}></div>
+                            <div className={`w-2.5 h-2.5 rounded ${statusColors[statusObj.status]?.dot || '0'} `}></div>
                             <h3 className={`text-sm font-[500] ${statusColors[statusObj.status]?.text || 'text-blue-700'}`}>{statusObj.status}</h3>
                           </div>
                           <div className="px-1">
@@ -588,7 +588,7 @@ const CrmLeadsPage = () => {
                           </div>
                         </div>
                         <div className="flex items-center gap-1 relative">
-                          <button className=" hover:bg-blue-50 p-1 rounded transition-colors">
+                          <button className=" hover: p-1 rounded transition-colors">
                             <Plus size={15} />
                           </button>
                           <button

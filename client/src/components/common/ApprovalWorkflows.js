@@ -229,7 +229,7 @@ const ApprovalWorkflows = () => {
                 </div>
 
                 {approval.approval_type === 'Quotation Discount' && (
-                  <div className="bg-blue-50 rounded p-3 mb-3">
+                  <div className=" rounded p-3 mb-3">
                     <p className="text-sm  text-blue-900">Discount Request</p>
                     <div className="grid grid-cols-2 gap-2 mt-2 text-sm">
                       <div>

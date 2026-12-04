@@ -22,7 +22,7 @@ const PriorityBadge = ({ priority }) => {
 };
 
 const TypeBadge = ({ type }) => {
-  let colors = 'text-blue-600 bg-blue-50 border-blue-100';
+  let colors = 'text-blue-600  border-blue-100';
   return <span className={`text-xs  tracking-wide  px-2 py-1 rounded border ${colors}`}>{type}</span>;
 };
 
@@ -31,7 +31,7 @@ const StatusBadge = ({ status }) => {
   switch (status) {
     case 'Approved': colors = 'text-green-600 bg-green-50 px-2 py-0.5 rounded text-xs font-medium border border-green-100'; break;
     case 'In Review': colors = 'text-orange-600 bg-orange-50 px-2 py-0.5 rounded text-xs font-medium border border-orange-100'; break;
-    case 'Ready for Test': colors = 'text-blue-600 bg-blue-50 px-2 py-0.5 rounded text-xs font-medium border border-blue-100'; break;
+    case 'Ready for Test': colors = 'text-blue-600  px-2 py-0.5 rounded text-xs font-medium border border-blue-100'; break;
     case 'Rejected': colors = 'text-red-600 bg-red-50 px-2 py-0.5 rounded text-xs font-medium border border-red-100'; break;
     case 'Draft': colors = 'text-gray-600 bg-gray-50 px-2 py-0.5 rounded text-xs font-medium border border-gray-200'; break;
     default: colors = 'text-gray-500';
@@ -293,7 +293,7 @@ const ITTestCasesPage = () => {
             </div>
 
             <div className="border border-gray-100 rounded p-3 bg-white  flex flex-col justify-center relative">
-              <div className="absolute top-3 left-3 w-8 h-8 bg-blue-50 rounded flex items-center justify-center text-blue-600">
+              <div className="absolute top-3 left-3 w-8 h-8  rounded flex items-center justify-center text-blue-600">
                 <Check size={16} />
               </div>
               <div className="pl-11">
@@ -386,7 +386,7 @@ const ITTestCasesPage = () => {
             </div>
 
             <div className="flex items-end gap-2 ml-auto mt-4">
-              <button className="flex items-center gap-2 px-4 py-1.5 border border-blue-200 text-blue-600 bg-blue-50 rounded font-medium text-xs ">
+              <button className="flex items-center gap-2 px-4 py-1.5 border border-blue-200 text-blue-600  rounded font-medium text-xs ">
                 <Filter size={14} /> Filters
               </button>
               <button className="p-1.5 border border-gray-200 bg-white text-gray-500 rounded hover:bg-gray-50 ">
@@ -491,7 +491,7 @@ const ITTestCasesPage = () => {
                     {Array.from({ length: tcPageCount }, (_, i) => i + 1).filter(n => n === 1 || n === tcPageCount || Math.abs(n - tcSafePage) <= 1).map((n, i, arr) => (
                       <React.Fragment key={n}>
                         {i > 0 && n - arr[i - 1] > 1 && <span className="mx-1 text-gray-400">…</span>}
-                        <button onClick={() => setTcPage(n)} className={`w-7 h-7 flex items-center justify-center rounded ${n === tcSafePage ? 'border border-blue-600 bg-blue-50 text-blue-600 font-medium' : 'hover:bg-gray-100'}`}>{n}</button>
+                        <button onClick={() => setTcPage(n)} className={`w-7 h-7 flex items-center justify-center rounded ${n === tcSafePage ? 'border border-blue-600  text-blue-600 font-medium' : 'hover:bg-gray-100'}`}>{n}</button>
                       </React.Fragment>
                     ))}
                     <button disabled={tcSafePage >= tcPageCount} onClick={() => setTcPage(tcSafePage + 1)} className="w-7 h-7 flex items-center justify-center rounded text-gray-500 hover:bg-gray-100 disabled:opacity-40" aria-label="Next page">&gt;</button>
@@ -543,7 +543,7 @@ const ITTestCasesPage = () => {
                       <div className="text-gray-500">{testCases.filter(t => t.status === 'In Review').length}</div>
                     </div>
                     <div className="flex items-center justify-between text-xs">
-                      <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded bg-blue-500"></span><span className="text-gray-700 font-medium">Ready for Test</span></div>
+                      <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded 0"></span><span className="text-gray-700 font-medium">Ready for Test</span></div>
                       <div className="text-gray-500">{testCases.filter(t => t.status === 'Ready for Test').length}</div>
                     </div>
                     <div className="flex items-center justify-between text-xs">

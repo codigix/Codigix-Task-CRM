@@ -385,7 +385,7 @@ const ITIssueDescription = ({
                 className="w-full text-xs p-3 focus:outline-none font-sans leading-relaxed text-gray-800 bg-white min-h-[180px] outline-none prose prose-xs max-w-none [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_h3]:text-sm [&_h3]: [&_h3]:text-gray-900 [&_h3]:mt-2 [&_h3]:mb-1 [&_strong]: [&_b]: [&_a]:text-blue-600 [&_a]:underline [&_img]:w-fit [&_img]:rounded [&_img]:cursor-pointer [&_img]:hover:opacity-90"
               />
               {isUploadingFile && (
-                <div className="flex items-center gap-2 px-3 py-1.5 text-xs text-blue-600 border-t border-gray-200 bg-blue-50/50">
+                <div className="flex items-center gap-2 px-3 py-1.5 text-xs text-blue-600 border-t border-gray-200 /50">
                   <div className="w-3 h-3 border-2 border-blue-500 border-t-transparent rounded animate-spin" />
                   Uploading file…
                 </div>
@@ -482,7 +482,7 @@ const ITIssueDescription = ({
             }
           }}
           className={`rounded border-2 border-dashed transition-all p-3 text-center cursor-pointer ${isDraggingAttachments
-            ? 'border-blue-500 bg-blue-50/70 shadow-inner'
+            ? 'border-blue-500 /70 shadow-inner'
             : 'border-gray-200 hover:border-blue-400 hover:bg-gray-50/60'
             }`}
           onClick={() => fileInputRef.current?.click()}
@@ -496,7 +496,7 @@ const ITIssueDescription = ({
         </div>
 
         {uploadingAttachment && (
-          <div className="flex items-center gap-2 p-2 bg-blue-50 border border-blue-200 rounded text-xs text-blue-700">
+          <div className="flex items-center gap-2 p-2  border border-blue-200 rounded text-xs text-blue-700">
             <div className="w-3.5 h-3.5 border-2 border-blue-600 border-t-transparent rounded animate-spin shrink-0" />
             <span>Uploading attachment...</span>
           </div>
@@ -514,7 +514,7 @@ const ITIssueDescription = ({
               return (
                 <div
                   key={idx}
-                  className="p-2 border border-gray-200 rounded flex items-center justify-between bg-white hover:border-blue-300 hover:bg-blue-50/20 transition shadow-sm group"
+                  className="p-2 border border-gray-200 rounded flex items-center justify-between bg-white hover:border-blue-300 hover:/20 transition shadow-sm group"
                 >
                   <div
                     className="flex items-center gap-2.5 cursor-pointer truncate min-w-0 flex-1"
@@ -548,7 +548,7 @@ const ITIssueDescription = ({
                         PDF
                       </div>
                     ) : (
-                      <div className="w-9 h-9 rounded bg-blue-50 text-blue-600 flex items-center justify-center text-sm shrink-0 border border-blue-100">
+                      <div className="w-9 h-9 rounded  text-blue-600 flex items-center justify-center text-sm shrink-0 border border-blue-100">
                         <FileText size={16} />
                       </div>
                     )}

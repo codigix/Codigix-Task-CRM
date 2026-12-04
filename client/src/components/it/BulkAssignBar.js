@@ -62,12 +62,12 @@ export default function BulkAssignBar({ count, usersList, busy, onAssign, status
             </div>
             <div className="max-h-64 overflow-y-auto py-1">
               {(!q.trim() || 'unassigned'.includes(q.trim().toLowerCase())) && (
-                <button type="button" onClick={() => pick('Unassigned')} className="w-full text-left px-3 py-1.5 text-xs hover:bg-blue-50 flex items-center gap-2 text-gray-600 cursor-pointer">
+                <button type="button" onClick={() => pick('Unassigned')} className="w-full text-left px-3 py-1.5 text-xs hover: flex items-center gap-2 text-gray-600 cursor-pointer">
                   <span className="w-5 h-5 rounded bg-gray-200 flex items-center justify-center"><User size={11} /></span> Unassigned
                 </button>
               )}
               {people.map(n => (
-                <button key={n} type="button" onClick={() => pick(n)} className="w-full text-left px-3 py-1.5 text-xs hover:bg-blue-50 flex items-center gap-2 cursor-pointer">
+                <button key={n} type="button" onClick={() => pick(n)} className="w-full text-left px-3 py-1.5 text-xs hover: flex items-center gap-2 cursor-pointer">
                   <span className="w-5 h-5 rounded bg-blue-100 text-blue-700 flex items-center justify-center text-[10px] shrink-0">{n.substring(0, 2).toUpperCase()}</span>
                   <span className="truncate">{n}</span>
                 </button>
@@ -92,7 +92,7 @@ export default function BulkAssignBar({ count, usersList, busy, onAssign, status
               <div className="px-3 py-1 text-[10px] uppercase tracking-wider text-gray-400">Move {count} to column</div>
               {statuses.map(st => (
                 <button key={st} type="button" onClick={() => { setMoveOpen(false); onMove(st); }}
-                  className="w-full text-left px-3 py-1.5 text-xs hover:bg-emerald-50 cursor-pointer">{String(st).toLowerCase().replace(/\b\w/g, ch => ch.toUpperCase())}</button>
+                  className="w-full text-left px-3 py-1.5 text-xs hover: cursor-pointer">{String(st).toLowerCase().replace(/\b\w/g, ch => ch.toUpperCase())}</button>
               ))}
             </div>
           )}

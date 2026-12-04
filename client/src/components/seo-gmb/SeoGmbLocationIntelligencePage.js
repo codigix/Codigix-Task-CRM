@@ -252,7 +252,7 @@ const SeoGmbLocationIntelligencePage = () => {
             <div className="space-y-3">
               {[
                 { name: 'Your Business', val: 24.6, color: 'bg-red-600' },
-                { name: 'Competitor A', val: 21.3, color: 'bg-blue-500' },
+                { name: 'Competitor A', val: 21.3, color: '0' },
                 { name: 'Competitor B', val: 18.2, color: 'bg-green-500' },
                 { name: 'Competitor C', val: 15.7, color: 'bg-yellow-500' },
                 { name: 'Others', val: 20.2, color: 'bg-gray-400' },
@@ -408,7 +408,7 @@ const SeoGmbLocationIntelligencePage = () => {
                   <tr key={idx} className="text-gray-700">
                     <td className="py-2.5 font-medium">{row.q}</td>
                     <td className="py-2.5 text-center">
-                      <span className="px-2 py-0.5 rounded text-[9px]  bg-blue-50 text-blue-600">{row.i}</span>
+                      <span className="px-2 py-0.5 rounded text-[9px]   text-blue-600">{row.i}</span>
                     </td>
                     <td className="py-2.5 text-center ">{row.s.toLocaleString()}</td>
                   </tr>

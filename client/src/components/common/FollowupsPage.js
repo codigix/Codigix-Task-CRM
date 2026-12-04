@@ -833,7 +833,7 @@ const FollowupsPage = () => {
         if (!entityStatus && !quotStatus) return <span className="text-xs text-gray-400">N/A</span>;
 
         let colorClass = 'bg-gray-50 text-gray-600';
-        if (['Quotation', 'Revised Quotation', 'Sent'].includes(entityStatus || quotStatus)) colorClass = 'bg-blue-50 text-blue-600';
+        if (['Quotation', 'Revised Quotation', 'Sent'].includes(entityStatus || quotStatus)) colorClass = ' text-blue-600';
         else if (['Won', 'Accepted'].includes(entityStatus || quotStatus)) colorClass = 'bg-green-50 text-green-600';
         else if (['Lost', 'Declined'].includes(entityStatus || quotStatus)) colorClass = 'bg-red-50 text-red-600';
         else if (['Draft'].includes(entityStatus || quotStatus)) colorClass = 'bg-yellow-50 text-yellow-600';
@@ -945,7 +945,7 @@ const FollowupsPage = () => {
       label: 'Priority',
       render: (priority) => (
         <span className={`px-2 py-0.5 rounded text-xs  ${priority === 'High' ? 'bg-orange-50 text-orange-600' :
-          priority === 'Medium' ? 'bg-blue-50 text-blue-600' :
+          priority === 'Medium' ? ' text-blue-600' :
             'bg-green-50 text-green-600'
           }`}>
           {priority}
@@ -956,7 +956,7 @@ const FollowupsPage = () => {
       key: 'status',
       label: 'Status',
       render: (status) => (
-        <span className={`px-2 py-0.5 rounded text-xs  ${status === 'Scheduled' ? 'bg-blue-50 text-blue-600' :
+        <span className={`px-2 py-0.5 rounded text-xs  ${status === 'Scheduled' ? ' text-blue-600' :
           status === 'Completed' ? 'bg-green-50 text-green-600' :
             status === 'Pending' ? 'bg-orange-50 text-orange-600' :
               status === 'Overdue' ? 'bg-red-50 text-red-600' :
@@ -981,7 +981,7 @@ const FollowupsPage = () => {
         }
         // Neutral/Follow-up outcomes
         else if (['Call Back Later', 'Follow-up Required', 'No Answer', 'Neutral'].includes(outcome)) {
-          colorClass = 'text-blue-700 bg-blue-50 border-blue-100';
+          colorClass = 'text-blue-700  border-blue-100';
         }
         // Negative/Unqualified outcomes
         else if (['Not Interested', 'Wrong Number', 'Lost', 'Unsuccessful', 'Declined'].includes(outcome)) {
@@ -1105,7 +1105,7 @@ const FollowupsPage = () => {
                   <button
                     onClick={(e) => { e.stopPropagation(); setEditingFollowup(row); setIsAddModalOpen(true); }}
                     title="Edit Follow-up"
-                    className="p-1.5 text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                    className="p-1.5 text-blue-600 hover: rounded transition-colors"
                   >
                     <Edit2 size={15} />
                   </button>
@@ -1727,7 +1727,7 @@ const FollowupsPage = () => {
                                 if (!entityStatus && !quotStatus) return <span className="text-xs text-gray-400">N/A</span>;
 
                                 let colorClass = 'bg-gray-50 text-gray-600';
-                                if (['Quotation', 'Revised Quotation', 'Sent'].includes(entityStatus || quotStatus)) colorClass = 'bg-blue-50 text-blue-600';
+                                if (['Quotation', 'Revised Quotation', 'Sent'].includes(entityStatus || quotStatus)) colorClass = ' text-blue-600';
                                 else if (['Won', 'Accepted'].includes(entityStatus || quotStatus)) colorClass = 'bg-green-50 text-green-600';
                                 else if (['Lost', 'Declined'].includes(entityStatus || quotStatus)) colorClass = 'bg-red-50 text-red-600';
                                 else if (['Draft'].includes(entityStatus || quotStatus)) colorClass = 'bg-yellow-50 text-yellow-600';
@@ -1750,7 +1750,7 @@ const FollowupsPage = () => {
                                         className="flex items-center gap-1 cursor-pointer group/q"
                                         title="Click to view/access quotation"
                                       >
-                                        <span className={`text-[9px] ${quotStatus === 'Accepted' ? 'bg-green-50 text-green-700 border-green-200' : quotStatus === 'Declined' ? 'bg-red-50 text-red-700 border-red-200' : 'bg-blue-50 text-blue-700 border-blue-200'} px-1.5 py-0.5 rounded border font-medium group-hover/q:underline flex items-center gap-1`}>
+                                        <span className={`text-[9px] ${quotStatus === 'Accepted' ? 'bg-green-50 text-green-700 border-green-200' : quotStatus === 'Declined' ? 'bg-red-50 text-red-700 border-red-200' : ' text-blue-700 border-blue-200'} px-1.5 py-0.5 rounded border font-medium group-hover/q:underline flex items-center gap-1`}>
                                           Quotation: {quotStatus}
                                         </span>
                                         {revisions > 0 && (
@@ -1765,7 +1765,7 @@ const FollowupsPage = () => {
                                     )}
                                     {client.followups.some(f => (f.outcome && f.outcome.toLowerCase().includes('proposal'))) && (
                                       (client.last_followup?.latest_proposal_id || client.followups.some(f => f.latest_proposal_id)) ? (
-                                        <span className={`text-[9px] ${client.last_followup?.latest_proposal_status === 'Sent' ? 'bg-green-50 text-green-700 border-green-200' : 'bg-blue-50 text-blue-700 border-blue-200'} px-1.5 py-0.5 rounded border font-medium w-fit mt-1`}>
+                                        <span className={`text-[9px] ${client.last_followup?.latest_proposal_status === 'Sent' ? 'bg-green-50 text-green-700 border-green-200' : ' text-blue-700 border-blue-200'} px-1.5 py-0.5 rounded border font-medium w-fit mt-1`}>
                                           Proposal: {client.last_followup?.latest_proposal_status || 'Created'}
                                         </span>
                                       ) : (
@@ -1874,7 +1874,7 @@ const FollowupsPage = () => {
                                               </td>
                                               <td className="p-2 text-xs text-gray-700 font-[500] w-fit truncate" title={f.subject}>{f.subject}</td>
                                               <td className="p-2">
-                                                <span className={`px-2 py-0.5 rounded text-xs  ${f.status === 'Scheduled' ? 'bg-blue-50 text-blue-600' :
+                                                <span className={`px-2 py-0.5 rounded text-xs  ${f.status === 'Scheduled' ? ' text-blue-600' :
                                                   f.status === 'Completed' ? 'bg-green-50 text-green-600' :
                                                     'bg-red-50 text-red-600'
                                                   }`}>
@@ -1905,12 +1905,12 @@ const FollowupsPage = () => {
                                                       if (propId || isSent) {
                                                         return (
                                                           <div className="flex items-center gap-1">
-                                                            <span className={`text-[9px] ${isSent ? 'bg-green-50 text-green-700 border-green-200' : 'bg-blue-50 text-blue-700 border-blue-200'} px-1.5 py-0.5 rounded border font-medium whitespace-nowrap`}>
+                                                            <span className={`text-[9px] ${isSent ? 'bg-green-50 text-green-700 border-green-200' : ' text-blue-700 border-blue-200'} px-1.5 py-0.5 rounded border font-medium whitespace-nowrap`}>
                                                               Proposal: {isSent ? 'Sent' : (propStatus || 'Created')}
                                                             </span>
                                                             <button
                                                               onClick={(e) => { e.stopPropagation(); openViewProposal(f); }}
-                                                              className="p-1 text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                                                              className="p-1 text-blue-600 hover: rounded transition-colors"
                                                               title="View Proposal"
                                                             >
                                                               <Eye size={12} />
@@ -1918,7 +1918,7 @@ const FollowupsPage = () => {
                                                             {!isSent && (
                                                               <button
                                                                 onClick={(e) => { e.stopPropagation(); openSendProposal(f); }}
-                                                                className="p-1 text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                                                                className="p-1 text-blue-600 hover: rounded transition-colors"
                                                                 title="Send Proposal via Email"
                                                               >
                                                                 <Send size={12} />
@@ -1943,7 +1943,7 @@ const FollowupsPage = () => {
                                                         <div className="flex items-center gap-1">
                                                           <span
                                                             onClick={(e) => { e.stopPropagation(); openQuotationModal(f, false); }}
-                                                            className={`text-[9px] ${getAttemptQuotationStatus(f, client, idx) === 'Revised' ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-green-50 text-green-700 border-green-200'} px-1.5 py-0.5 rounded border font-medium whitespace-nowrap cursor-pointer hover:underline`}
+                                                            className={`text-[9px] ${getAttemptQuotationStatus(f, client, idx) === 'Revised' ? ' text-blue-700 border-blue-200' : 'bg-green-50 text-green-700 border-green-200'} px-1.5 py-0.5 rounded border font-medium whitespace-nowrap cursor-pointer hover:underline`}
                                                             title="Click to view quotation"
                                                           >
                                                             Quotation: {getAttemptQuotationStatus(f, client, idx)}
@@ -1957,7 +1957,7 @@ const FollowupsPage = () => {
                                                           </span>
                                                           <button
                                                             onClick={(e) => { e.stopPropagation(); openQuotationModal(f, false); }}
-                                                            className="p-1 text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                                                            className="p-1 text-blue-600 hover: rounded transition-colors"
                                                             title="View Quotation"
                                                           >
                                                             <Calculator size={12} />
@@ -2040,7 +2040,7 @@ const FollowupsPage = () => {
                                                   {!isFinalized && (
                                                     <button
                                                       onClick={(e) => { e.stopPropagation(); setEditingFollowup(f); setIsAddModalOpen(true); }}
-                                                      className="p-1 text-blue-600 hover:bg-blue-50 rounded"
+                                                      className="p-1 text-blue-600 hover: rounded"
                                                       title="Edit Follow-up"
                                                     >
                                                       <Edit2 size={14} />

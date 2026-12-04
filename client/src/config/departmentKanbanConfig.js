@@ -14,7 +14,7 @@ export const DEPARTMENT_KANBAN_CONFIG = {
     // Work item types (Jira style). The kind of work (GMB, SEO, design, video...) is a label.
     // Subtasks are created inside a task (its Subtasks list), so "Subtask" is not picked here.
     issueTypes: [
-      { name: 'Task', icon: CheckSquare, color: 'text-blue-500 bg-blue-50', description: 'General task or deliverable' },
+      { name: 'Task', icon: CheckSquare, color: 'text-blue-500 ', description: 'General task or deliverable' },
       { name: 'Story', icon: Bookmark, color: 'text-green-500 bg-green-50', description: 'User story or feature' },
       { name: 'Bug', icon: AlertCircle, color: 'text-red-500 bg-red-50', description: 'Defect or something broken' },
     ],
@@ -33,7 +33,7 @@ export const DEPARTMENT_KANBAN_CONFIG = {
     ],
     // Same work item types as IT; campaign / design / video / content / SEO / GMB / social are labels.
     issueTypes: [
-      { name: 'Task', icon: CheckSquare, color: 'text-blue-500 bg-blue-50', description: 'General marketing task' },
+      { name: 'Task', icon: CheckSquare, color: 'text-blue-500 ', description: 'General marketing task' },
       { name: 'Story', icon: Bookmark, color: 'text-green-500 bg-green-50', description: 'A larger piece of work or feature' },
       { name: 'Bug', icon: AlertCircle, color: 'text-red-500 bg-red-50', description: 'Website error, tracking or publishing issue' }
     ],
@@ -56,7 +56,7 @@ export const DEPARTMENT_KANBAN_CONFIG = {
       { id: 'CO', name: 'Customer Onboarding (CO)', code: 'CO' },
     ],
     issueTypes: [
-      { name: 'Task', icon: CheckSquare, color: 'text-blue-500 bg-blue-50', description: 'Sales follow-up or meeting' },
+      { name: 'Task', icon: CheckSquare, color: 'text-blue-500 ', description: 'Sales follow-up or meeting' },
       { name: 'Lead', icon: Users, color: 'text-green-500 bg-green-50', description: 'New lead opportunity' },
       { name: 'Deal', icon: Briefcase, color: 'text-orange-500 bg-orange-50', description: 'Active deal negotiation' },
     ],

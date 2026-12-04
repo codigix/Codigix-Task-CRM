@@ -219,7 +219,7 @@ export default function ChatNotifier() {
       {showIOSGuide && (
         <div className="pointer-events-auto w-80 max-w-full bg-white border border-gray-200 rounded-xl shadow-xl p-3">
           <div className="flex items-start gap-2.5">
-            <span className="w-8 h-8 rounded bg-blue-50 text-blue-600 flex items-center justify-center shrink-0"><Bell size={15} /></span>
+            <span className="w-8 h-8 rounded  text-blue-600 flex items-center justify-center shrink-0"><Bell size={15} /></span>
             <div className="min-w-0 flex-1">
               <div className="text-[13px] font-semibold text-gray-900">Chat notifications on iPhone</div>
               <ol className="text-[12px] text-gray-600 mt-1 space-y-1 list-decimal pl-4">
@@ -237,7 +237,7 @@ export default function ChatNotifier() {
       {showTurnOn && (
         <div className="pointer-events-auto w-80 max-w-full bg-white border border-gray-200 rounded-xl shadow-xl p-3">
           <div className="flex items-start gap-2.5">
-            <span className="w-8 h-8 rounded bg-blue-50 text-blue-600 flex items-center justify-center shrink-0"><Bell size={15} /></span>
+            <span className="w-8 h-8 rounded  text-blue-600 flex items-center justify-center shrink-0"><Bell size={15} /></span>
             <div className="min-w-0 flex-1">
               <div className="text-[13px] font-semibold text-gray-900">Get chat notifications</div>
               <div className="text-[12px] text-gray-600">Who messaged you and a preview, in your {isIOS() ? 'iPhone' : 'phone or computer'}'s notification bar, even when the CRM is closed.</div>

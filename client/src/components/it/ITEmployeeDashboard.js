@@ -45,8 +45,8 @@ const PRIORITY_STYLE = {
   Medium: 'text-amber-600 bg-amber-50',
   Low: 'text-green-600 bg-green-50'
 };
-const statusStyle = (t) => (isDone(t) ? 'text-emerald-600 bg-emerald-50'
-  : isInProgress(t) ? 'text-blue-600 bg-blue-50'
+const statusStyle = (t) => (isDone(t) ? 'text-emerald-600 '
+  : isInProgress(t) ? 'text-blue-600 '
     : isInReview(t) ? 'text-purple-600 bg-purple-50'
       : 'text-gray-600 bg-gray-100');
 
@@ -180,9 +180,9 @@ const ITEmployeeDashboard = () => {
 
   const kpis = [
     { title: 'To Do', value: monthTasks.filter(isTodo).length, note: `${monthTasks.length} assigned in ${monthLabel.split(' ')[0]}`, icon: FileText, color: 'text-indigo-600', bg: 'bg-indigo-50' },
-    { title: 'In Progress', value: monthTasks.filter(isInProgress).length, note: 'Being worked on', icon: ClipboardCheck, color: 'text-blue-600', bg: 'bg-blue-50' },
+    { title: 'In Progress', value: monthTasks.filter(isInProgress).length, note: 'Being worked on', icon: ClipboardCheck, color: 'text-blue-600', bg: '' },
     { title: 'In Review', value: monthTasks.filter(isInReview).length, note: 'Waiting for approval', icon: Layers, color: 'text-purple-600', bg: 'bg-purple-50' },
-    { title: 'Completed', value: monthTasks.filter(isDone).length, note: `Due in ${monthLabel.split(' ')[0]}`, icon: CheckCircle, color: 'text-emerald-600', bg: 'bg-emerald-50' },
+    { title: 'Completed', value: monthTasks.filter(isDone).length, note: `Due in ${monthLabel.split(' ')[0]}`, icon: CheckCircle, color: 'text-emerald-600', bg: '' },
     { title: 'Overdue', value: monthOverdue.length, note: monthOverdue.length ? 'Needs attention' : 'Nothing late', icon: AlertCircle, color: monthOverdue.length ? 'text-rose-600' : 'text-gray-500', bg: monthOverdue.length ? 'bg-rose-50' : 'bg-gray-50' }
   ];
 
@@ -282,7 +282,7 @@ const ITEmployeeDashboard = () => {
                       const over = end.getTime() <= now;
                       const Icon = MEETING_ICON[m.kind] || Video;
                       return (
-                        <div key={m.id} className={`flex items-start gap-3 p-2 rounded border ${live ? 'border-emerald-200 bg-emerald-50/50' : 'border-gray-100'} ${over ? 'opacity-60' : ''}`}>
+                        <div key={m.id} className={`flex items-start gap-3 p-2 rounded border ${live ? 'border-emerald-200 /50' : 'border-gray-100'} ${over ? 'opacity-60' : ''}`}>
                           <div className="shrink-0 w-8 h-8 rounded bg-indigo-50 text-indigo-600 flex items-center justify-center"><Icon size={14} /></div>
                           <div className="flex-1 min-w-0">
                             <button onClick={() => navigate(`/meetings?open=${m.id}`)} className="text-xs text-gray-900 truncate block max-w-full text-left hover:text-indigo-600 cursor-pointer">{m.title}</button>

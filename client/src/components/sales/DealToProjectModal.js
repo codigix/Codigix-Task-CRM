@@ -136,7 +136,7 @@ const DealToProjectModal = ({ isOpen, onClose, dealId, dealName, dealValue }) =>
           </div>
 
           {projects.map((project, index) => (
-            <div key={index} className={`border rounded p-2   ${project.isParent ? 'bg-gray-50 border-gray-300' : 'bg-blue-50 border-blue-200'}`}>
+            <div key={index} className={`border rounded p-2   ${project.isParent ? 'bg-gray-50 border-gray-300' : ' border-blue-200'}`}>
               <div className="flex justify-between items-center mb-3">
                 <h3 className="text-sm  text-gray-800">
                   {project.isParent ? '📌 Parent Project' : `📂 Sub-Project ${index}`}

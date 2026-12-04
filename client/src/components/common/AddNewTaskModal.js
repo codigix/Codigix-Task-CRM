@@ -573,7 +573,7 @@ const AddNewTaskModal = ({ isOpen, onClose, onSubmit, initialData = null, deals 
             </div>
 
             {(formData.workflow_type === 'SEO' || formData.workflow_type === 'GMB') && (
-              <div className="p-3 bg-blue-50/50 rounded border border-blue-100">
+              <div className="p-3 /50 rounded border border-blue-100">
                 <label className="block text-xs  text-blue-700  mb-2">
                   {formData.workflow_type} Quick Suggestions
                 </label>

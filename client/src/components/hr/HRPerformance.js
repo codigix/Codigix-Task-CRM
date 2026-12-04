@@ -20,7 +20,7 @@ const GRID = '#e8e7e3';
 const AXIS = '#77766f';
 const GRADE_STYLE = {
   Excellent: { cls: 'bg-green-50 text-green-800 border-green-200', icon: Trophy },
-  Good: { cls: 'bg-blue-50 text-blue-800 border-blue-200', icon: CheckCircle2 },
+  Good: { cls: ' text-blue-800 border-blue-200', icon: CheckCircle2 },
   Fair: { cls: 'bg-amber-50 text-amber-800 border-amber-200', icon: Info },
   'Needs attention': { cls: 'bg-red-50 text-red-800 border-red-200', icon: AlertTriangle },
   'Not enough data': { cls: 'bg-gray-50 text-gray-600 border-gray-200', icon: CircleSlash }
@@ -741,7 +741,7 @@ const EmployeesTable = ({ data, onOpenEmployee }) => {
           </thead>
           <tbody>
             {rows.map(r => (
-              <tr key={r.id} onClick={() => onOpenEmployee(r.id)} className="border-b border-gray-100 last:border-0 hover:bg-blue-50/40 cursor-pointer">
+              <tr key={r.id} onClick={() => onOpenEmployee(r.id)} className="border-b border-gray-100 last:border-0 hover:/40 cursor-pointer">
                 <td className="py-2.5 px-3 text-right tabular-nums  text-gray-700">{r.rank ? `#${r.rank}` : '—'}</td>
                 <td className="py-2.5 px-3 pl-4">
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -965,7 +965,7 @@ const EffortEvaluation = ({ metrics: m }) => {
                     <td className="py-2 px-3">
                       {r.score == null ? <span className="text-xs text-gray-400">No data</span> : (
                         <div className="flex items-center gap-1.5">
-                          <div className="flex-1 h-2 bg-gray-100 rounded overflow-hidden" aria-hidden="true"><div className={`h-full rounded ${r.score >= 85 ? 'bg-green-500' : r.score >= 50 ? 'bg-blue-500' : 'bg-red-500'}`} style={{ width: `${r.score}%` }} /></div>
+                          <div className="flex-1 h-2 bg-gray-100 rounded overflow-hidden" aria-hidden="true"><div className={`h-full rounded ${r.score >= 85 ? 'bg-green-500' : r.score >= 50 ? '0' : 'bg-red-500'}`} style={{ width: `${r.score}%` }} /></div>
                           <span className="tabular-nums text-gray-900 w-7 text-right">{r.score}</span>
                         </div>
                       )}
@@ -993,7 +993,7 @@ const EffortEvaluation = ({ metrics: m }) => {
 
 const VERDICT_STYLE = {
   'On plan': 'bg-green-50 text-green-800 border-green-200',
-  'Under plan': 'bg-emerald-50 text-emerald-800 border-emerald-200',
+  'Under plan': ' text-emerald-800 border-emerald-200',
   'Over plan': 'bg-red-50 text-red-800 border-red-200',
   'No plan': 'bg-amber-50 text-amber-800 border-amber-200',
   'No time recorded': 'bg-gray-50 text-gray-600 border-gray-200'
@@ -1143,7 +1143,7 @@ const ManagerPlan = ({ reviews, range, insights, canReview, isSelf, onAdd }) => 
   const auto = insights?.strengths || [];
   const cols = [
     ['Strengths', strengths.length ? strengths : auto, 'border-green-200 bg-green-50/50', strengths.length || !auto.length ? null : 'From the recorded numbers (no manager note yet)'],
-    ['Focus next month', r ? splitLines(r.focusNextMonth) : [], 'border-blue-200 bg-blue-50/50'],
+    ['Focus next month', r ? splitLines(r.focusNextMonth) : [], 'border-blue-200 /50'],
     ['Actions', r ? splitLines(r.actions) : [], 'border-purple-200 bg-purple-50/50']
   ];
   return (
@@ -1266,10 +1266,10 @@ const dHm = (h) => {
 };
 const DAILY_BUCKETS = {
   pending: ['Pending', 'bg-amber-50 text-amber-800 ring-amber-200'],
-  todo: ['To do', 'bg-blue-50 text-blue-800 ring-blue-200'],
+  todo: ['To do', ' text-blue-800 ring-blue-200'],
   hold: ['Under discussion / Postponed', 'bg-slate-100 text-slate-700 ring-slate-300'],
   review: ['In review', 'bg-purple-50 text-purple-800 ring-purple-200'],
-  done: ['Done', 'bg-emerald-50 text-emerald-800 ring-emerald-200']
+  done: ['Done', ' text-emerald-800 ring-emerald-200']
 };
 const sameName = (a, b) => String(a || '').toLowerCase().replace(/\s+/g, ' ').trim() === String(b || '').toLowerCase().replace(/\s+/g, ' ').trim();
 
@@ -1340,7 +1340,7 @@ const EmployeeDailyReport = ({ employee, range }) => {
           <div className="divide-y divide-gray-100 border border-gray-200 rounded bg-white">
             {r.tasks.map(k => (
               <div key={k.key} className="flex items-center gap-3 px-3 py-1.5 text-xs">
-                <span className={`shrink-0 w-28 truncate text-center px-1.5 py-0.5 rounded ring-1 ring-inset text-[10px] font-medium ${DAILY_BUCKETS[k.bucket][1]}`} title={k.status}>{DAILY_BUCKETS[k.bucket][0]}</span>
+                <span className={`shrink-0 w-28 truncate text-center  text-[10px] font-medium ${DAILY_BUCKETS[k.bucket][1]}`} title={k.status}>{DAILY_BUCKETS[k.bucket][0]}</span>
                 <span className="shrink-0 font-mono text-[11px] text-gray-500 w-32 truncate">{k.key}</span>
                 <span className="flex-1 min-w-0 truncate text-gray-800" title={k.title}>{k.title}</span>
                 {k.carried && <span className="shrink-0 text-[10px] text-red-600" title="Scheduled earlier, still open">from {fmtDate(k.scheduled)}</span>}
@@ -1350,7 +1350,7 @@ const EmployeeDailyReport = ({ employee, range }) => {
             ))}
             {r.meetingList.map(m => (
               <div key={`m-${m.id}`} className="flex items-center gap-3 px-3 py-1.5 text-xs">
-                <span className="shrink-0 w-28 text-center px-1.5 py-0.5 rounded ring-1 ring-inset text-[10px] font-medium bg-indigo-50 text-indigo-800 ring-indigo-200">Meeting</span>
+                <span className="shrink-0 w-28 text-center  text-[10px] font-medium bg-indigo-50 text-indigo-800 ring-indigo-200">Meeting</span>
                 <span className="shrink-0 text-[11px] text-gray-500 w-32 tabular-nums">{new Date(m.at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })} · {m.durationMin} min</span>
                 <span className="flex-1 min-w-0 truncate text-gray-800" title={m.title}>{m.title}</span>
                 <span className={`shrink-0 text-[10px] ${m.attended === 0 ? 'text-red-600' : 'text-gray-500'}`}>{meetingState(m)}</span>

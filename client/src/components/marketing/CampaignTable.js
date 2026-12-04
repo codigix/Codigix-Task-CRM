@@ -113,7 +113,7 @@ const CampaignTable = () => {
                       </td>
                       <td className="p-2 ">
                         <span className={`inline-block px-3 py-1 rounded  text-[12px]   text-white ${campaign.status === 'Active' ? 'bg-green-500' :
-                          campaign.status === 'Draft' ? 'bg-blue-500' :
+                          campaign.status === 'Draft' ? '0' :
                             campaign.status === 'Completed' ? 'bg-gray-500' :
                               'bg-orange-500'
                           }`}>

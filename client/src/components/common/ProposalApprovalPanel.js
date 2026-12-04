@@ -159,7 +159,7 @@ const ProposalApprovalPanel = ({ proposal, onApprove, onReject, isManager = fals
         </button>
       </div>
 
-      <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded text-xs text-blue-800">
+      <div className="mt-4 p-3  border border-blue-200 rounded text-xs text-blue-800">
         <p>
           <strong>Note:</strong> Approving will move this proposal to the next stage where it can be sent to the client.
           Rejecting will allow the creator to make revisions.

@@ -298,7 +298,7 @@ const CrmProjectsPage = ({ department }) => {
 
   const getStatusBadge = (status) => {
     const s = (status || '').toLowerCase();
-    if (s.includes('progress')) return <span className="text-xs px-2 py-0.5 rounded text-blue-600 bg-blue-50 border border-blue-200">In Progress</span>;
+    if (s.includes('progress')) return <span className="text-xs px-2 py-0.5 rounded text-blue-600  border border-blue-200">In Progress</span>;
     if (s.includes('review') || s.includes('planning')) return <span className="text-xs px-2 py-0.5 rounded text-purple-600 bg-purple-50 border border-purple-200">Review</span>;
     if (s.includes('complete')) return <span className="text-xs px-2 py-0.5 rounded text-green-600 bg-green-50 border border-green-200">Completed</span>;
     if (s.includes('hold')) return <span className="text-xs px-2 py-0.5 rounded text-orange-600 bg-orange-50 border border-orange-200">On Hold</span>;
@@ -524,7 +524,7 @@ const CrmProjectsPage = ({ department }) => {
                       <div className="text-gray-900 font-medium mb-1">{project.project_id_code || `PRJ-00${project.id}`}</div>
                       {(project.company_name || project.company || project.client) ? (
                         <div className="flex items-center gap-1.5">
-                          <div className="w-5 h-5 rounded bg-emerald-50 text-emerald-700 flex items-center justify-center text-[10px] ">
+                          <div className="w-5 h-5 rounded  text-emerald-700 flex items-center justify-center text-[10px] ">
                             {(project.company_name || project.company || project.client).charAt(0).toUpperCase()}
                           </div>
                           <span className="text-gray-500 text-xs truncate max-w-[120px]">{project.company_name || project.company || project.client}</span>
@@ -544,7 +544,7 @@ const CrmProjectsPage = ({ department }) => {
                     </td>}
                     {visibleColumns.includes('Team') && <td className="p-3">
                       {(project.team_name || project.assigned_team) ? (
-                        <span className="px-2 py-0.5 rounded text-xs text-blue-600 bg-blue-50 border border-blue-100 font-medium">
+                        <span className="px-2 py-0.5 rounded text-xs text-blue-600  border border-blue-100 font-medium">
                           {project.team_name || project.assigned_team}
                         </span>
                       ) : (
@@ -961,10 +961,10 @@ const CrmProjectsPage = ({ department }) => {
             </div>
             <form onSubmit={handleAssignTeamSubmit} className="p-5">
               {selectedProjectToAssign && (selectedProjectToAssign.team_name || selectedProjectToAssign.assigned_team) && (
-                <div className="mb-4 bg-blue-50/50 p-3 rounded border border-blue-100">
+                <div className="mb-4 /50 p-3 rounded border border-blue-100">
                   <h3 className="text-xs  text-gray-700 mb-1.5 uppercase tracking-wider">Currently Assigned Team</h3>
                   <div className="flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 rounded bg-blue-500 shrink-0"></div>
+                    <div className="w-1.5 h-1.5 rounded 0 shrink-0"></div>
                     <span className="text-sm font-medium text-blue-700">{selectedProjectToAssign.team_name || selectedProjectToAssign.assigned_team}</span>
                   </div>
                 </div>

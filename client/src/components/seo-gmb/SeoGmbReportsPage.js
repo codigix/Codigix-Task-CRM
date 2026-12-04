@@ -174,7 +174,7 @@ const TYPE_TO_KEY = {
 
 // ── Status Badge ───────────────────────────────────────────────────────────
 const sBadge = (s) => {
-  const m = { Sent: 'bg-emerald-50 text-emerald-700 border border-emerald-200', Scheduled: 'bg-amber-50 text-amber-700 border border-amber-200', Active: 'bg-emerald-50 text-emerald-700 border border-emerald-200', Paused: 'bg-slate-100 text-slate-500', Draft: 'bg-slate-100 text-slate-500' };
+  const m = { Sent: ' text-emerald-700 border border-emerald-200', Scheduled: 'bg-amber-50 text-amber-700 border border-amber-200', Active: ' text-emerald-700 border border-emerald-200', Paused: 'bg-slate-100 text-slate-500', Draft: 'bg-slate-100 text-slate-500' };
   return <span className={`text-xs  px-2.5 py-0.5 rounded ${m[s] || 'bg-slate-100 text-slate-500'}`}>{s}</span>;
 };
 
@@ -205,7 +205,7 @@ export default function SeoGmbReportsPage() {
       {/* ── Header ── */}
       <div className="bg-white border-b border-slate-200 py-3.5 px-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-blue-50 border border-blue-100 rounded flex items-center justify-center">
+          <div className="w-8 h-8  border border-blue-100 rounded flex items-center justify-center">
             <FileText size={16} className="text-blue-500" />
           </div>
           <div>
@@ -221,7 +221,7 @@ export default function SeoGmbReportsPage() {
           <button className="bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 rounded p-2 text-xs  flex items-center gap-1.5 cursor-pointer">
             <Download size={13} /> Export All Reports
           </button>
-          <button className="bg-blue-500 hover:bg-red-600 border-none text-white rounded p-2 text-xs  flex items-center gap-1.5 cursor-pointer transition-colors">
+          <button className="0 hover:bg-red-600 border-none text-white rounded p-2 text-xs  flex items-center gap-1.5 cursor-pointer transition-colors">
             <Plus size={14} /> Create Custom Report
           </button>
         </div>
@@ -233,7 +233,7 @@ export default function SeoGmbReportsPage() {
         <div className="flex gap-1 mb-5 bg-white p-1 rounded border border-slate-200 overflow-x-auto whitespace-nowrap scrollbar-none">
           {MAIN_TABS.map(({ id, icon: Icon }) => (
             <button key={id} onClick={() => setActiveTab(id)}
-              className={`flex items-center gap-1.5 py-2.5 px-4 rounded text-xs  cursor-pointer border-none outline-none transition-all shrink-0 ${activeTab === id ? 'bg-blue-50 text-blue-600 ' : 'text-slate-500 hover:bg-slate-50'}`}
+              className={`flex items-center gap-1.5 py-2.5 px-4 rounded text-xs  cursor-pointer border-none outline-none transition-all shrink-0 ${activeTab === id ? ' text-blue-600 ' : 'text-slate-500 hover:bg-slate-50'}`}
             >
               <Icon size={12} /> {id}
             </button>
@@ -374,7 +374,7 @@ export default function SeoGmbReportsPage() {
                   </button>
                   <button
                     onClick={() => makeAdd('recent')({ name: 'New Report', type: 'SEO Report', client: 'ABC Digital', date: new Date().toLocaleDateString(), by: 'John Smith', format: 'PDF', status: 'Draft' })}
-                    className="bg-blue-500 hover:bg-red-600 border-none text-white rounded p-2 text-xs  flex items-center gap-1.5 cursor-pointer transition-colors"
+                    className="0 hover:bg-red-600 border-none text-white rounded p-2 text-xs  flex items-center gap-1.5 cursor-pointer transition-colors"
                   >
                     <Plus size={13} /> Create Report
                   </button>
@@ -399,7 +399,7 @@ export default function SeoGmbReportsPage() {
                     <tr key={row.id} className="border-b border-slate-100 hover:bg-slate-50/50 transition-colors">
                       <td className="py-2.5 px-3">
                         <div className="flex items-center gap-2">
-                          <div className="w-6 h-6 bg-blue-50 rounded flex items-center justify-center flex-shrink-0"><FileText size={11} className="text-blue-500" /></div>
+                          <div className="w-6 h-6  rounded flex items-center justify-center flex-shrink-0"><FileText size={11} className="text-blue-500" /></div>
                           <span className=" text-slate-800 truncate max-w-[180px]">{row.name}</span>
                         </div>
                       </td>
@@ -420,7 +420,7 @@ export default function SeoGmbReportsPage() {
                       <td className="py-2.5 px-3 text-center">{sBadge(row.status)}</td>
                       <td className="py-2.5 px-3">
                         <div className="flex items-center justify-center gap-1.5">
-                          <button className="w-6 h-6 bg-slate-50 hover:bg-blue-50 rounded flex items-center justify-center cursor-pointer border border-slate-200 hover:border-blue-200 transition-colors"><Eye size={11} className="text-slate-500" /></button>
+                          <button className="w-6 h-6 bg-slate-50 hover: rounded flex items-center justify-center cursor-pointer border border-slate-200 hover:border-blue-200 transition-colors"><Eye size={11} className="text-slate-500" /></button>
                           <button className="w-6 h-6 bg-slate-50 hover:bg-slate-100 rounded flex items-center justify-center cursor-pointer border border-slate-200 transition-colors"><Download size={11} className="text-slate-500" /></button>
                           <button className="w-6 h-6 bg-slate-50 hover:bg-amber-50 rounded flex items-center justify-center cursor-pointer border border-slate-200 hover:border-amber-200 transition-colors" onClick={() => makeEdit('recent')(row.id, { status: 'Sent' })}><Edit3 size={11} className="text-slate-500" /></button>
                           <button className="w-6 h-6 bg-slate-50 hover:bg-rose-50 rounded flex items-center justify-center cursor-pointer border border-slate-200 hover:border-rose-200 transition-colors" onClick={() => makeDel('recent')(row.id)}><Trash2 size={11} className="text-slate-500" /></button>
@@ -436,7 +436,7 @@ export default function SeoGmbReportsPage() {
                 <div className="flex items-center gap-4">
                   <div className="flex items-center gap-1">
                     {['‹', 1, 2, 3, 4, 5, '…', 29, '›'].map((p, i) => (
-                      <button key={i} className={`w-7 h-7 rounded text-xs  border-none cursor-pointer ${p === 1 ? 'bg-blue-500 text-white' : 'bg-white text-slate-500 hover:bg-slate-100 border border-slate-200'}`}>{p}</button>
+                      <button key={i} className={`w-7 h-7 rounded text-xs  border-none cursor-pointer ${p === 1 ? '0 text-white' : 'bg-white text-slate-500 hover:bg-slate-100 border border-slate-200'}`}>{p}</button>
                     ))}
                   </div>
                   <div className="flex items-center gap-1 text-xs text-slate-400">

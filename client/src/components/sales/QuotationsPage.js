@@ -105,8 +105,8 @@ const QuotationsPage = () => {
     'Draft': { light: 'bg-orange-50', text: 'text-orange-700', border: 'border-orange-500', dot: 'bg-orange-500' },
     'Sent': { light: 'bg-teal-50', text: 'text-teal-700', border: 'border-teal-500', dot: 'bg-teal-500' },
     'Revised': { light: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-500', dot: 'bg-indigo-500' },
-    'Accepted': { light: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-500', dot: 'bg-emerald-500' },
-    'Finalized': { light: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-500', dot: 'bg-emerald-500' },
+    'Accepted': { light: '', text: 'text-emerald-700', border: 'border-emerald-500', dot: '0' },
+    'Finalized': { light: '', text: 'text-emerald-700', border: 'border-emerald-500', dot: '0' },
     'Declined': { light: 'bg-red-50', text: 'text-red-700', border: 'border-red-500', dot: 'bg-red-500' },
   };
 
@@ -1000,7 +1000,7 @@ const QuotationsPage = () => {
                     </div>
                     {quotation.client_email && (
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded bg-blue-50 flex items-center justify-center">
+                        <div className="w-8 h-8 rounded  flex items-center justify-center">
                           <Mail size={14} className="text-blue-600" />
                         </div>
                         <div>
@@ -1011,7 +1011,7 @@ const QuotationsPage = () => {
                     )}
                     {quotation.client_phone && (
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded bg-emerald-50 flex items-center justify-center">
+                        <div className="w-8 h-8 rounded  flex items-center justify-center">
                           <Phone size={14} className="text-emerald-600" />
                         </div>
                         <div>
@@ -1058,7 +1058,7 @@ const QuotationsPage = () => {
                         <td className="p-2">
                           <p className="text-sm font-[500] text-gray-900">{item.item_name}</p>
                           {item.description && <p className="text-xs text-gray-500 mt-0.5">{item.description}</p>}
-                          {item.duration && <span className="text-xs text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded mt-1 inline-block">{item.duration}</span>}
+                          {item.duration && <span className="text-xs text-blue-600  px-1.5 py-0.5 rounded mt-1 inline-block">{item.duration}</span>}
                         </td>
                         <td className="p-2 text-sm text-gray-600 text-center">{item.quantity}</td>
                         <td className="p-2 text-sm text-gray-600 text-right">{formatCurrency(item.rate)}</td>
@@ -1125,7 +1125,7 @@ const QuotationsPage = () => {
                               <span className="text-xs text-gray-400">
                                 {new Date(v.estimate_date).toLocaleDateString('en-GB')}
                               </span>
-                              <div className={`w-2 h-2 rounded ${v.status === 'Draft' ? 'bg-orange-500' : 'bg-blue-500'}`}></div>
+                              <div className={`w-2 h-2 rounded ${v.status === 'Draft' ? 'bg-orange-500' : '0'}`}></div>
                             </div>
                           </div>
                         </div>
@@ -1778,16 +1778,16 @@ const QuotationsPage = () => {
                 <div
                   key={group.id}
                   className={`w-[250px] flex flex-col h-full rounded  border transition-all duration-300  ${dragOverStatus === group.id
-                    ? 'bg-blue-50/50 border-blue-400 shadow-lg ring-2 ring-blue-100'
+                    ? '/50 border-blue-400 shadow-lg ring-2 ring-blue-100'
                     : 'bg-gray-100/40 border-gray-200/60 '
                     }`}
                   onDragOver={(e) => handleDragOver(e, group.id)}
                   onDrop={(e) => handleDrop(e, group.id)}
                 >
                   {/* Column Header */}
-                  <div className={`${statusColors[group.id]?.light || 'bg-blue-50'} p-2 border-b border-gray-200 flex items-center justify-between sticky top-0 z-10`}>
+                  <div className={`${statusColors[group.id]?.light || ''} p-2 border-b border-gray-200 flex items-center justify-between sticky top-0 z-10`}>
                     <div className="flex items-center gap-3">
-                      <div className={`w-3 h-3 rounded  ${statusColors[group.id]?.dot || 'bg-blue-500'}`}></div>
+                      <div className={`w-3 h-3 rounded  ${statusColors[group.id]?.dot || '0'}`}></div>
                       <div className="flex items-center gap-2">
                         <h2 className={`text-sm  tracking-tight ${statusColors[group.id]?.text || 'text-blue-700'}`}>{group.name}</h2>
                         <span className="p-1 px-2 bg-white/50 text-gray-600 text-xs font-[500] rounded border border-gray-200/50 backdrop-blur-sm ">
@@ -1808,7 +1808,7 @@ const QuotationsPage = () => {
 
                   {/* Cards Container */}
                   <div
-                    className={`flex-1  p-2 space-y-4 custom-scrollbar transition-colors duration-200 ${dragOverStatus === group.id ? 'bg-blue-50/30' : ''
+                    className={`flex-1  p-2 space-y-4 custom-scrollbar transition-colors duration-200 ${dragOverStatus === group.id ? '/30' : ''
                       }`}
                   >
                     {group.items.length > 0 ? (
@@ -1906,7 +1906,7 @@ const QuotationsPage = () => {
                                 {item.owner_avatar ? (
                                   <img src={item.owner_avatar} alt="" className="w-full h-full object-cover" />
                                 ) : (
-                                  <div className="w-full h-full bg-blue-50 flex items-center justify-center text-xs text-blue-600">
+                                  <div className="w-full h-full  flex items-center justify-center text-xs text-blue-600">
                                     {getCardValue(item, 'owner')[0]}
                                   </div>
                                 )}
@@ -1915,7 +1915,7 @@ const QuotationsPage = () => {
                                 {getCardValue(item, 'owner')}
                               </span>
                             </div>
-                            <button className="w-9 h-9 flex items-center justify-center rounded border border-blue-100 bg-white text-blue-500 hover:bg-blue-50 transition-all pointer-events-auto ">
+                            <button className="w-9 h-9 flex items-center justify-center rounded border border-blue-100 bg-white text-blue-500 hover: transition-all pointer-events-auto ">
                               <ExternalLink size={15} />
                             </button>
                           </div>

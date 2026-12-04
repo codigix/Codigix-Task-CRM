@@ -23,7 +23,7 @@ const TasksKanban = () => {
   ]);
 
   const STATUS_COLORS = {
-    'TO DO': { bg: 'bg-blue-50', border: 'border-blue-200', header: 'bg-blue-100', text: 'text-blue-700', dot: 'bg-blue-500' },
+    'TO DO': { bg: '', border: 'border-blue-200', header: 'bg-blue-100', text: 'text-blue-700', dot: '0' },
     'in-progress': { bg: 'bg-yellow-50', border: 'border-yellow-200', header: 'bg-yellow-100', text: 'text-yellow-700', dot: 'bg-yellow-500' },
     'pending requirements': { bg: 'bg-purple-50', border: 'border-purple-200', header: 'bg-purple-100', text: 'text-purple-700', dot: 'bg-purple-500' },
     'QA testing': { bg: 'bg-indigo-50', border: 'border-indigo-200', header: 'bg-indigo-100', text: 'text-indigo-700', dot: 'bg-indigo-500' },
@@ -251,7 +251,7 @@ const TasksKanban = () => {
             return (
               <div
                 key={status}
-                className={`flex-shrink-0 w-80 ${colors.bg} border ${colors.border} rounded flex flex-col transition-all duration-200 ${dragOverStatus === status ? 'ring-2 ring-blue-400 bg-blue-50/50' : ''}`}
+                className={`flex-shrink-0 w-80 ${colors.bg} border ${colors.border} rounded flex flex-col transition-all duration-200 ${dragOverStatus === status ? 'ring-2 ring-blue-400 /50' : ''}`}
                 onDragOver={(e) => handleDragOver(e, status)}
                 onDrop={(e) => handleDrop(e, status)}
               >

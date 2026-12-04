@@ -24,12 +24,12 @@ const CLUSTER_BUBBLE_DATA = [];
 // ── Helpers ────────────────────────────────────────────────────────────────
 const statusBadge = (status) => {
   const map = {
-    'Published': 'bg-emerald-50 text-emerald-700 border border-emerald-200',
-    'In Progress': 'bg-blue-50 text-blue-700 border border-blue-200',
+    'Published': ' text-emerald-700 border border-emerald-200',
+    'In Progress': ' text-blue-700 border border-blue-200',
     'Draft': 'bg-amber-50 text-amber-700 border border-amber-200',
     'Planned': 'bg-slate-50 text-slate-600 border border-slate-200',
     'Pending': 'bg-rose-50 text-rose-600 border border-rose-200',
-    'Approved': 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+    'Approved': ' text-emerald-700 border border-emerald-200',
   };
   return <span className={`text-xs  px-2.5 py-0.5 rounded ${map[status] || 'bg-slate-100 text-slate-500'}`}>{status}</span>;
 };
@@ -168,7 +168,7 @@ export default function SeoGmbContentMarketingPage() {
       {/* ── Header ── */}
       <div className="bg-white border-b border-slate-200 py-3.5 px-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-blue-50 border border-blue-100 rounded flex items-center justify-center">
+          <div className="w-8 h-8  border border-blue-100 rounded flex items-center justify-center">
             <BookOpen size={16} className="text-blue-500" />
           </div>
           <div>
@@ -186,7 +186,7 @@ export default function SeoGmbContentMarketingPage() {
           </button>
           <button
             onClick={() => setActiveTab('Content Planner')}
-            className="bg-blue-500 hover:bg-red-600 border-none text-white rounded p-2 text-xs  flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="0 hover:bg-red-600 border-none text-white rounded p-2 text-xs  flex items-center gap-1.5 cursor-pointer transition-colors"
           >
             <Plus size={14} /> Create New Content
           </button>
@@ -198,8 +198,8 @@ export default function SeoGmbContentMarketingPage() {
         {/* ── Metric Cards ── */}
         <div className="grid grid-cols-6 gap-4 mb-5">
           {[
-            { label: 'Total Content', value: totalContent, sub: '+18.5% vs last 30 days', color: 'text-blue-500', bg: 'bg-blue-50', icon: FileText },
-            { label: 'Published', value: published, sub: '+22.1% vs last 30 days', color: 'text-emerald-500', bg: 'bg-emerald-50', icon: CheckCircle },
+            { label: 'Total Content', value: totalContent, sub: '+18.5% vs last 30 days', color: 'text-blue-500', bg: '', icon: FileText },
+            { label: 'Published', value: published, sub: '+22.1% vs last 30 days', color: 'text-emerald-500', bg: '', icon: CheckCircle },
             { label: 'Drafts', value: drafts, sub: '-5.3% vs last 30 days', color: 'text-amber-500', bg: 'bg-amber-50', icon: FileText },
             { label: 'In Review', value: inReview, sub: '+12.7% vs last 30 days', color: 'text-rose-500', bg: 'bg-rose-50', icon: Clock },
             { label: 'Scheduled', value: 17, sub: '+8.9% vs last 30 days', color: 'text-purple-500', bg: 'bg-purple-50', icon: Calendar },
@@ -226,7 +226,7 @@ export default function SeoGmbContentMarketingPage() {
             <button
               key={id}
               onClick={() => setActiveTab(id)}
-              className={`flex items-center gap-1.5 p-2 rounded text-xs  cursor-pointer border-none outline-none transition-all shrink-0 ${activeTab === id ? 'bg-blue-50 text-blue-600 ' : 'text-slate-500 hover:bg-slate-50'
+              className={`flex items-center gap-1.5 p-2 rounded text-xs  cursor-pointer border-none outline-none transition-all shrink-0 ${activeTab === id ? ' text-blue-600 ' : 'text-slate-500 hover:bg-slate-50'
                 }`}
             >
               <Icon size={12} /> {id}
@@ -271,13 +271,13 @@ export default function SeoGmbContentMarketingPage() {
                   {[[26, 27, 28, 29, 30, 1, 2], [3, 4, 5, 6, 7, 8, 9], [10, 11, 12, 13, 14, 15, 16], [17, 18, 19, 20, 21, 22, 23], [24, 25, 26, 27, 28, 29, 30], [31, 1, 2, 3, 4, 5, 6]].map((week, wi) => (
                     <div key={wi} className="grid grid-cols-7 text-center mb-0.5">
                       {week.map((d, di) => (
-                        <span key={di} className={`py-1 rounded text-slate-600 ${d === 18 ? 'bg-blue-500 text-white font-black' : 'hover:bg-slate-100'}`}>{d}</span>
+                        <span key={di} className={`py-1 rounded text-slate-600 ${d === 18 ? '0 text-white font-black' : 'hover:bg-slate-100'}`}>{d}</span>
                       ))}
                     </div>
                   ))}
                 </div>
                 <div className="flex gap-3 mt-2 text-xs ">
-                  <span className="flex items-center gap-1"><span className="w-2 h-2 rounded bg-emerald-500" />Published</span>
+                  <span className="flex items-center gap-1"><span className="w-2 h-2 rounded 0" />Published</span>
                   <span className="flex items-center gap-1"><span className="w-2 h-2 rounded bg-blue-400" />Scheduled</span>
                   <span className="flex items-center gap-1"><span className="w-2 h-2 rounded bg-amber-400" />Draft</span>
                   <span className="flex items-center gap-1"><span className="w-2 h-2 rounded bg-rose-400" />Review</span>
@@ -289,8 +289,8 @@ export default function SeoGmbContentMarketingPage() {
             <div className="grid grid-cols-5 gap-4">
               {[
                 { tab: 'AI Content Generator', icon: Cpu, color: 'text-purple-500 bg-purple-50', title: 'AI Content Generator', desc: 'Generate SEO optimized content with AI', count: aiItems.length },
-                { tab: 'Blog Management', icon: FileText, color: 'text-blue-500 bg-blue-50', title: 'Blog Management', desc: 'Manage your blog posts and pages', count: blogs.length },
-                { tab: 'Content Approval', icon: CheckCircle, color: 'text-emerald-500 bg-emerald-50', title: 'Content Approval', desc: 'Review and approve content', count: approvals.length },
+                { tab: 'Blog Management', icon: FileText, color: 'text-blue-500 ', title: 'Blog Management', desc: 'Manage your blog posts and pages', count: blogs.length },
+                { tab: 'Content Approval', icon: CheckCircle, color: 'text-emerald-500 ', title: 'Content Approval', desc: 'Review and approve content', count: approvals.length },
                 { tab: 'Content Performance', icon: BarChart2, color: 'text-amber-500 bg-amber-50', title: 'Content Performance', desc: 'Track content performance metrics', count: performance.length },
                 { tab: 'Duplicate Content', icon: Copy, color: 'text-rose-500 bg-rose-50', title: 'Duplicate Content', desc: 'Check for duplicate content issues', count: duplicate.length },
               ].map((card) => (
@@ -348,7 +348,7 @@ export default function SeoGmbContentMarketingPage() {
               <div className="bg-white rounded border border-slate-200 p-2">
                 <div className="flex justify-between items-center mb-3">
                   <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 bg-violet-50 rounded flex items-center justify-center">
+                    <div className="w-7 h-7  rounded flex items-center justify-center">
                       <AlignLeft size={14} className="text-violet-500" />
                     </div>
                     <h3 className="text-sm  text-slate-900 m-0">Topic Clusters</h3>
@@ -436,7 +436,7 @@ export default function SeoGmbContentMarketingPage() {
                   </div>
                 </div>
               </div>
-              <button className="w-full bg-blue-500 hover:bg-red-600 text-white border-none rounded py-2.5 text-sm  cursor-pointer transition-colors flex items-center justify-center gap-2">
+              <button className="w-full 0 hover:bg-red-600 text-white border-none rounded py-2.5 text-sm  cursor-pointer transition-colors flex items-center justify-center gap-2">
                 <Cpu size={15} /> Generate Content
               </button>
             </div>

@@ -62,7 +62,7 @@ const DealActivityLog = ({ dealId }) => {
 
   const getActivityColor = (type) => {
     const colors = {
-      'note': 'bg-blue-50 border-blue-200',
+      'note': ' border-blue-200',
       'call': 'bg-yellow-50 border-yellow-200',
       'email': 'bg-purple-50 border-purple-200',
       'meeting': 'bg-green-50 border-green-200',
@@ -81,8 +81,8 @@ const DealActivityLog = ({ dealId }) => {
               key={type}
               onClick={() => setActivityType(type)}
               className={`p-2 rounded text-xs    transition ${activityType === type
-                  ? 'bg-red-600 text-white'
-                  : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'
+                ? 'bg-red-600 text-white'
+                : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'
                 }`}
             >
               {getActivityIcon(type)} {type.charAt(0).toUpperCase() + type.slice(1)}

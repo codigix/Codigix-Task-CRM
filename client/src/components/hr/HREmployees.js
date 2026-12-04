@@ -58,7 +58,7 @@ function Drawer({ emp, meta, onClose, onSaved, goPerformance }) {
           <Avatar e={emp} size="w-12 h-12 text-sm" />
           <div className="min-w-0 flex-1"><h2 className="font-semibold text-gray-900 truncate">{emp.name}</h2><p className="text-xs text-gray-500 truncate">{[emp.job_title || emp.role, emp.department].filter(Boolean).join(' · ')}</p>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
-              <span className={`text-[11px] px-2 py-0.5 rounded border ${emp.status === 'Active' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-gray-100 text-gray-500 border-gray-200'}`}>{emp.status}</span>
+              <span className={`text-[11px] px-2 py-0.5 rounded border ${emp.status === 'Active' ? ' text-emerald-800 border-emerald-200' : 'bg-gray-100 text-gray-500 border-gray-200'}`}>{emp.status}</span>
               {emp.onLeave && <span className="text-[11px] px-2 py-0.5 rounded border bg-orange-50 text-orange-800 border-orange-200">On {emp.onLeave.type.toLowerCase()} leave until {date(emp.onLeave.until)}</span>}
             </div></div>
           <button onClick={onClose} className="text-gray-400 hover:text-gray-700 cursor-pointer"><X size={18} /></button>
@@ -163,7 +163,7 @@ export default function HREmployees() {
         <div><h1 className="text-xl font-semibold text-gray-900 flex items-center gap-2"><Users size={20} /> Employees</h1><p className="text-sm text-gray-500 mt-0.5">Everyone in the company, with their role, department and what they are working on.</p></div>
         <button onClick={exportCsv} className="h-9 px-3 text-sm border border-gray-300 rounded bg-white hover:bg-gray-50 inline-flex items-center gap-1.5 cursor-pointer"><Download size={14} /> Export {rows.length}</button>
       </div>
-      {flash && <div className="text-sm bg-emerald-50 border border-emerald-200 text-emerald-800 rounded px-3 py-2">{flash}</div>}
+      {flash && <div className="text-sm  border border-emerald-200 text-emerald-800 rounded px-3 py-2">{flash}</div>}
 
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
         <Tile icon={Users} label="All" value={counts.total} active={quick === ''} onClick={() => setQuick('')} />
@@ -188,11 +188,11 @@ export default function HREmployees() {
           </tr></thead>
           <tbody>
             {rows.map(e => (
-              <tr key={e.id} onClick={() => setOpenId(e.id)} className="border-t border-gray-100 hover:bg-blue-50/40 cursor-pointer">
+              <tr key={e.id} onClick={() => setOpenId(e.id)} className="border-t border-gray-100 hover:/40 cursor-pointer">
                 <td className="py-2.5 px-3"><div className="flex items-center gap-2.5"><Avatar e={e} /><div className="min-w-0"><div className="text-gray-900 truncate flex items-center gap-1.5">{e.name}{e.issues.length > 0 && <AlertTriangle size={12} className="text-amber-500 shrink-0" title={e.issues.join(', ')} />}</div><div className="text-[11px] text-gray-500 truncate">{e.email}</div></div></div></td>
                 <td className="py-2.5 px-3 text-gray-700">{e.department}</td>
                 <td className="py-2.5 px-3 text-gray-700"><div>{e.role || '—'}</div>{e.job_title && <div className="text-[11px] text-gray-400">{e.job_title}</div>}</td>
-                <td className="py-2.5 px-3">{e.onLeave ? <span className="text-[11px] px-2 py-0.5 rounded border bg-orange-50 text-orange-800 border-orange-200">On leave</span> : <span className={`text-[11px] px-2 py-0.5 rounded border ${e.status === 'Active' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-gray-100 text-gray-500 border-gray-200'}`}>{e.status}</span>}</td>
+                <td className="py-2.5 px-3">{e.onLeave ? <span className="text-[11px] px-2 py-0.5 rounded border bg-orange-50 text-orange-800 border-orange-200">On leave</span> : <span className={`text-[11px] px-2 py-0.5 rounded border ${e.status === 'Active' ? ' text-emerald-800 border-emerald-200' : 'bg-gray-100 text-gray-500 border-gray-200'}`}>{e.status}</span>}</td>
                 <td className="py-2.5 px-3 text-right tabular-nums">{e.work.open}{e.work.overdue > 0 && <span className="text-red-600 text-xs"> · {e.work.overdue} late</span>}</td>
                 <td className="py-2.5 px-3 text-gray-600 whitespace-nowrap">{date(e.joined)}</td>
                 <td className="py-2.5 px-3 text-gray-600 whitespace-nowrap">{seen(e.lastSeen)}</td>

@@ -149,7 +149,7 @@ const SignupPage = () => {
         <div className="bg-white rounded border border-gray-100 p-8 shadow-sm">
           {requestSubmitted ? (
             <div className="text-center py-4">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-emerald-50 text-emerald-600 rounded mb-4 ring-8 ring-emerald-50/50">
+              <div className="inline-flex items-center justify-center w-16 h-16  text-emerald-600 rounded mb-4 ring-8 ring-emerald-50/50">
                 <CheckCircle2 size={36} />
               </div>
               <h2 className="text-2xl  text-gray-900 mb-2">Registration Request Sent!</h2>
@@ -178,7 +178,7 @@ const SignupPage = () => {
               </div>
 
               {/* Informative Alert */}
-              <div className="p-3.5 bg-blue-50 border border-blue-100 rounded text-xs text-blue-800 mb-6 text-left flex items-start gap-2.5">
+              <div className="p-3.5  border border-blue-100 rounded text-xs text-blue-800 mb-6 text-left flex items-start gap-2.5">
                 <AlertCircle size={16} className="text-blue-600 flex-shrink-0 mt-0.5" />
                 <div>
                   <strong>Next Steps:</strong> Once HR or an Administrator approves your request and assigns your department and role, you will be able to log in using your email and password.
@@ -342,7 +342,7 @@ const SignupPage = () => {
                         value={formData.confirmPassword}
                         onChange={handleInputChange}
                         placeholder="••••••••"
-                        className={`w-full pl-9 pr-14 py-2.5 bg-gray-50 border ${!passwordsMatch ? 'border-red-500 bg-red-50/20' : formData.confirmPassword && passwordsMatch ? 'border-emerald-500 bg-emerald-50/20' : 'border-gray-200'
+                        className={`w-full pl-9 pr-14 py-2.5 bg-gray-50 border ${!passwordsMatch ? 'border-red-500 bg-red-50/20' : formData.confirmPassword && passwordsMatch ? 'border-emerald-500 /20' : 'border-gray-200'
                           } rounded text-sm focus:outline-none focus:ring-2 ${!passwordsMatch ? 'focus:ring-red-500' : 'focus:ring-emerald-500'
                           } focus:bg-white transition-all text-gray-900 placeholder:text-gray-400`}
                         required

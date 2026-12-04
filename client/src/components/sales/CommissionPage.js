@@ -32,7 +32,7 @@ const CommissionPage = () => {
         <div className="bg-white p-6 rounded border border-gray-200 ">
           <div className="flex items-center justify-between mb-2">
             <span className="text-gray-500 text-xs ">Pending Payout</span>
-            <div className="p-2 bg-blue-50 rounded"><CreditCard size={20} className="text-white " /></div>
+            <div className="p-2  rounded"><CreditCard size={20} className="text-white " /></div>
           </div>
           <div className="text-2xl   text-gray-900">₹1,250.00</div>
           <div className="text-xs text-[#1F2020] mt-1">Next payout: 15 Mar 2026</div>

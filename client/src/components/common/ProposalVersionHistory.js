@@ -153,7 +153,7 @@ const ProposalVersionHistory = ({ proposal, versions = [] }) => {
         </div>
       )}
 
-      <div className="mt-6 p-3 bg-blue-50 border border-blue-200 rounded text-xs text-blue-800">
+      <div className="mt-6 p-3  border border-blue-200 rounded text-xs text-blue-800">
         <p>
           <strong>Version Control:</strong> Each change creates a new version. You can review previous versions,
           compare changes, and restore earlier versions if needed.

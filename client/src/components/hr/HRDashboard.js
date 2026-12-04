@@ -9,9 +9,9 @@ import LeavesPanel from './HRLeaveRequests';
 const TONE = {
   red: 'border-red-200 bg-red-50 text-red-800',
   amber: 'border-amber-200 bg-amber-50 text-amber-900',
-  blue: 'border-blue-200 bg-blue-50 text-blue-900'
+  blue: 'border-blue-200  text-blue-900'
 };
-const GRADE_COLOR = { Excellent: 'bg-emerald-500', Good: 'bg-blue-500', Fair: 'bg-amber-400', 'Needs attention': 'bg-red-500' };
+const GRADE_COLOR = { Excellent: '0', Good: '0', Fair: 'bg-amber-400', 'Needs attention': 'bg-red-500' };
 const initials = (n) => String(n || '?').split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
 const ago = (d) => {
   const days = Math.floor((Date.now() - new Date(d)) / 86400000);
@@ -96,7 +96,7 @@ const HRDashboard = () => {
           ))}
         </div>
       ) : (
-        <div className="border border-emerald-200 bg-emerald-50 text-emerald-800 rounded-lg px-3 py-2.5 text-sm flex items-center gap-2"><CheckCircle2 size={15} /> Nothing needs your attention right now.</div>
+        <div className="border border-emerald-200  text-emerald-800 rounded-lg px-3 py-2.5 text-sm flex items-center gap-2"><CheckCircle2 size={15} /> Nothing needs your attention right now.</div>
       )}
 
       {/* Key numbers */}
@@ -117,7 +117,7 @@ const HRDashboard = () => {
               {headcount.byDepartment.map(d => (
                 <li key={d.department}>
                   <div className="flex justify-between text-xs mb-1"><span className="text-gray-700">{d.department}</span><span className="tabular-nums text-gray-500">{d.count}</span></div>
-                  <div className="h-2 bg-gray-100 rounded overflow-hidden"><div className="h-full bg-blue-500 rounded" style={{ width: `${(d.count / maxDept) * 100}%` }} /></div>
+                  <div className="h-2 bg-gray-100 rounded overflow-hidden"><div className="h-full 0 rounded" style={{ width: `${(d.count / maxDept) * 100}%` }} /></div>
                 </li>
               ))}
             </ul>

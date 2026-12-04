@@ -44,7 +44,7 @@ const InvoiceDashboard = () => {
       case 'Partially Paid': return 'bg-yellow-50 border-yellow-200';
       case 'Overdue': return 'bg-orange-50 border-orange-200';
       case 'Draft': return 'bg-gray-50 border-gray-200';
-      case 'Sent': return 'bg-blue-50 border-blue-200';
+      case 'Sent': return ' border-blue-200';
       default: return 'bg-gray-50 border-gray-200';
     }
   };

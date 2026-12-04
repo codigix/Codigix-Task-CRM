@@ -361,7 +361,7 @@ const CrmDealsPage = () => {
   const getProgressColor = (progress) => {
     if (progress >= 80) return 'bg-green-500';
     if (progress >= 40) return 'bg-red-500';
-    return 'bg-blue-500';
+    return '0';
   };
 
   const getInitialsBgColor = (initials) => {
@@ -560,7 +560,7 @@ const CrmDealsPage = () => {
       label: 'Status',
       sortable: true,
       render: (value) => (
-        <span className={`px-2 py-0.5 rounded text-xs font-[500] ${value === 'Won' ? 'bg-green-50 text-green-700' : value === 'Lost' ? 'bg-red-50 text-red-700' : 'bg-blue-50 text-blue-700'}`}>
+        <span className={`px-2 py-0.5 rounded text-xs font-[500] ${value === 'Won' ? 'bg-green-50 text-green-700' : value === 'Lost' ? 'bg-red-50 text-red-700' : ' text-blue-700'}`}>
           {value}
         </span>
       )
@@ -822,10 +822,10 @@ const CrmDealsPage = () => {
                 });
 
                 const stageColorMap = {
-                  'Converted Lead': { light: 'bg-blue-50', text: 'text-blue-700', border: 'border-blue-500' },
+                  'Converted Lead': { light: '', text: 'text-blue-700', border: 'border-blue-500' },
                   'Quotation': { light: 'bg-yellow-50', text: 'text-yellow-700', border: 'border-yellow-500' },
                   'Finalized Deal': { light: 'bg-green-50', text: 'text-green-700', border: 'border-green-500' },
-                  'Won': { light: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-500' },
+                  'Won': { light: '', text: 'text-emerald-700', border: 'border-emerald-500' },
                   'Lost': { light: 'bg-red-50', text: 'text-red-700', border: 'border-red-500' }
                 };
                 const stageStyle = stageColorMap[stageObj.name] || stageColorMap['Converted Lead'];
@@ -916,7 +916,7 @@ const CrmDealsPage = () => {
                             </div>
                             <div className="flex items-center gap-2 text-xs">
                               <RotateCcw size={12} className="text-green-500" />
-                              <span className={`px-2 py-0.5 rounded text-xs font-[500]  ${deal.status === 'Won' ? 'bg-green-50 text-green-700' : 'bg-blue-50 text-blue-700'}`}>
+                              <span className={`px-2 py-0.5 rounded text-xs font-[500]  ${deal.status === 'Won' ? 'bg-green-50 text-green-700' : ' text-blue-700'}`}>
                                 {deal.status}
                               </span>
                             </div>

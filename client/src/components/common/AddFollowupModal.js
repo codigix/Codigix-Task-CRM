@@ -524,7 +524,7 @@ const AddFollowUpModal = ({ isOpen, onClose, onSubmit, initialData = null, onCre
             {!formData.id && (
               <span className={`px-2 py-0.5 rounded text-[9px]    ${formData.isNextFollowup ? 'bg-purple-50 text-purple-600 border border-purple-100' :
                 isFirstForClient ? 'bg-green-50 text-green-600 border border-green-100' :
-                  'bg-blue-50 text-blue-600 border border-blue-100'
+                  ' text-blue-600 border border-blue-100'
                 }`}>
                 {formData.isNextFollowup ? 'Next Follow-up' :
                   isFirstForClient ? 'First Step' : 'Subsequent'}
@@ -557,7 +557,7 @@ const AddFollowUpModal = ({ isOpen, onClose, onSubmit, initialData = null, onCre
                 className="w-full text-left p-2 flex items-center justify-between hover:bg-gray-50/50 transition"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-6 h-6 flex items-center justify-center rounded bg-blue-500 text-white  shadow-blue-100">
+                  <div className="w-6 h-6 flex items-center justify-center rounded 0 text-white  shadow-blue-100">
                     <Link size={15} />
                   </div>
                   <span className="text-gray-900 ">Related Information</span>
@@ -571,7 +571,7 @@ const AddFollowUpModal = ({ isOpen, onClose, onSubmit, initialData = null, onCre
               {openPanels.basic && (
                 <div className="p-2 space-y-2 bg-white animate-in fade-in duration-200">
                   {formData.previous_outcome && (
-                    <div className="p-2 mb-2 bg-blue-50 border border-blue-100 rounded flex items-start gap-3 animate-in slide-in-from-top-2 duration-300">
+                    <div className="p-2 mb-2  border border-blue-100 rounded flex items-start gap-3 animate-in slide-in-from-top-2 duration-300">
                       <div className="w-6 h-6 flex-shrink-0 bg-blue-100 text-blue-600 rounded flex items-center justify-center  text-xs">
                         i
                       </div>
@@ -746,7 +746,7 @@ const AddFollowUpModal = ({ isOpen, onClose, onSubmit, initialData = null, onCre
                           value={formData.priority}
                           onChange={handleInputChange}
                           className={`w-full p-2 border rounded text-xs appearance-none focus:ring-2 focus:ring-red-500/20 focus:border-red-500 outline-none transition-all pr-10 ${formData.priority === 'High' ? 'border-red-200 text-red-700 bg-red-50' :
-                            formData.priority === 'Medium' ? 'border-blue-200 text-blue-700 bg-blue-50' :
+                            formData.priority === 'Medium' ? 'border-blue-200 text-blue-700 ' :
                               'border-green-200 text-green-700 bg-green-50'
                             }`}
                         >
@@ -761,7 +761,7 @@ const AddFollowUpModal = ({ isOpen, onClose, onSubmit, initialData = null, onCre
 
                   {/* Conditional Meeting Fields */}
                   {isMeetingType && (
-                    <div className="p-2 bg-blue-50/50 rounded border border-blue-100/50 animate-in slide-in-from-top-2 duration-300 space-y-3">
+                    <div className="p-2 /50 rounded border border-blue-100/50 animate-in slide-in-from-top-2 duration-300 space-y-3">
                       {['Google Meet', 'Zoom Meeting', 'Demo', 'Internal Video Call', 'WhatsApp Call'].includes(formData.type) && (
                         <div>
                           <label className="block text-xs  text-blue-600   mb-1.5 flex items-center gap-2">
@@ -780,7 +780,7 @@ const AddFollowUpModal = ({ isOpen, onClose, onSubmit, initialData = null, onCre
                                     ['Internal Video Call', 'WhatsApp Call'].includes(formData.type) ? "Session ID will be generated..." :
                                       `Paste ${formData.type} link here...`
                               }
-                              className={`w-full p-2 pl-9 border border-blue-200 rounded text-xs focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all ${formData.meeting_link ? 'bg-blue-50 text-blue-700 font-medium' : 'bg-white'}`}
+                              className={`w-full p-2 pl-9 border border-blue-200 rounded text-xs focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all ${formData.meeting_link ? ' text-blue-700 font-medium' : 'bg-white'}`}
                               required={['Zoom Meeting', 'Internal Video Call', 'WhatsApp Call'].includes(formData.type)}
                             />
                             <Link size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-blue-400 pointer-events-none group-focus-within:text-blue-500 transition-colors" />

@@ -28,7 +28,7 @@ const AVATARS = {
 };
 
 const NOTIF_TYPE_CONFIG = {
-  Tasks: { color: 'bg-blue-100 text-blue-600', badge: 'bg-blue-50 text-blue-600 border border-blue-100', icon: <CheckSquare size={15} /> },
+  Tasks: { color: 'bg-blue-100 text-blue-600', badge: ' text-blue-600 border border-blue-100', icon: <CheckSquare size={15} /> },
   Issues: { color: 'bg-red-100 text-red-600', badge: 'bg-red-50 text-red-600 border border-red-100', icon: <AlertCircle size={15} /> },
   Comments: { color: 'bg-purple-100 text-purple-600', badge: 'bg-purple-50 text-purple-600 border border-purple-100', icon: <MessageSquare size={15} /> },
   Deployments: { color: 'bg-amber-100 text-amber-700', badge: 'bg-amber-50 text-amber-700 border border-amber-100', icon: <Upload size={15} /> },
@@ -43,13 +43,13 @@ const NOTIFICATIONS = [];
 const PRIORITY_COLORS = {
   High: 'text-orange-600 bg-orange-50 border border-orange-100',
   Critical: 'text-red-600 bg-red-50 border border-red-100',
-  Medium: 'text-blue-600 bg-blue-50 border border-blue-100',
+  Medium: 'text-blue-600  border border-blue-100',
   Low: 'text-green-600 bg-green-50 border border-green-100',
 };
 
 const STATUS_COLORS = {
   'To Do': 'text-gray-600 bg-gray-100',
-  'In Progress': 'text-blue-600 bg-blue-50',
+  'In Progress': 'text-blue-600 ',
   'Done': 'text-green-600 bg-green-50',
   'Open': 'text-red-600 bg-red-50',
   'Scheduled': 'text-purple-600 bg-purple-50',
@@ -61,7 +61,7 @@ const STATUS_COLORS = {
 function Avatar({ name, size = 32 }) {
   const src = AVATARS[name];
   if (src) return <img src={src} alt={name} className="rounded object-cover shrink-0" style={{ width: size, height: size }} />;
-  const colors = ['bg-purple-500', 'bg-blue-500', 'bg-green-500', 'bg-red-500', 'bg-amber-500', 'bg-teal-500', 'bg-gray-400'];
+  const colors = ['bg-purple-500', '0', 'bg-green-500', 'bg-red-500', 'bg-amber-500', 'bg-teal-500', 'bg-gray-400'];
   const color = colors[name?.length % colors.length] || 'bg-gray-400';
   const initials = name?.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() || '?';
   return (
@@ -215,8 +215,8 @@ export default function NotificationsPage() {
         </div>
         <div className="flex items-center gap-2">
           {devicePermission === 'granted' ? (
-            <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded">
-              <div className="w-2 h-2 rounded bg-emerald-500 animate-pulse" />
+            <div className="flex items-center gap-2  border border-emerald-200 px-3 py-1.5 rounded">
+              <div className="w-2 h-2 rounded 0 animate-pulse" />
               <span className="text-xs  text-emerald-800">Device Alerts Active</span>
               <button
                 onClick={handleTestAlert}
@@ -301,8 +301,8 @@ export default function NotificationsPage() {
                   const isSelected = selectedNotif?.id === notif.id;
                   return (
                     <div key={notif.id} onClick={() => handleClick(notif)}
-                      className={`flex items-start gap-4 px-5 py-4 border-b border-gray-50 cursor-pointer transition-all hover:bg-blue-50/30
-                        ${isSelected ? 'bg-blue-50/40' : ''} ${notif.unread ? 'bg-white' : 'bg-white'}`}>
+                      className={`flex items-start gap-4 px-5 py-4 border-b border-gray-50 cursor-pointer transition-all hover:/30
+                        ${isSelected ? '/40' : ''} ${notif.unread ? 'bg-white' : 'bg-white'}`}>
 
                       {/* Icon */}
                       <div className={`w-9 h-9 rounded ${cfg.color} flex items-center justify-center shrink-0 mt-0.5`}>
@@ -323,7 +323,7 @@ export default function NotificationsPage() {
                       <div className="flex flex-col items-end gap-2 shrink-0">
                         <div className="flex items-center gap-1.5">
                           <span className="text-xs  text-gray-400">{notif.time}</span>
-                          {notif.unread && <div className="w-2 h-2 rounded bg-blue-500 shrink-0" />}
+                          {notif.unread && <div className="w-2 h-2 rounded 0 shrink-0" />}
                         </div>
                         <button onClick={e => e.stopPropagation()} className="w-6 h-6 flex items-center justify-center rounded hover:bg-gray-100 text-gray-400 transition-colors">
                           <MoreVertical size={13} />
@@ -428,7 +428,7 @@ export default function NotificationsPage() {
                       <span className="text-gray-500  shrink-0">Labels</span>
                       <div className="flex flex-wrap gap-1 justify-end">
                         {det.labels.map(l => (
-                          <span key={l} className="px-2 py-0.5 bg-blue-50 text-blue-600 rounded text-[9px]  border border-blue-100">{l}</span>
+                          <span key={l} className="px-2 py-0.5  text-blue-600 rounded text-[9px]  border border-blue-100">{l}</span>
                         ))}
                       </div>
                     </div>

@@ -550,7 +550,7 @@ const AddNewProposalModal = ({ isOpen, onClose, onSubmit, companies = [], contac
           </div>
 
           {selectedLeadInfo && (
-            <div className="p-3 bg-blue-50/70 border border-blue-200 rounded text-xs space-y-2">
+            <div className="p-3 /70 border border-blue-200 rounded text-xs space-y-2">
               <div className="flex items-center justify-between">
                 <span className=" text-blue-900 flex items-center gap-1.5">
                   <User size={13} className="text-blue-600" />
@@ -583,8 +583,8 @@ const AddNewProposalModal = ({ isOpen, onClose, onSubmit, companies = [], contac
                           .map(s => s.trim())
                           .filter(Boolean)
                           .map((srv, idx) => (
-                            <li key={idx} className="flex items-center gap-1.5 px-2 py-1 rounded bg-emerald-50 text-emerald-800 font-medium border border-emerald-200 text-[11px]">
-                              <span className="w-1.5 h-1.5 rounded bg-emerald-500 shrink-0"></span>
+                            <li key={idx} className="flex items-center gap-1.5 px-2 py-1 rounded  text-emerald-800 font-medium border border-emerald-200 text-[11px]">
+                              <span className="w-1.5 h-1.5 rounded 0 shrink-0"></span>
                               <span>{srv}</span>
                             </li>
                           ))}

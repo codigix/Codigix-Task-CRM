@@ -156,7 +156,7 @@ const SearchableSelect = ({
                       }
                     }}
                     className={`w-full flex items-center justify-between p-2 text-xs rounded transition-colors text-left ${isSelected
-                      ? 'bg-blue-50 text-blue-700 '
+                      ? ' text-blue-700 '
                       : 'text-gray-700 hover:bg-gray-100'
                       }`}
                   >

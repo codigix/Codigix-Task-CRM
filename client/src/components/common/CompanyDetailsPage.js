@@ -4,9 +4,9 @@ import { Plus, AlertCircle, MoreHorizontal, MessageCircle, ChevronDown, Edit3, T
 const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
 
 const fileBadgeStyles = {
-  doc: { label: 'DOC', bg: 'bg-blue-50', text: 'text-white ' },
+  doc: { label: 'DOC', bg: '', text: 'text-white ' },
   pdf: { label: 'PDF', bg: 'bg-red-50', text: 'text-red ' },
-  xls: { label: 'XLS', bg: 'bg-emerald-50', text: 'text-emerald-600' },
+  xls: { label: 'XLS', bg: '', text: 'text-emerald-600' },
   jpg: { label: 'JPG', bg: 'bg-orange-50', text: 'text-orange-600' },
   txt: { label: 'TXT', bg: 'bg-gray-100', text: 'text-gray-600' }
 };
@@ -16,16 +16,16 @@ const callStatusStyles = {
   noAnswer: { label: 'No Answer', bg: 'bg-gray-100', text: 'text-gray-600', border: 'border-gray-200' },
   unavailable: { label: 'Unavailable', bg: 'bg-red-50', text: 'text-red ', border: 'border-red-200' },
   wrongNumber: { label: 'Wrong Number', bg: 'bg-amber-50', text: 'text-amber-600', border: 'border-amber-200' },
-  leftVoiceMessage: { label: 'Left Voice Message', bg: 'bg-blue-50', text: 'text-white ', border: 'border-blue-200' },
-  movingForward: { label: 'Moving Forward', bg: 'bg-emerald-50', text: 'text-emerald-600', border: 'border-emerald-200' },
+  leftVoiceMessage: { label: 'Left Voice Message', bg: '', text: 'text-white ', border: 'border-blue-200' },
+  movingForward: { label: 'Moving Forward', bg: '', text: 'text-emerald-600', border: 'border-emerald-200' },
   connected: { label: 'Connected', bg: 'bg-green-50', text: 'text-green-600', border: 'border-green-200' },
-  default: { label: 'Scheduled', bg: 'bg-blue-50', text: 'text-white ', border: 'border-blue-200' }
+  default: { label: 'Scheduled', bg: '', text: 'text-white ', border: 'border-blue-200' }
 };
 
 const emailStatusStyles = {
-  sent: { label: 'Sent', bg: 'bg-emerald-50', text: 'text-emerald-600', border: 'border-emerald-200' },
+  sent: { label: 'Sent', bg: '', text: 'text-emerald-600', border: 'border-emerald-200' },
   draft: { label: 'Draft', bg: 'bg-gray-100', text: 'text-gray-600', border: 'border-gray-200' },
-  scheduled: { label: 'Scheduled', bg: 'bg-blue-50', text: 'text-white ', border: 'border-blue-200' },
+  scheduled: { label: 'Scheduled', bg: '', text: 'text-white ', border: 'border-blue-200' },
   failed: { label: 'Failed', bg: 'bg-red-50', text: 'text-red ', border: 'border-red-200' }
 };
 
@@ -76,11 +76,11 @@ const CompanyDetailsPage = ({ company = {}, onBack }) => {
       { label: 'Source', value: 'Paid Campaign' }
     ],
     tags: [
-      { id: 'tag1', label: 'Collab', classes: 'bg-emerald-50 text-emerald-600 border border-emerald-100' },
+      { id: 'tag1', label: 'Collab', classes: ' text-emerald-600 border border-emerald-100' },
       { id: 'tag2', label: 'Rated', classes: 'bg-red-50 text-red  border border-red-100' }
     ],
     associatedCompanies: [
-      { id: 'assoc1', name: 'Summit Peak', rating: '5.0', initials: 'SP', color: 'bg-blue-500' },
+      { id: 'assoc1', name: 'Summit Peak', rating: '5.0', initials: 'SP', color: '0' },
       { id: 'assoc2', name: 'RiverStone Ltd', rating: '4.3', initials: 'RL', color: 'bg-amber-500' }
     ],
     socialProfiles: [
@@ -157,7 +157,7 @@ const CompanyDetailsPage = ({ company = {}, onBack }) => {
         author: { name: 'Darlee Robertson', initials: 'DR', color: 'bg-cyan-500' },
         createdAt: '18 Sep 2023, 12:10 pm',
         title: 'Notes added by Antony',
-        badge: { label: 'Review', bg: 'bg-blue-50', text: 'text-white ' },
+        badge: { label: 'Review', bg: '', text: 'text-white ' },
         description:
           "A project review evaluates the success of an initiative and identifies areas for improvement. It can also evaluate a current project to determine whether it's on the right track. Or, it can determine the success of a completed project.",
         attachments: [
@@ -254,7 +254,7 @@ const CompanyDetailsPage = ({ company = {}, onBack }) => {
           owner: { name: 'Vaughan Lewis', initials: 'VL', color: 'bg-amber-500', role: 'Owner' },
           badges: [
             { id: 'fb1', label: 'Proposal', bg: 'bg-red-50', text: 'text-red ', border: 'border border-red-100' },
-            { id: 'fb2', label: 'Draft', bg: 'bg-blue-50', text: 'text-white ', border: 'border border-blue-100' }
+            { id: 'fb2', label: 'Draft', bg: '', text: 'text-white ', border: 'border border-blue-100' }
           ]
         },
         {
@@ -264,14 +264,14 @@ const CompanyDetailsPage = ({ company = {}, onBack }) => {
           owner: { name: 'Jessica Louise', initials: 'JL', color: 'bg-pink-500', role: 'Owner' },
           badges: [
             { id: 'fb3', label: 'Quote', bg: 'bg-purple-50', text: 'text-purple-600', border: 'border border-purple-100' },
-            { id: 'fb4', label: 'Sent', bg: 'bg-emerald-50', text: 'text-emerald-600', border: 'border border-emerald-100' }
+            { id: 'fb4', label: 'Sent', bg: '', text: 'text-emerald-600', border: 'border border-emerald-100' }
           ]
         },
         {
           id: 'file3',
           title: 'Collier-Turner Proposal',
           description: 'Send customizable quotes, proposals and contracts to close deals faster.',
-          owner: { name: 'Dawn Mercha', initials: 'DM', color: 'bg-blue-500', role: 'Owner' },
+          owner: { name: 'Dawn Mercha', initials: 'DM', color: '0', role: 'Owner' },
           badges: [
             { id: 'fb5', label: 'Proposal', bg: 'bg-orange-50', text: 'text-orange-600', border: 'border border-orange-100' },
             { id: 'fb6', label: 'Draft', bg: 'bg-gray-100', text: 'text-gray-700', border: 'border border-gray-200' }
@@ -383,7 +383,7 @@ const CompanyDetailsPage = ({ company = {}, onBack }) => {
             "Please review the annotated contract and checklist ahead of tomorrow's review call so we can finalize sign-off before deployment.",
           timestamp: '24 Sep 2025, 08:45 pm',
           status: 'scheduled',
-          badges: [{ id: 'eb3', label: 'Contract', bg: 'bg-blue-50', text: 'text-white ' }],
+          badges: [{ id: 'eb3', label: 'Contract', bg: '', text: 'text-white ' }],
           attachments: [
             { id: 'ea4', name: 'Contract-v3.pdf', size: '845 KB', type: 'pdf' },
             { id: 'ea5', name: 'Compliance-Checklist.txt', size: '64 KB', type: 'txt' }
@@ -762,7 +762,7 @@ const CompanyDetailsPage = ({ company = {}, onBack }) => {
                       {companyContacts.map((contact) => (
                         <div key={contact.id} className="border border-gray-200 rounded  p-2 flex justify-between items-start hover:bg-gray-50 transition">
                           <div className="flex gap-3 flex-1">
-                            <div className="w-10 h-10 rounded bg-blue-500 text-white flex items-center justify-center text-xs   flex-shrink-0">
+                            <div className="w-10 h-10 rounded 0 text-white flex items-center justify-center text-xs   flex-shrink-0">
                               {contact.first_name?.[0]}{contact.last_name?.[0]}
                             </div>
                             <div className="flex-1 min-w-0">
@@ -811,7 +811,7 @@ const CompanyDetailsPage = ({ company = {}, onBack }) => {
                             </div>
                             <span className={`text-xs   p-1  rounded ${deal.status === 'Won' ? 'bg-green-50 text-green-700' :
                               deal.status === 'Lost' ? 'bg-red-50 text-red-700' :
-                                'bg-blue-50 text-blue-700'
+                                ' text-blue-700'
                               }`}>
                               {deal.status || 'Pending'}
                             </span>
@@ -1555,7 +1555,7 @@ const CompanyDetailsPage = ({ company = {}, onBack }) => {
                     <button className="inline-flex items-center justify-center px-5 py-2 text-xs   text-green-600 bg-green-50 border border-green-200 rounded  hover:bg-green-100">
                       Send Now
                     </button>
-                    <div className="rounded border border-emerald-100 bg-emerald-50 p-2 text-xs text-emerald-700">
+                    <div className="rounded border border-emerald-100  p-2 text-xs text-emerald-700">
                       <p className="flex items-start gap-2">
                         <span className="text-base">✔</span>
                         Document sent successfully to the selected recipients

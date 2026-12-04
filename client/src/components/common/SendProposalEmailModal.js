@@ -124,7 +124,7 @@ const SendProposalEmailModal = ({ isOpen, onClose, proposal, onSuccess }) => {
           </div>
 
           {/* Client & Proposal Info Preview Card */}
-          <div className="grid grid-cols-2 gap-3 bg-blue-50/50 border border-blue-100 rounded p-3.5">
+          <div className="grid grid-cols-2 gap-3 /50 border border-blue-100 rounded p-3.5">
             <div>
               <p className="text-[10px] text-blue-700  uppercase tracking-wider">Client Information</p>
               <p className=" text-gray-900 text-sm mt-0.5">{clientName}</p>
@@ -141,7 +141,7 @@ const SendProposalEmailModal = ({ isOpen, onClose, proposal, onSuccess }) => {
 
           {/* Services Needed */}
           {proposal.service_needed && (
-            <div className="p-3 bg-emerald-50/60 border border-emerald-200 rounded">
+            <div className="p-3 /60 border border-emerald-200 rounded">
               <span className="text-[11px]  text-emerald-900 block mb-1.5">Services Needed:</span>
               <div className="flex flex-wrap gap-1.5">
                 {proposal.service_needed.split(',').map((s, idx) => (
@@ -193,7 +193,7 @@ const SendProposalEmailModal = ({ isOpen, onClose, proposal, onSuccess }) => {
           </div>
 
           {/* Automation Notice */}
-          <div className="p-2.5 bg-blue-50 border border-blue-200 rounded text-[11px] text-blue-800 flex items-start gap-2">
+          <div className="p-2.5  border border-blue-200 rounded text-[11px] text-blue-800 flex items-start gap-2">
             <CheckCircle2 size={15} className="text-blue-600 mt-0.5 shrink-0" />
             <div>
               <strong>Automatic Follow-up:</strong> Sending this email will update the proposal to <strong>Sent</strong> and automatically schedule a follow-up call in 2 days.

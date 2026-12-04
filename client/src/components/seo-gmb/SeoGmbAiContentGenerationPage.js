@@ -475,8 +475,8 @@ const SeoGmbAiContentGenerationPage = () => {
                 </div>
                 <span className="text-[9px]  text-gray-700 leading-tight">Generate FAQ</span>
               </div>
-              <div className="flex flex-col items-center justify-center p-3 rounded border border-gray-100 hover:border-blue-300 hover:bg-blue-50 cursor-pointer transition gap-2 text-center group">
-                <div className="w-8 h-8 rounded bg-blue-50 flex items-center justify-center group-hover:bg-blue-100 transition">
+              <div className="flex flex-col items-center justify-center p-3 rounded border border-gray-100 hover:border-blue-300 hover: cursor-pointer transition gap-2 text-center group">
+                <div className="w-8 h-8 rounded  flex items-center justify-center group-hover:bg-blue-100 transition">
                   <Globe size={14} className="text-blue-600" />
                 </div>
                 <span className="text-[9px]  text-gray-700 leading-tight">Generate Meta</span>

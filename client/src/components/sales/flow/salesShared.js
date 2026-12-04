@@ -66,19 +66,19 @@ export const ago = (v) => {
 export const isOverdue = (v) => v && new Date(String(v).replace(' ', 'T')) < new Date();
 
 export const LEAD_STATUS_STYLE = {
-  New: 'bg-sky-50 text-sky-800 ring-sky-200', Contacted: 'bg-blue-50 text-blue-800 ring-blue-200', Qualified: 'bg-emerald-50 text-emerald-800 ring-emerald-200',
+  New: 'bg-sky-50 text-sky-800 ring-sky-200', Contacted: ' text-blue-800 ring-blue-200', Qualified: ' text-emerald-800 ring-emerald-200',
   Unqualified: 'bg-gray-100 text-gray-700 ring-gray-300', Lost: 'bg-red-50 text-red-700 ring-red-200', 'On Hold': 'bg-amber-50 text-amber-800 ring-amber-200',
-  'Converted to Deal': 'bg-violet-50 text-violet-800 ring-violet-200'
+  'Converted to Deal': ' text-violet-800 ring-violet-200'
 };
 export const QUOTE_STATUS_STYLE = {
   Draft: 'bg-gray-100 text-gray-700 ring-gray-300', 'Pending Approval': 'bg-amber-50 text-amber-800 ring-amber-200', Approved: 'bg-sky-50 text-sky-800 ring-sky-200',
-  Sent: 'bg-blue-50 text-blue-800 ring-blue-200', Accepted: 'bg-emerald-50 text-emerald-800 ring-emerald-200', Declined: 'bg-red-50 text-red-700 ring-red-200',
-  Revised: 'bg-gray-50 text-gray-500 ring-gray-200', Expired: 'bg-orange-50 text-orange-800 ring-orange-200', Finalized: 'bg-emerald-50 text-emerald-800 ring-emerald-200'
+  Sent: ' text-blue-800 ring-blue-200', Accepted: ' text-emerald-800 ring-emerald-200', Declined: 'bg-red-50 text-red-700 ring-red-200',
+  Revised: 'bg-gray-50 text-gray-500 ring-gray-200', Expired: 'bg-orange-50 text-orange-800 ring-orange-200', Finalized: ' text-emerald-800 ring-emerald-200'
 };
-export const Badge = ({ text, tone }) => <span className={`inline-flex items-center text-[11px] font-medium px-1.5 py-0.5 rounded ring-1 ring-inset whitespace-nowrap ${tone || 'bg-gray-100 text-gray-700 ring-gray-200'}`}>{text}</span>;
+export const Badge = ({ text, tone }) => <span className={`inline-flex items-center text-[11px] font-medium  whitespace-nowrap ${tone || 'bg-gray-100 text-gray-700 ring-gray-200'}`}>{text}</span>;
 export const stageTone = (name, status) => {
   if (status === 'On Hold') return 'bg-amber-50 text-amber-800 ring-amber-200';
-  if (/won/i.test(name) || status === 'Won') return 'bg-emerald-50 text-emerald-800 ring-emerald-200';
+  if (/won/i.test(name) || status === 'Won') return ' text-emerald-800 ring-emerald-200';
   if (/lost/i.test(name) || status === 'Lost') return 'bg-red-50 text-red-700 ring-red-200';
   return 'bg-indigo-50 text-indigo-800 ring-indigo-200';
 };
@@ -316,7 +316,7 @@ export function CompleteFollowupModal({ meta, followup, onClose, onSaved }) {
             {(QUICK_OUTCOMES[channel] || []).map(o => {
               const on = outcome === o;
               const tone = on ? (BAD_OUTCOME.test(o) ? 'bg-red-600 border-red-600 text-white' : GOOD_OUTCOME.test(o) ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-gray-900 border-gray-900 text-white')
-                : (BAD_OUTCOME.test(o) ? 'bg-white border-red-200 text-red-700 hover:bg-red-50' : GOOD_OUTCOME.test(o) ? 'bg-white border-emerald-200 text-emerald-700 hover:bg-emerald-50' : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50');
+                : (BAD_OUTCOME.test(o) ? 'bg-white border-red-200 text-red-700 hover:bg-red-50' : GOOD_OUTCOME.test(o) ? 'bg-white border-emerald-200 text-emerald-700 hover:' : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50');
               return <button key={o} type="button" onClick={() => pickOutcome(o)} className={'h-8 px-3 text-[12.5px] rounded-full border cursor-pointer transition ' + tone}>{o}</button>;
             })}
           </div>
@@ -382,7 +382,7 @@ export function RescheduleModal({ followup, onClose, onSaved }) {
           <div className="mt-2.5 flex items-center gap-2 text-[12.5px]">
             <span className="px-2 py-1 rounded-md bg-white border border-gray-200 text-gray-500 line-through decoration-gray-300">{nice(followup.date, followup.time)}</span>
             <span className="text-gray-400">→</span>
-            <span className="px-2 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 font-medium">{nice(date, time)}</span>
+            <span className="px-2 py-1 rounded-md  border border-emerald-200 text-emerald-800 font-medium">{nice(date, time)}</span>
           </div>
         </div>
 
@@ -432,7 +432,7 @@ export function FollowupList({ items, meta, onChanged, emptyText = 'Nothing sche
       {open.map(f => (
         <div key={f.id} className={`p-3 rounded border ${f.overdue ? 'border-red-200 bg-red-50/40' : 'border-gray-200 bg-white'}`}>
           <div className="flex items-start gap-2">
-            <span className={`w-7 h-7 rounded flex items-center justify-center shrink-0 ${f.overdue ? 'bg-red-100 text-red-700' : 'bg-blue-50 text-blue-700'}`}>
+            <span className={`w-7 h-7 rounded flex items-center justify-center shrink-0 ${f.overdue ? 'bg-red-100 text-red-700' : ' text-blue-700'}`}>
               {/meet/i.test(f.type) ? <Video size={13} /> : /visit|demo/i.test(f.type) ? <MapPin size={13} /> : /mail/i.test(f.type) ? <Mail size={13} /> : /whats/i.test(f.type) ? <MessageCircle size={13} /> : <Phone size={13} />}
             </span>
             <div className="min-w-0 flex-1">
@@ -463,9 +463,9 @@ const EVENT_ICON = {
   invoice: Receipt, payment: Wallet, accepted: CheckCircle2, declined: ThumbsDown, won: Trophy, lost: XCircle, hold: PauseCircle, resume: Clock, assigned: UserCheck
 };
 const EVENT_TONE = {
-  payment: 'bg-emerald-100 text-emerald-700', invoice: 'bg-indigo-50 text-indigo-700', won: 'bg-emerald-100 text-emerald-700', accepted: 'bg-emerald-100 text-emerald-700', followup_done: 'bg-emerald-50 text-emerald-700',
+  payment: 'bg-emerald-100 text-emerald-700', invoice: 'bg-indigo-50 text-indigo-700', won: 'bg-emerald-100 text-emerald-700', accepted: 'bg-emerald-100 text-emerald-700', followup_done: ' text-emerald-700',
   lost: 'bg-red-100 text-red-700', declined: 'bg-red-50 text-red-700', cancelled: 'bg-gray-100 text-gray-500', hold: 'bg-amber-100 text-amber-800',
-  communication: 'bg-blue-50 text-blue-700', quotation: 'bg-violet-50 text-violet-700', revision: 'bg-orange-50 text-orange-700', approval: 'bg-amber-50 text-amber-800'
+  communication: ' text-blue-700', quotation: ' text-violet-700', revision: 'bg-orange-50 text-orange-700', approval: 'bg-amber-50 text-amber-800'
 };
 const CHANNEL_ICON = { Call: Phone, Email: Mail, WhatsApp: MessageCircle, Meeting: Users, Visit: MapPin, Note: StickyNote, SMS: MessageCircle };
 

@@ -236,7 +236,7 @@ const ReviseQuotationModal = ({ isOpen, onClose, quotation, onUpdate }) => {
       reasons.push({
         name: 'Additional Discount',
         amount: currDiscount - prevDiscount,
-        color: 'bg-emerald-500'
+        color: '0'
       });
     }
 
@@ -272,7 +272,7 @@ const ReviseQuotationModal = ({ isOpen, onClose, quotation, onUpdate }) => {
     });
 
     if (priceIncreaseAmount > 0) {
-      reasons.push({ name: 'Price Increase', amount: priceIncreaseAmount, color: 'bg-blue-500' });
+      reasons.push({ name: 'Price Increase', amount: priceIncreaseAmount, color: '0' });
     }
     if (priceDecreaseAmount > 0) {
       reasons.push({ name: 'Price Reduction', amount: priceDecreaseAmount, color: 'bg-orange-500' });
@@ -634,7 +634,7 @@ const ReviseQuotationModal = ({ isOpen, onClose, quotation, onUpdate }) => {
 
             {/* Service / Item Table */}
             <div className="bg-white rounded border border-gray-200  overflow-hidden">
-              <div className="p-2 bg-blue-50/50 border-b border-gray-100 flex items-center gap-2">
+              <div className="p-2 /50 border-b border-gray-100 flex items-center gap-2">
                 <div className="w-8 h-8 bg-blue-100 text-blue-600 rounded flex items-center justify-center">
                   <RotateCcw size={15} />
                 </div>
@@ -764,7 +764,7 @@ const ReviseQuotationModal = ({ isOpen, onClose, quotation, onUpdate }) => {
                     key={v.id}
                     onClick={() => setCompareWith(v)}
                     className={`p-2 border rounded cursor-pointer transition-all mb-2 ${compareWith?.id === v.id
-                      ? 'bg-blue-50 border-blue-200 '
+                      ? ' border-blue-200 '
                       : 'bg-[#F8FAFC] border-[#E2E8F0] hover:bg-gray-50'
                       }`}
                   >

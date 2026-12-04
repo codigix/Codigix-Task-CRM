@@ -88,7 +88,7 @@ function TagBadge({ tag }) {
 
 function StatusBadge({ status }) {
   const statusColors = {
-    'Proposal': 'bg-blue-500 text-white',
+    'Proposal': '0 text-white',
     'Negotiation': 'bg-orange-500 text-white',
     'Approval': 'bg-purple-500 text-white',
     'Won': 'bg-green-500 text-white',

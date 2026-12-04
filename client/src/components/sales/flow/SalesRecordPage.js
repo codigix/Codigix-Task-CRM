@@ -87,7 +87,7 @@ function QuoteFromEnquiryModal({ lead, meta, onClose }) {
   };
   const Choice = ({ v, label, desc, Icon }) => (
     <button type="button" onClick={() => setFormat(v)} className={`text-left border rounded p-2.5 cursor-pointer ${format === v ? 'border-red-400 bg-red-50/50 ring-1 ring-red-200' : 'border-gray-200 hover:bg-gray-50'}`}>
-      <div className="flex items-center gap-1.5 text-[12.5px] font-semibold"><Icon size={13} /> {label}{v === suggested && <span className="ml-auto inline-flex items-center gap-0.5 text-[10px] font-medium text-emerald-700 bg-emerald-50 ring-1 ring-emerald-200 rounded px-1"><Sparkles size={9} /> Suggested</span>}</div>
+      <div className="flex items-center gap-1.5 text-[12.5px] font-semibold"><Icon size={13} /> {label}{v === suggested && <span className="ml-auto inline-flex items-center gap-0.5 text-[10px] font-medium text-emerald-700  ring-1 ring-emerald-200 rounded px-1"><Sparkles size={9} /> Suggested</span>}</div>
       <div className="text-[11px] text-gray-600 mt-0.5 leading-snug">{desc}</div>
     </button>
   );
@@ -383,7 +383,7 @@ export default function SalesRecordPage({ kind }) {
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-[18px] font-semibold text-gray-900">{isLead ? rec.lead_name : rec.deal_name}</h1>
               {isLead ? <Badge text={status} tone={LEAD_STATUS_STYLE[status]} /> : <Badge text={onHold ? 'On Hold' : rec.deal_stage || 'New'} tone={stageTone(rec.deal_stage, status)} />}
-              {!isLead && status === 'Won' && <Badge text={`Won ${money(rec.won_value || rec.deal_value)}`} tone="bg-emerald-50 text-emerald-800 ring-emerald-200" />}
+              {!isLead && status === 'Won' && <Badge text={`Won ${money(rec.won_value || rec.deal_value)}`} tone=" text-emerald-800 ring-emerald-200" />}
             </div>
             <div className="text-[12px] text-gray-500 mt-0.5 flex flex-wrap gap-x-3">
               {isLead ? <>
@@ -398,7 +398,7 @@ export default function SalesRecordPage({ kind }) {
             </div>
             {onHold && <div className="mt-2 text-[12px] text-amber-800 bg-amber-50 border border-amber-200 rounded px-2.5 py-1.5 inline-flex items-center gap-1.5"><PauseCircle size={13} /> On hold until {fmtDate(rec.hold_until)} — {rec.hold_reason}</div>}
             {(status === 'Lost' || status === 'Unqualified') && (rec.lost_reason) && <div className="mt-2 text-[12px] text-red-700 bg-red-50 border border-red-200 rounded px-2.5 py-1.5 inline-block">{status}: {rec.lost_reason}</div>}
-            {isLead && data.deal && <button onClick={() => navigate(`${base}/opportunity/${data.deal.id}`)} className="mt-2 text-[12px] text-violet-800 bg-violet-50 border border-violet-200 rounded px-2.5 py-1.5 inline-flex items-center gap-1.5 cursor-pointer">Quotations and the deal are here: {data.deal.deal_name} <ChevronRight size={13} /></button>}
+            {isLead && data.deal && <button onClick={() => navigate(`${base}/opportunity/${data.deal.id}`)} className="mt-2 text-[12px] text-violet-800  border border-violet-200 rounded px-2.5 py-1.5 inline-flex items-center gap-1.5 cursor-pointer">Quotations and the deal are here: {data.deal.deal_name} <ChevronRight size={13} /></button>}
           </div>
           <div className="flex flex-wrap gap-1.5">
             {!closed && <button onClick={() => setModal({ kind: 'log' })} className={btn.primary}><MessageSquarePlus size={13} /> Log communication</button>}
@@ -444,7 +444,7 @@ export default function SalesRecordPage({ kind }) {
                 const special = /^(won|lost)$/i.test(s.name);
                 return (
                   <button key={s.id} onClick={() => moveStage(s)} title={`${s.name} · ${s.probability}%`}
-                    className={`shrink-0 h-8 px-3 text-[11.5px] font-medium rounded border cursor-pointer flex items-center gap-1 ${isCurrent ? (special ? stageTone(s.name, status).replace('ring-', 'border-') : 'bg-indigo-600 text-white border-indigo-600') : done && !special ? 'bg-indigo-50 text-indigo-800 border-indigo-100' : special ? (/won/i.test(s.name) ? 'border-emerald-200 text-emerald-700 hover:bg-emerald-50' : 'border-red-200 text-red-700 hover:bg-red-50') : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'}`}>
+                    className={`shrink-0 h-8 px-3 text-[11.5px] font-medium rounded border cursor-pointer flex items-center gap-1 ${isCurrent ? (special ? stageTone(s.name, status).replace('ring-', 'border-') : 'bg-indigo-600 text-white border-indigo-600') : done && !special ? 'bg-indigo-50 text-indigo-800 border-indigo-100' : special ? (/won/i.test(s.name) ? 'border-emerald-200 text-emerald-700 hover:' : 'border-red-200 text-red-700 hover:bg-red-50') : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'}`}>
                     {/won/i.test(s.name) && <Trophy size={12} />}{done && !special && <CheckCircle2 size={12} />}{s.name}
                   </button>
                 );
@@ -507,7 +507,7 @@ export default function SalesRecordPage({ kind }) {
                   <div key={`dk${dk.id}`} className="border border-gray-200 rounded">
                     <button onClick={() => navigate(`${base}/proposal/${dk.id}`)} className="w-full text-left p-3 flex flex-wrap items-center gap-2 hover:bg-gray-50 rounded cursor-pointer">
                       <span className="font-mono text-[12px] text-gray-700">{dk.number}</span>
-                      <span className="inline-flex items-center gap-0.5 text-[10px] text-violet-700 bg-violet-50 ring-1 ring-violet-200 rounded px-1"><Presentation size={9} /> {dk.kind === 'marketing' ? 'DM' : 'IT'}</span>
+                      <span className="inline-flex items-center gap-0.5 text-[10px] text-violet-700  ring-1 ring-violet-200 rounded px-1"><Presentation size={9} /> {dk.kind === 'marketing' ? 'DM' : 'IT'}</span>
                       <Badge text={dk.status} tone={QUOTE_STATUS_STYLE[dk.status]} />
                       <span className="text-[12px] text-gray-600 truncate flex-1 min-w-[120px]">{dk.title || '—'}</span>
                       {dk.total > 0 && <span className="text-[13px] font-semibold tabular-nums">{money(dk.total)}</span>}

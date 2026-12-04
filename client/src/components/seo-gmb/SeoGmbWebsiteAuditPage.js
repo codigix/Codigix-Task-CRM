@@ -1349,7 +1349,7 @@ export default function SeoGmbWebsiteAuditPage() {
             <button onClick={handleDownloadReport} className="bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 rounded p-2 text-xs  flex items-center gap-1.5 cursor-pointer">
               <FileText size={14} /> Download Report
             </button>
-            <button onClick={handleRunNewAudit} className="bg-blue-500 hover:bg-red-600 border-none text-white rounded p-2 text-xs  flex items-center gap-1.5 cursor-pointer transition-colors">
+            <button onClick={handleRunNewAudit} className="0 hover:bg-red-600 border-none text-white rounded p-2 text-xs  flex items-center gap-1.5 cursor-pointer transition-colors">
               <RefreshCw size={14} /> Run New Audit
             </button>
           </div>
@@ -1396,7 +1396,7 @@ export default function SeoGmbWebsiteAuditPage() {
           {/* Stats blocks on the right */}
           <div className="col-span-1 grid grid-cols-2 gap-3.5">
             {[
-              { label: 'Total Pages Crawled', value: '1,245', icon: FileText, color: 'text-blue-500 bg-blue-50 border-blue-100' },
+              { label: 'Total Pages Crawled', value: '1,245', icon: FileText, color: 'text-blue-500  border-blue-100' },
               { label: 'Total Issues Found', value: '312', icon: AlertTriangle, color: 'text-red-500 bg-red-50 border-red-100' },
               { label: 'Critical Issues', value: '23', icon: AlertCircle, color: 'text-red-600 bg-red-50 border-red-200' },
               { label: 'Warnings', value: '145', icon: AlertTriangle, color: 'text-amber-600 bg-amber-50 border-amber-200' },
@@ -1412,7 +1412,7 @@ export default function SeoGmbWebsiteAuditPage() {
               </div>
             ))}
             {/* Full span passed checks */}
-            <div className="col-span-2 border rounded p-3 px-4 bg-emerald-50 text-emerald-600 border-emerald-100 flex items-center justify-between">
+            <div className="col-span-2 border rounded p-3 px-4  text-emerald-600 border-emerald-100 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="bg-white/95 rounded w-8 h-8 flex items-center justify-center ">
                   <CheckCircle size={16} className="text-emerald-500" />
@@ -1449,7 +1449,7 @@ export default function SeoGmbWebsiteAuditPage() {
               <div className="flex items-center gap-1"><span className="w-2 h-2 rounded bg-red-500" /> Critical</div>
               <div className="flex items-center gap-1"><span className="w-2 h-2 rounded bg-amber-500" /> Warnings</div>
               <div className="flex items-center gap-1"><span className="w-2 h-2 rounded bg-green-500" /> Passed</div>
-              <div className="flex items-center gap-1"><span className="w-2 h-2 rounded bg-blue-500" /> Total</div>
+              <div className="flex items-center gap-1"><span className="w-2 h-2 rounded 0" /> Total</div>
             </div>
           </div>
 
@@ -1543,7 +1543,7 @@ export default function SeoGmbWebsiteAuditPage() {
                         const hasIssues = list.length > 0;
                         const isAllFixed = hasIssues && unfixedCount === 0;
                         const displayLabel = !hasIssues || isAllFixed || currentScore === 100 ? 'All Good' : `${unfixedCount} issue${unfixedCount > 1 ? 's' : ''}`;
-                        const badgeColor = !hasIssues || isAllFixed || currentScore === 100 ? 'bg-emerald-50 text-emerald-600' : 'bg-red-50 text-red-600';
+                        const badgeColor = !hasIssues || isAllFixed || currentScore === 100 ? ' text-emerald-600' : 'bg-red-50 text-red-600';
                         return (
                           <span className={`text-xs font-extrabold px-2 py-0.5 rounded ${badgeColor}`}>
                             {displayLabel}
@@ -1570,7 +1570,7 @@ export default function SeoGmbWebsiteAuditPage() {
         </div>
 
         {/* Tip info text at bottom of page */}
-        <div className="flex gap-2 items-center bg-blue-50 border border-blue-100 rounded p-3 px-4 mt-5">
+        <div className="flex gap-2 items-center  border border-blue-100 rounded p-3 px-4 mt-5">
           <Info size={15} className="text-blue-600 shrink-0" />
           <span className="text-xs text-blue-900 font-medium">
             Tip: Fixing critical issues should be your top priority. These issues impact your site's visibility and user experience the most.
@@ -1631,14 +1631,14 @@ export default function SeoGmbWebsiteAuditPage() {
 
               {/* Retest status block */}
               {retestLoading && (
-                <div className="bg-blue-50 border border-blue-100 text-blue-700 rounded p-4 mb-6 flex items-center gap-3">
+                <div className=" border border-blue-100 text-blue-700 rounded p-4 mb-6 flex items-center gap-3">
                   <RefreshCw size={18} className="animate-spin text-blue-500 shrink-0" />
                   <span className="text-xs ">Running simulated audits, indexing validation protocols, and response headers scan...</span>
                 </div>
               )}
 
               {retestSuccess && (
-                <div className="bg-emerald-50 border border-emerald-100 text-emerald-700 rounded p-4 mb-6 flex items-center gap-3">
+                <div className=" border border-emerald-100 text-emerald-700 rounded p-4 mb-6 flex items-center gap-3">
                   <CheckCircle size={18} className="text-emerald-500 shrink-0" />
                   <div>
                     <strong className="text-xs block">Retest Simulation Complete!</strong>
@@ -1656,7 +1656,7 @@ export default function SeoGmbWebsiteAuditPage() {
 
                 if (issuesList.length === 0 || !hasActiveIssues) {
                   return (
-                    <div className="bg-emerald-50/50 border border-emerald-100 rounded p-4 text-center text-xs text-emerald-700 ">
+                    <div className="/50 border border-emerald-100 rounded p-4 text-center text-xs text-emerald-700 ">
                       <CheckCircle size={28} className="mx-auto text-emerald-500 mb-2" />
                       All tests passed cleanly! No optimizations required.
                     </div>
@@ -1666,7 +1666,7 @@ export default function SeoGmbWebsiteAuditPage() {
                 return (
                   <div className="flex flex-col gap-3">
                     {issuesList.map((iss, idx) => (
-                      <div key={idx} className={`border rounded p-4 flex items-start justify-between gap-4 transition-all duration-300 ${iss.fixed ? 'opacity-65 border-emerald-200 bg-emerald-50/10' : 'border-slate-100 bg-slate-50/40'}`}>
+                      <div key={idx} className={`border rounded p-4 flex items-start justify-between gap-4 transition-all duration-300 ${iss.fixed ? 'opacity-65 border-emerald-200 /10' : 'border-slate-100 bg-slate-50/40'}`}>
                         <div className="flex-1">
                           <div className="flex items-center gap-2 flex-wrap">
                             <span className={`text-xs  ${iss.fixed ? 'text-slate-400 line-through' : 'text-slate-900'}`}>{iss.type}</span>
@@ -1707,7 +1707,7 @@ export default function SeoGmbWebsiteAuditPage() {
               <button
                 onClick={() => runCategoryRetest(selectedCategory)}
                 disabled={retestLoading}
-                className="bg-blue-500 hover:bg-red-600 text-white rounded p-2 text-xs  cursor-pointer border-none flex items-center gap-1.5 disabled:bg-slate-300 disabled:cursor-not-allowed"
+                className="0 hover:bg-red-600 text-white rounded p-2 text-xs  cursor-pointer border-none flex items-center gap-1.5 disabled:bg-slate-300 disabled:cursor-not-allowed"
               >
                 <RefreshCw size={14} className={retestLoading ? 'animate-spin' : ''} />
                 Run Retest

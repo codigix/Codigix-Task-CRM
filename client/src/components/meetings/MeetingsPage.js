@@ -63,13 +63,13 @@ const btn = {
 const KIND_ICON = { online: Video, offline: MapPin, call: Phone };
 const KIND_LABEL = { online: 'Online (Google Meet)', offline: 'In-person', call: 'Phone call' };
 const STATUS_STYLE = {
-  Scheduled: 'bg-blue-50 text-blue-700 ring-1 ring-blue-200',
-  Completed: 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200',
+  Scheduled: ' text-blue-700 ring-1 ring-blue-200',
+  Completed: ' text-emerald-700 ring-1 ring-emerald-200',
   Cancelled: 'bg-gray-100 text-gray-500 ring-1 ring-gray-200',
 };
 const providerLabel = (m) => (m.meet_provider === 'google' ? 'Google Meet' : m.meet_provider === 'jitsi' ? 'Jitsi Meet' : 'Meeting link');
 const RSVP_STYLE = {
-  accepted: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  accepted: ' text-emerald-700 border-emerald-200',
   declined: 'bg-red-50 text-red-600 border-red-200',
   tentative: 'bg-amber-50 text-amber-700 border-amber-200',
   pending: 'bg-gray-100 text-gray-600 border-gray-200',
@@ -221,7 +221,7 @@ function ScheduleModal({ onClose, onSaved, me, edit }) {
               const Icon = KIND_ICON[k];
               return (
                 <button key={k} type="button" onClick={() => set('kind', k)}
-                  className={`flex items-center gap-2 border rounded px-3 py-2.5 text-sm cursor-pointer transition-colors ${form.kind === k ? 'border-blue-500 bg-blue-50 ring-1 ring-blue-200 text-blue-700 font-medium' : 'border-gray-200 text-gray-600 hover:bg-gray-50'}`}>
+                  className={`flex items-center gap-2 border rounded px-3 py-2.5 text-sm cursor-pointer transition-colors ${form.kind === k ? 'border-blue-500  ring-1 ring-blue-200 text-blue-700 font-medium' : 'border-gray-200 text-gray-600 hover:bg-gray-50'}`}>
                   <Icon size={15} />{k === 'online' ? 'Online' : k === 'offline' ? 'In-person' : 'Call'}
                 </button>
               );
@@ -312,14 +312,14 @@ function ScheduleModal({ onClose, onSaved, me, edit }) {
         <SectionLabel icon={Users} label="Attendees" />
         {loadingTeam && <div className="flex items-center gap-2 text-xs text-blue-600"><Loader2 size={12} className="animate-spin" /> Loading project team…</div>}
         {teamAdded > 0 && !loadingTeam && (
-          <div className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded px-3 py-1.5 flex items-center gap-1.5">
+          <div className="text-xs text-emerald-700  border border-emerald-200 rounded px-3 py-1.5 flex items-center gap-1.5">
             <CheckCircle2 size={12} /> {teamAdded} project team member{teamAdded > 1 ? 's' : ''} added. Remove anyone below if they are not needed.
           </div>
         )}
         {selected.length > 0 && (
           <div className="flex flex-wrap gap-1.5">
             {selected.map(u => (
-              <span key={u.id} className="inline-flex items-center gap-1 text-xs bg-blue-50 text-blue-700 border border-blue-200 rounded px-2 py-0.5">
+              <span key={u.id} className="inline-flex items-center gap-1 text-xs  text-blue-700 border border-blue-200 rounded px-2 py-0.5">
                 {u.name}<button type="button" onClick={() => toggleAtt(u)} className="hover:text-red-600 cursor-pointer leading-none">×</button>
               </span>
             ))}
@@ -343,7 +343,7 @@ function ScheduleModal({ onClose, onSaved, me, edit }) {
                 </div>
                 <div className="max-h-56 overflow-y-auto divide-y divide-gray-50">
                   {filtered.map(u => (
-                    <button key={u.id} type="button" onClick={() => { toggleAtt(u); setSearch(''); }} className="w-full flex items-center justify-between gap-3 px-3 py-2 text-sm text-left hover:bg-blue-50 cursor-pointer">
+                    <button key={u.id} type="button" onClick={() => { toggleAtt(u); setSearch(''); }} className="w-full flex items-center justify-between gap-3 px-3 py-2 text-sm text-left hover: cursor-pointer">
                       <div className="min-w-0">
                         <div className="font-medium text-gray-900 truncate">{u.name}</div>
                         <div className="text-xs text-gray-500 truncate">{[u.department, u.designation].filter(Boolean).join(' · ') || u.email}</div>
@@ -366,7 +366,7 @@ function ScheduleModal({ onClose, onSaved, me, edit }) {
           {guestEmails.length > 0 && (
             <div className="flex flex-wrap gap-1.5 mb-2">
               {guestEmails.map(e => (
-                <span key={e} className="inline-flex items-center gap-1 text-xs bg-violet-50 text-violet-700 border border-violet-200 rounded px-2 py-0.5">
+                <span key={e} className="inline-flex items-center gap-1 text-xs  text-violet-700 border border-violet-200 rounded px-2 py-0.5">
                   <Mail size={10} />{e}<button type="button" onClick={() => setGuestEmails(g => g.filter(x => x !== e))} className="hover:text-red-600 cursor-pointer leading-none">×</button>
                 </span>
               ))}
@@ -476,7 +476,7 @@ function MomModal({ meeting, attendees, onClose, onDone }) {
             <div className="flex flex-wrap gap-2">
               {attendees.map(a => (
                 <button key={a.user_id} type="button" onClick={() => toggleAttended(a.user_id)}
-                  className={`flex items-center gap-1.5 text-xs rounded px-3 py-1 border cursor-pointer ${form.attended.includes(a.user_id) ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-gray-50 border-gray-200 text-gray-500'}`}>
+                  className={`flex items-center gap-1.5 text-xs rounded px-3 py-1 border cursor-pointer ${form.attended.includes(a.user_id) ? ' border-emerald-300 text-emerald-700' : 'bg-gray-50 border-gray-200 text-gray-500'}`}>
                   {form.attended.includes(a.user_id) && <CheckCircle2 size={11} />}{a.name}
                 </button>
               ))}
@@ -644,7 +644,7 @@ function MeetingDetail({ meetingId, me, onClose, onRefresh, onFlash }) {
           {m.status === 'Cancelled' && <div className="bg-gray-50 border border-gray-200 rounded px-3 py-2 text-xs text-gray-600">Cancelled{m.cancel_reason ? `: ${m.cancel_reason}` : ''}</div>}
 
           {scheduled && myRsvp && Number(m.host_id) !== Number(me) && (
-            <div className="flex flex-wrap items-center gap-2 bg-blue-50 border border-blue-100 rounded px-3 py-2">
+            <div className="flex flex-wrap items-center gap-2  border border-blue-100 rounded px-3 py-2">
               <span className="text-xs text-blue-800 font-medium">Will you attend?</span>
               {[['accepted', 'Yes', Check], ['tentative', 'Maybe', HelpCircle], ['declined', 'No', X]].map(([v, l, I]) => (
                 <button key={v} disabled={busy === 'rsvp'} onClick={() => respond(v)}
@@ -664,7 +664,7 @@ function MeetingDetail({ meetingId, me, onClose, onRefresh, onFlash }) {
                 {m.meet_link ? (
                   <div className="flex items-center gap-2">
                     <Video size={14} className="text-blue-500 flex-shrink-0" />
-                    <span className="text-[11px] font-medium text-blue-700 bg-blue-50 border border-blue-100 rounded px-1.5 py-0.5 flex-shrink-0">{providerLabel(m)}</span>
+                    <span className="text-[11px] font-medium text-blue-700  border border-blue-100 rounded px-1.5 py-0.5 flex-shrink-0">{providerLabel(m)}</span>
                     <a href={m.meet_link} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline text-sm truncate">{m.meet_link}</a>
                     <button onClick={copyInvite} className={`${btn.ghost} !h-7 !px-2.5 text-xs ml-auto`}>{inviteCopied ? 'Copied' : 'Copy invite'}</button>
                     {scheduled && <a href={m.meet_link} target="_blank" rel="noopener noreferrer" className={`${btn.primary} !h-7 !px-2.5 text-xs`}>Join</a>}
@@ -707,7 +707,7 @@ function MeetingDetail({ meetingId, me, onClose, onRefresh, onFlash }) {
                   </span>
                 );
               })}
-              {(m.guest_emails || []).map(email => <span key={email} className="inline-flex items-center gap-1 text-xs bg-violet-50 text-violet-700 border border-violet-200 rounded px-2.5 py-1"><Mail size={10} />{email}</span>)}
+              {(m.guest_emails || []).map(email => <span key={email} className="inline-flex items-center gap-1 text-xs  text-violet-700 border border-violet-200 rounded px-2.5 py-1"><Mail size={10} />{email}</span>)}
             </div>
           </div>
 
@@ -746,7 +746,7 @@ function MeetingDetail({ meetingId, me, onClose, onRefresh, onFlash }) {
           {m.mom && (
             <div>
               <p className="text-xs font-medium text-gray-500 mb-1 flex items-center gap-1"><FileText size={11} /> Minutes of Meeting</p>
-              <div className="bg-emerald-50 border border-emerald-200 rounded p-3 space-y-2">
+              <div className=" border border-emerald-200 rounded p-3 space-y-2">
                 <p className="text-sm text-gray-700 whitespace-pre-wrap">{m.mom}</p>
                 {m.mom_decisions && <><hr className="border-emerald-200" /><p className="text-xs font-medium text-gray-600">Decisions</p><p className="text-sm text-gray-700 whitespace-pre-wrap">{m.mom_decisions}</p></>}
               </div>
@@ -761,7 +761,7 @@ function MeetingDetail({ meetingId, me, onClose, onRefresh, onFlash }) {
                   const done = ['DONE', 'COMPLETED', 'CLOSED'].includes(String(a.status).toUpperCase());
                   return (
                     <div key={a.issue_key || a.id || i} className="flex items-center gap-2 text-sm bg-gray-50 rounded px-3 py-2">
-                      <span className={`w-2 h-2 rounded-full flex-shrink-0 ${done ? 'bg-emerald-500' : 'bg-amber-400'}`} />
+                      <span className={`w-2 h-2 rounded-full flex-shrink-0 ${done ? '0' : 'bg-amber-400'}`} />
                       {a.issue_key && <span className="font-mono text-[11px] text-blue-600">{a.issue_key}</span>}
                       <span className={`flex-1 ${done ? 'line-through text-gray-400' : 'text-gray-700'}`}>{a.title}</span>
                       {a.assignee && <span className="text-xs text-gray-500">{a.assignee}</span>}
@@ -887,7 +887,7 @@ function GoogleConnect({ onFlash, refreshKey }) {
       {status.connected && status.gmail && !(status.canConnectOrg && !status.orgEmail) && !showManage ? (
         <button onClick={() => setShowManage(true)} className="h-9 w-9 inline-flex items-center justify-center text-gray-300 hover:text-gray-600 cursor-pointer" title={`Your Google account is connected (${status.email}): you host your meetings and your emails go from your Gmail. Click to manage.`}><Link2 size={15} /></button>
       ) : status.connected ? (
-        <div className="inline-flex items-center gap-2 h-9 pl-3 pr-2 rounded border border-emerald-200 bg-emerald-50 text-xs text-emerald-800" title="Your meetings are created on your Google Calendar with you as the Meet host">
+        <div className="inline-flex items-center gap-2 h-9 pl-3 pr-2 rounded border border-emerald-200  text-xs text-emerald-800" title="Your meetings are created on your Google Calendar with you as the Meet host">
           <CheckCircle2 size={13} /> Google connected · {status.email}
           {!status.gmail && <button onClick={() => connect(false)} disabled={busy} className="ml-1 px-2 py-0.5 rounded bg-amber-500 text-white hover:bg-amber-600 cursor-pointer" title="Reconnect and tick the Gmail permission so the emails you send from the CRM go from your own address">Allow Gmail</button>}
           {status.canConnectOrg && !status.shared && <button onClick={() => share(true)} disabled={busy} className="ml-1 px-2 py-0.5 rounded bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer" title="Use this Google account for the meetings of people who have not connected their own">Use as fallback</button>}
@@ -1002,7 +1002,7 @@ export default function MeetingsPage() {
       </div>
 
       {flash && (
-        <div className={`mb-4 rounded-xl px-4 py-3 flex items-start gap-2.5 text-sm border ${flash.type === 'warn' ? 'bg-amber-50 border-amber-200 text-amber-800' : 'bg-emerald-50 border-emerald-200 text-emerald-800'}`}>
+        <div className={`mb-4 rounded-xl px-4 py-3 flex items-start gap-2.5 text-sm border ${flash.type === 'warn' ? 'bg-amber-50 border-amber-200 text-amber-800' : ' border-emerald-200 text-emerald-800'}`}>
           {flash.type === 'warn' ? <AlertCircle size={16} className="flex-shrink-0 mt-0.5" /> : <CheckCircle2 size={16} className="flex-shrink-0 mt-0.5" />}
           <span className="flex-1">{flash.text}</span>
           <button onClick={() => setFlash(null)} className="text-current opacity-60 hover:opacity-100 cursor-pointer"><X size={14} /></button>

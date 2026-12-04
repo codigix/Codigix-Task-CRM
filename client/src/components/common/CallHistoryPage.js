@@ -89,7 +89,7 @@ export default function CallHistoryPage() {
       case 'Incoming':
         return 'bg-green-50 text-green-700';
       case 'Outgoing':
-        return 'bg-blue-50 text-blue-700';
+        return ' text-blue-700';
       case 'Missed Call':
         return 'bg-red-50 text-red-700';
       default:
@@ -237,7 +237,7 @@ export default function CallHistoryPage() {
         {!sidebarOpen && (
           <button
             onClick={() => setSidebarOpen(true)}
-            className="absolute top-2 right-4 p-2 bg-blue-500 hover:bg-red-600 text-white rounded text-xs   z-40"
+            className="absolute top-2 right-4 p-2 0 hover:bg-red-600 text-white rounded text-xs   z-40"
             title="Show sidebar"
           >
             ▸
@@ -283,7 +283,7 @@ export default function CallHistoryPage() {
           </div>
           <button
             onClick={() => setShowAddModal(true)}
-            className="p-2  bg-blue-500 hover:bg-red-600 text-white rounded  text-xs   transition-colors whitespace-nowrap">
+            className="p-2  0 hover:bg-red-600 text-white rounded  text-xs   transition-colors whitespace-nowrap">
             + Add Call
           </button>
         </div>
@@ -502,7 +502,7 @@ export default function CallHistoryPage() {
               </button>
             )}
             <div className="flex gap-2">
-              <button className="flex-1 p-2  bg-blue-500 hover:bg-red-600 text-white rounded   text-xs  transition-colors">
+              <button className="flex-1 p-2  0 hover:bg-red-600 text-white rounded   text-xs  transition-colors">
                 Video Call
               </button>
               <button className="flex-1 p-2  bg-green-500 hover:bg-green-600 text-white rounded   text-xs  transition-colors">
@@ -592,7 +592,7 @@ export default function CallHistoryPage() {
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 p-2  bg-blue-500 hover:bg-red-600 text-white rounded   transition-colors"
+                  className="flex-1 p-2  0 hover:bg-red-600 text-white rounded   transition-colors"
                 >
                   Add Call
                 </button>
@@ -648,7 +648,7 @@ export default function CallHistoryPage() {
                 )}
                 <button
                   type="submit"
-                  className="flex-1 p-2  bg-blue-500 hover:bg-red-600 text-white rounded   transition-colors"
+                  className="flex-1 p-2  0 hover:bg-red-600 text-white rounded   transition-colors"
                 >
                   Save Link
                 </button>

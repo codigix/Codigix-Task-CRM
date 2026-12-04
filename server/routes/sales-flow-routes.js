@@ -242,6 +242,12 @@ module.exports = function setupSalesFlowRoutes(app, pool) {
       WHERE ${col} IN (?) AND status IN (?) GROUP BY ${col}`, [ids, OPEN_FU]);
     return new Map(rows.map(r => [Number(r.k), r.at]));
   };
+  const nextTypes = async (col, ids) => {
+    if (!ids.length) return new Map();
+    const rows = await q(`SELECT ${col} AS k, SUBSTRING_INDEX(GROUP_CONCAT(type ORDER BY scheduled_date, scheduled_time SEPARATOR '|'), '|', 1) AS t FROM followups
+      WHERE ${col} IN (?) AND status IN (?) GROUP BY ${col}`, [ids, OPEN_FU]);
+    return new Map(rows.map(r => [Number(r.k), r.t]));
+  };
   const lastContacts = async (col, ids) => {
     if (!ids.length) return new Map();
     const rows = await q(`SELECT ${col} AS k, MAX(happened_at) AS at FROM sales_events WHERE ${col} IN (?) AND kind = 'communication' GROUP BY ${col}`, [ids]);
@@ -355,19 +361,21 @@ module.exports = function setupSalesFlowRoutes(app, pool) {
       const term = String(req.query.q || '').trim().toLowerCase();
 
       let leads = await q(`SELECT id, lead_name, project_name, company, email, phone, lead_source, lead_status, value, currency, owner_id,
-          hold_until, hold_reason, lost_reason, converted_deal_id, created_at, updated_at, status_changed_at FROM leads ORDER BY updated_at DESC`);
+          hold_until, hold_reason, lost_reason, converted_deal_id, created_at, updated_at, status_changed_at, requirement_services, timeline, city FROM leads ORDER BY updated_at DESC`);
       let deals = await q(`SELECT d.id, d.deal_name, d.deal_value, d.currency, d.deal_stage, d.pipeline_stage_id, d.status, d.probability,
           d.assignee_id, d.expected_close_date, d.on_hold, d.hold_until, d.hold_reason, d.lost_reason, d.won_value, d.closed_at,
-          d.company_id, c.company_name, d.lead_id, d.created_at, d.updated_at
-        FROM deals d LEFT JOIN companies c ON c.id = d.company_id ORDER BY d.updated_at DESC`);
+          d.company_id, c.company_name, d.lead_id, d.created_at, d.updated_at,
+          ld.project_name AS lead_project, ld.phone AS lead_phone, ld.email AS lead_email, ld.lead_source AS lead_source, ld.requirement_services AS lead_services, ld.timeline AS lead_timeline, ld.city AS lead_city
+        FROM deals d LEFT JOIN companies c ON c.id = d.company_id LEFT JOIN leads ld ON ld.id = d.lead_id ORDER BY d.updated_at DESC`);
       if (mine) { leads = leads.filter(l => Number(l.owner_id) === uid); deals = deals.filter(d => Number(d.assignee_id) === uid); }
       if (term) {
         leads = leads.filter(l => [l.lead_name, l.project_name, l.company, l.email, l.phone].some(v => String(v || '').toLowerCase().includes(term)));
         deals = deals.filter(d => [d.deal_name, d.company_name].some(v => String(v || '').toLowerCase().includes(term)));
       }
-      const [nfL, nfD, lcL, lcD] = await Promise.all([
+      const [nfL, nfD, lcL, lcD, ntL, ntD] = await Promise.all([
         nextFollowups('lead_id', leads.map(l => l.id)), nextFollowups('deal_id', deals.map(d => d.id)),
-        lastContacts('lead_id', leads.map(l => l.id)), lastContacts('deal_id', deals.map(d => d.id))
+        lastContacts('lead_id', leads.map(l => l.id)), lastContacts('deal_id', deals.map(d => d.id)),
+        nextTypes('lead_id', leads.map(l => l.id)), nextTypes('deal_id', deals.map(d => d.id))
       ]);
       const quotes = deals.length ? await q(`SELECT e.id, e.deal_id, e.estimation_number, e.quote_base, e.version, e.status, e.total FROM estimations e
         JOIN (SELECT deal_id, MAX(id) mid FROM estimations WHERE deal_id IN (?) AND status <> 'Revised' AND proposal_id IS NULL GROUP BY deal_id) t ON t.mid = e.id`, [deals.map(d => d.id)]) : [];
@@ -380,7 +388,8 @@ module.exports = function setupSalesFlowRoutes(app, pool) {
         id: l.id, name: l.lead_name, project: l.project_name, company: l.company, phone: l.phone, email: l.email, source: l.lead_source,
         status: l.lead_status === 'Not Contacted' ? 'New' : l.lead_status, value: Number(l.value) || 0, currency: l.currency || 'INR',
         owner: names.get(Number(l.owner_id)) || '', ownerId: l.owner_id, holdUntil: l.hold_until, holdReason: l.hold_reason, lostReason: l.lost_reason,
-        dealId: l.converted_deal_id, nextFollowup: nfL.get(l.id) || null, lastContact: lcL.get(l.id) || null, createdAt: l.created_at, updatedAt: l.updated_at
+        dealId: l.converted_deal_id, nextFollowup: nfL.get(l.id) || null, nextType: ntL.get(l.id) || '', lastContact: lcL.get(l.id) || null, createdAt: l.created_at, updatedAt: l.updated_at,
+        services: cleanReqServices(parseJson(l.requirement_services, [])), timeline: l.timeline || '', city: l.city || ''
       }));
       const dealCards = deals.map(d => ({
         id: d.id, name: d.deal_name, company: d.company_name || '', value: Number(d.deal_value) || 0, currency: d.currency || 'INR',
@@ -388,7 +397,9 @@ module.exports = function setupSalesFlowRoutes(app, pool) {
         stageId: d.pipeline_stage_id, status: d.on_hold ? 'On Hold' : (d.status || 'Open'), probability: Number(d.probability) || 0,
         owner: names.get(Number(d.assignee_id)) || '', ownerId: d.assignee_id, expectedClose: d.expected_close_date,
         onHold: Boolean(d.on_hold), holdUntil: d.hold_until, holdReason: d.hold_reason, lostReason: d.lost_reason, wonValue: d.won_value, closedAt: d.closed_at,
-        leadId: d.lead_id, nextFollowup: nfD.get(d.id) || null, lastContact: lcD.get(d.id) || null,
+        leadId: d.lead_id, nextFollowup: nfD.get(d.id) || null, nextType: ntD.get(d.id) || '', lastContact: lcD.get(d.id) || null,
+        project: d.lead_project || '', phone: d.lead_phone || '', email: d.lead_email || '', source: d.lead_source || '', timeline: d.lead_timeline || '', city: d.lead_city || '',
+        services: cleanReqServices(parseJson(d.lead_services, [])),
         quotation: deckBy.get(d.id) ? { id: deckBy.get(d.id).id, deck: true, number: deckBy.get(d.id).number, version: 1, status: deckBy.get(d.id).status, total: deckBy.get(d.id).total } : quoteBy.get(d.id) ? { id: quoteBy.get(d.id).id, number: quoteBy.get(d.id).estimation_number, version: quoteBy.get(d.id).version, status: quoteBy.get(d.id).status, total: Number(quoteBy.get(d.id).total) || 0 } : null,
         createdAt: d.created_at, updatedAt: d.updated_at
       }));

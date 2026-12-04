@@ -97,7 +97,7 @@ const ITIssueLinkedItems = ({
                     <button
                       type="button"
                       onClick={() => handleCreateLinkedIssue(i.issue_key)}
-                      className="w-full text-left px-2.5 py-1.5 text-xs hover:bg-blue-50 flex items-center gap-2 cursor-pointer"
+                      className="w-full text-left px-2.5 py-1.5 text-xs hover: flex items-center gap-2 cursor-pointer"
                     >
                       <span className="text-blue-600 shrink-0">{i.issue_key}</span>
                       <span className="text-gray-700 truncate">{i.title}</span>

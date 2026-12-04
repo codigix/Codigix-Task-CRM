@@ -323,14 +323,14 @@ const TasksPage = ({ department }) => {
 
                     {/* Project Dropdown */}
                     <div className="relative interactive-dropdown">
-                      <button onClick={() => toggleDropdown('project')} className="flex items-center gap-1.5 p-2 rounded text-sm font-medium border bg-blue-50 border-blue-100 text-blue-700 hover:bg-blue-100 transition-colors">
+                      <button onClick={() => toggleDropdown('project')} className="flex items-center gap-1.5 p-2 rounded text-sm font-medium border  border-blue-100 text-blue-700 hover:bg-blue-100 transition-colors">
                         Project: {selectedProjectName} <ChevronDown size={14} />
                       </button>
                       {openFilterDropdown === 'project' && (
                         <div className="absolute left-0 top-full mt-1 w-56 bg-white border border-gray-200 rounded shadow-lg py-1 z-30 text-xs max-h-60 overflow-y-auto">
                           <div
                             onClick={() => { setSelectedProjectId('ALL'); setOpenFilterDropdown(null); }}
-                            className={`p-2 hover:bg-gray-50 cursor-pointer font-medium ${selectedProjectId === 'ALL' ? 'text-blue-600 bg-blue-50' : 'text-gray-700'}`}
+                            className={`p-2 hover:bg-gray-50 cursor-pointer font-medium ${selectedProjectId === 'ALL' ? 'text-blue-600 ' : 'text-gray-700'}`}
                           >
                             All Projects
                           </div>
@@ -338,7 +338,7 @@ const TasksPage = ({ department }) => {
                             <div
                               key={p.id}
                               onClick={() => { setSelectedProjectId(p.id); setOpenFilterDropdown(null); }}
-                              className={`p-2 hover:bg-gray-50 cursor-pointer font-medium ${Number(selectedProjectId) === Number(p.id) ? 'text-blue-600 bg-blue-50' : 'text-gray-700'}`}
+                              className={`p-2 hover:bg-gray-50 cursor-pointer font-medium ${Number(selectedProjectId) === Number(p.id) ? 'text-blue-600 ' : 'text-gray-700'}`}
                             >
                               {(p.name || '').trim()}
                             </div>
@@ -456,7 +456,7 @@ const TasksPage = ({ department }) => {
                         return (
                           <tr
                             key={rowKey || i}
-                            className={`hover:bg-blue-50 cursor-pointer ${selectedIssue === (row.isSubtask ? row.parentKey : rowKey) && (!row.isSubtask || String(selectedSubtaskKey) === String(row.subtaskId)) ? 'bg-blue-50' : ''}`}
+                            className={`hover: cursor-pointer ${selectedIssue === (row.isSubtask ? row.parentKey : rowKey) && (!row.isSubtask || String(selectedSubtaskKey) === String(row.subtaskId)) ? '' : ''}`}
                             onClick={() => {
                               if (row.isSubtask) {
                                 setSelectedIssue(row.parentKey);

@@ -30,11 +30,11 @@ export default function SubtaskClockRow({ parentKey, subtask, me, onStarted }) {
       <div className="flex-1 min-w-0 space-y-1">
         <div className="flex items-center gap-2">
           {run
-            ? <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 tabular-nums"><span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />{fmtClock(used)}</span>
+            ? <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 tabular-nums"><span className="w-1.5 h-1.5 rounded-full 0 animate-pulse" />{fmtClock(used)}</span>
             : <span className="text-xs font-medium text-gray-800 tabular-nums">{used ? fmtDuration(used) : 'Not started'}</span>}
           {!done && (
             <button type="button" onClick={toggle} disabled={busy}
-              className={`ml-auto inline-flex items-center gap-1 px-2 py-0.5 rounded border text-[11px] font-medium cursor-pointer disabled:opacity-50 ${run ? 'border-amber-300 text-amber-700 hover:bg-amber-50' : 'border-emerald-300 text-emerald-700 hover:bg-emerald-50'}`}>
+              className={`ml-auto inline-flex items-center gap-1 px-2 py-0.5 rounded border text-[11px] font-medium cursor-pointer disabled:opacity-50 ${run ? 'border-amber-300 text-amber-700 hover:bg-amber-50' : 'border-emerald-300 text-emerald-700 hover:'}`}>
               {run ? <><Pause size={11} /> Pause</> : <><Play size={11} /> Start</>}
             </button>
           )}

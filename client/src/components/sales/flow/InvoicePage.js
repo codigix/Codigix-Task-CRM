@@ -58,7 +58,7 @@ function PaymentModal({ invoice, modes, onClose, onDone }) {
         </div>
         <div><label className={labelCls}>Notes</label><input value={f.notes} onChange={e => set('notes', e.target.value)} placeholder="Optional" className={inputCls} /></div>
         {Number(f.amount) > invoice.balance + 0.01 && (
-          <label className="flex items-start gap-2 text-[12.5px] text-gray-800 bg-blue-50 border border-blue-200 rounded px-2.5 py-2 cursor-pointer"><input type="checkbox" className="mt-0.5" checked={f.excessAsAdvance} onChange={e => set('excessAsAdvance', e.target.checked)} /><span>Keep the extra {money2(Number(f.amount) - invoice.balance)} as advance for this customer and adjust it on the next invoice.</span></label>
+          <label className="flex items-start gap-2 text-[12.5px] text-gray-800  border border-blue-200 rounded px-2.5 py-2 cursor-pointer"><input type="checkbox" className="mt-0.5" checked={f.excessAsAdvance} onChange={e => set('excessAsAdvance', e.target.checked)} /><span>Keep the extra {money2(Number(f.amount) - invoice.balance)} as advance for this customer and adjust it on the next invoice.</span></label>
         )}
         <ErrorNote text={error} />
       </div>
@@ -220,7 +220,7 @@ export default function InvoicePage() {
           )}
 
           {!isNew && inv.advance > 0 && status !== 'Draft' && inv.balance > 0 && (
-            <div className="bg-blue-50 border border-blue-200 rounded p-3 text-[12.5px]">
+            <div className=" border border-blue-200 rounded p-3 text-[12.5px]">
               <div className="font-semibold text-blue-900">Advance held for this customer: {money2(inv.advance)}</div>
               <div className="text-blue-800 mt-0.5">Adjust it against this invoice instead of asking for payment again.</div>
               <button onClick={() => act('adv', () => desk(`/invoices/${id}/apply-advance`, { method: 'POST', body: {} }))} disabled={!!busy} className={`${btn.blue} mt-2`}><Wallet size={13} /> Adjust {money2(Math.min(inv.advance, inv.balance))}</button>

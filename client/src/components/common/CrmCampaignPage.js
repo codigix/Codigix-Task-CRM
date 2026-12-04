@@ -124,7 +124,7 @@ const CrmCampaignPage = ({ department }) => {
       case 'Campaign':
         return <div className="w-12 h-12 bg-orange-500 rounded  flex items-center justify-center text-white text-xl">📧</div>;
       case 'Sent':
-        return <div className="w-12 h-12 bg-blue-500 rounded  flex items-center justify-center text-white text-xl">📮</div>;
+        return <div className="w-12 h-12 0 rounded  flex items-center justify-center text-white text-xl">📮</div>;
       case 'Opened':
         return <div className="w-12 h-12 bg-red-500 rounded  flex items-center justify-center text-white text-xl">📂</div>;
       case 'Completed':

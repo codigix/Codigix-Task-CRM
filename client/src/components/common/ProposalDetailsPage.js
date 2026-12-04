@@ -254,7 +254,7 @@ const ProposalDetailsPage = ({ proposalId, onBack, companies = [], leads = [] })
                     {servicesList.map((service, idx) => (
                       <li
                         key={idx}
-                        className="flex items-center gap-2.5 px-3 py-2 bg-emerald-50/70 border border-emerald-200/80 rounded text-xs font-medium text-emerald-900"
+                        className="flex items-center gap-2.5 px-3 py-2 /70 border border-emerald-200/80 rounded text-xs font-medium text-emerald-900"
                       >
                         <span className="w-4 h-4 rounded bg-emerald-100 text-emerald-700 flex items-center justify-center text-[10px]  shrink-0">
                           ✓
@@ -324,7 +324,7 @@ const ProposalDetailsPage = ({ proposalId, onBack, companies = [], leads = [] })
                     return (
                       <div
                         key={idx}
-                        className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded text-xs hover:border-blue-300 hover:bg-blue-50/20 transition group"
+                        className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded text-xs hover:border-blue-300 hover:/20 transition group"
                       >
                         <a
                           href={fileUrl}
@@ -357,7 +357,7 @@ const ProposalDetailsPage = ({ proposalId, onBack, companies = [], leads = [] })
                               href={fileUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="px-2 py-1 bg-white border border-gray-200 text-blue-600 hover:bg-blue-50 rounded text-[11px] font-medium transition"
+                              className="px-2 py-1 bg-white border border-gray-200 text-blue-600 hover: rounded text-[11px] font-medium transition"
                               title="Open in new tab"
                             >
                               Open

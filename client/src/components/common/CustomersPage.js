@@ -354,7 +354,7 @@ const CustomersPage = () => {
                     </td>
                     <td className="p-2  text-xs  text-gray-700 ">{customer.company}</td>
                     <td className="p-4">
-                      <span className="p-1  bg-blue-50 text-white  text-xs  rounded border border-blue-100">
+                      <span className="p-1   text-white  text-xs  rounded border border-blue-100">
                         {customer.industry}
                       </span>
                     </td>
@@ -383,7 +383,7 @@ const CustomersPage = () => {
                         <button className="p-1.5 text-[#1F2020] hover:text-red  hover:bg-red-50 rounded transition-colors" title="View">
                           <Eye size={15} />
                         </button>
-                        <button className="p-1.5 text-[#1F2020] hover:text-white  hover:bg-blue-50 rounded transition-colors" title="Edit">
+                        <button className="p-1.5 text-[#1F2020] hover:text-white  hover: rounded transition-colors" title="Edit">
                           <Edit size={15} />
                         </button>
                         <button className="p-1.5 text-[#1F2020] hover:text-red  hover:bg-red-50 rounded transition-colors" title="Delete">

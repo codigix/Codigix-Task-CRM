@@ -43,7 +43,7 @@ const TYPE_ICONS = {
 
 const COLUMN_COLORS = {
   'TO DO': 'bg-gray-100',
-  'IN PROGRESS': 'bg-blue-50',
+  'IN PROGRESS': '',
   'IN REVIEW': 'bg-purple-50',
   'TESTING': 'bg-orange-50',
   'APPROVAL / QA': 'bg-orange-50',
@@ -667,7 +667,7 @@ const UniversalKanbanPage = ({ department = 'IT' }) => {
                       <div
                         key={sp.id}
                         onClick={() => { setSelectedSpace(sp.code); setActiveFilterDropdown(null); }}
-                        className={`px-3 py-2 text-xs flex items-center space-x-2 hover:bg-gray-50 cursor-pointer ${selectedSpace === sp.code ? 'bg-blue-50 text-blue-600 ' : 'text-gray-700'}`}
+                        className={`px-3 py-2 text-xs flex items-center space-x-2 hover:bg-gray-50 cursor-pointer ${selectedSpace === sp.code ? ' text-blue-600 ' : 'text-gray-700'}`}
                       >
                         <span className="w-4 h-4 rounded bg-gray-200 text-gray-700 flex items-center justify-center text-[9px] ">
                           {sp.code}
@@ -683,7 +683,7 @@ const UniversalKanbanPage = ({ department = 'IT' }) => {
               <div className="relative">
                 <button
                   onClick={() => setActiveFilterDropdown(activeFilterDropdown === 'project' ? null : 'project')}
-                  className={`flex items-center space-x-1.5 px-3 py-1.5 rounded border font-medium transition ${selectedProjectId !== 'ALL' ? 'bg-blue-50 border-blue-200 text-blue-600' : 'bg-white border-gray-200 text-gray-700 hover:border-gray-300'}`}
+                  className={`flex items-center space-x-1.5 px-3 py-1.5 rounded border font-medium transition ${selectedProjectId !== 'ALL' ? ' border-blue-200 text-blue-600' : 'bg-white border-gray-200 text-gray-700 hover:border-gray-300'}`}
                 >
                   <span>Project: {selectedProjectId === 'ALL' ? 'All' : (projectsList.find(p => Number(p.id) === Number(selectedProjectId))?.name || selectedProjectId)}</span>
                   <ChevronDown size={14} className="text-gray-400" />
@@ -713,7 +713,7 @@ const UniversalKanbanPage = ({ department = 'IT' }) => {
               <div className="relative">
                 <button
                   onClick={() => setActiveFilterDropdown(activeFilterDropdown === 'type' ? null : 'type')}
-                  className={`flex items-center space-x-1.5 px-3 py-1.5 rounded border font-medium transition ${selectedType !== 'ALL' ? 'bg-blue-50 border-blue-200 text-blue-600' : 'bg-white border-gray-200 text-gray-700 hover:border-gray-300'}`}
+                  className={`flex items-center space-x-1.5 px-3 py-1.5 rounded border font-medium transition ${selectedType !== 'ALL' ? ' border-blue-200 text-blue-600' : 'bg-white border-gray-200 text-gray-700 hover:border-gray-300'}`}
                 >
                   <span>Type: {selectedType}</span>
                   <ChevronDown size={14} className="text-gray-400" />
@@ -744,7 +744,7 @@ const UniversalKanbanPage = ({ department = 'IT' }) => {
               <div className="relative">
                 <button
                   onClick={() => setActiveFilterDropdown(activeFilterDropdown === 'priority' ? null : 'priority')}
-                  className={`flex items-center space-x-1.5 px-3 py-1.5 rounded border font-medium transition ${selectedPriority !== 'ALL' ? 'bg-blue-50 border-blue-200 text-blue-600' : 'bg-white border-gray-200 text-gray-700 hover:border-gray-300'}`}
+                  className={`flex items-center space-x-1.5 px-3 py-1.5 rounded border font-medium transition ${selectedPriority !== 'ALL' ? ' border-blue-200 text-blue-600' : 'bg-white border-gray-200 text-gray-700 hover:border-gray-300'}`}
                 >
                   <span>Priority: {selectedPriority}</span>
                   <ChevronDown size={14} className="text-gray-400" />
@@ -768,7 +768,7 @@ const UniversalKanbanPage = ({ department = 'IT' }) => {
               <div className="relative">
                 <button
                   onClick={() => setActiveFilterDropdown(activeFilterDropdown === 'assignee' ? null : 'assignee')}
-                  className={`flex items-center space-x-1.5 px-3 py-1.5 rounded border font-medium transition ${selectedAssignee !== 'ALL' ? 'bg-blue-50 border-blue-200 text-blue-600' : 'bg-white border-gray-200 text-gray-700 hover:border-gray-300'}`}
+                  className={`flex items-center space-x-1.5 px-3 py-1.5 rounded border font-medium transition ${selectedAssignee !== 'ALL' ? ' border-blue-200 text-blue-600' : 'bg-white border-gray-200 text-gray-700 hover:border-gray-300'}`}
                 >
                   <span>Assignee: {selectedAssignee}</span>
                   <ChevronDown size={14} className="text-gray-400" />
@@ -870,7 +870,7 @@ const UniversalKanbanPage = ({ department = 'IT' }) => {
                                   <div
                                     ref={provided.innerRef}
                                     {...provided.droppableProps}
-                                    className={`p-2 flex-1 overflow-y-auto space-y-2 min-h-[150px] transition-colors ${snapshot.isDraggingOver ? 'bg-blue-50/50' : ''}`}
+                                    className={`p-2 flex-1 overflow-y-auto space-y-2 min-h-[150px] transition-colors ${snapshot.isDraggingOver ? '/50' : ''}`}
                                   >
                                     {colCards.map((card, cardIndex) => {
                                       const cardKey = card.issue_key || card.key;

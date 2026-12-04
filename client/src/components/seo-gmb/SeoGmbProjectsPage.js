@@ -185,7 +185,7 @@ export default function SeoGmbProjectsPage() {
               </div>
               <button
                 onClick={() => window.location.href = '/seo-gmb/project-setup?mode=create'}
-                className="bg-blue-500 hover:bg-red-600 border-none text-white rounded p-2 text-xs  flex items-center gap-1.5 cursor-pointer transition-colors "
+                className="0 hover:bg-red-600 border-none text-white rounded p-2 text-xs  flex items-center gap-1.5 cursor-pointer transition-colors "
               >
                 <Plus size={14} /> Add New Project
               </button>
@@ -242,14 +242,14 @@ export default function SeoGmbProjectsPage() {
                         <td className="py-3.5 px-3.5 text-center">
                           <div className="flex items-center gap-2 max-w-[100px] mx-auto">
                             <div className="flex-1 bg-slate-100 rounded h-1.5 overflow-hidden">
-                              <div className="bg-blue-500 h-full rounded" style={{ width: `${row.progress || 0}%` }} />
+                              <div className="0 h-full rounded" style={{ width: `${row.progress || 0}%` }} />
                             </div>
                             <span className=" text-xs text-slate-600">{row.progress || 0}%</span>
                           </div>
                         </td>
                         <td className="py-3.5 px-3.5 text-center">
                           <span className={`text-xs  px-2.5 py-0.5 rounded border ${row.status === 'Active' || row.status === 'Completed'
-                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                            ? ' text-emerald-700 border-emerald-200'
                             : 'bg-amber-50 text-amber-700 border-amber-200'
                             }`}>
                             {row.status || 'Active'}
@@ -259,7 +259,7 @@ export default function SeoGmbProjectsPage() {
                           <div className="flex items-center justify-center gap-1.5">
                             <button
                               onClick={(e) => { e.stopPropagation(); handleProjectSelect(row.id); }}
-                              className="bg-white border border-slate-200 hover:bg-blue-50 hover:border-blue-200 text-slate-600 hover:text-blue-600 rounded p-1.5 cursor-pointer transition-colors"
+                              className="bg-white border border-slate-200 hover: hover:border-blue-200 text-slate-600 hover:text-blue-600 rounded p-1.5 cursor-pointer transition-colors"
                               title="View Details"
                             >
                               <Eye size={12} />
@@ -351,7 +351,7 @@ export default function SeoGmbProjectsPage() {
                 <div className="text-[14px] font-extrabold text-slate-900">₹ {parseFloat(currentBudget).toLocaleString()}</div>
               </div>
               <div className="flex gap-2">
-                <a href={`/seo-gmb/project-setup?id=${project?.id}`} className="bg-blue-500 hover:bg-red-600 text-white rounded p-2 text-xs  flex items-center gap-1.5 cursor-pointer border-none no-underline transition-colors ">
+                <a href={`/seo-gmb/project-setup?id=${project?.id}`} className="0 hover:bg-red-600 text-white rounded p-2 text-xs  flex items-center gap-1.5 cursor-pointer border-none no-underline transition-colors ">
                   <Edit3 size={14} /> Edit Project
                 </a>
                 <button className="bg-white border border-slate-200 hover:bg-slate-50 rounded w-9 h-9 flex items-center justify-center cursor-pointer">
@@ -383,7 +383,7 @@ export default function SeoGmbProjectsPage() {
               {/* KPI Highlight Cards Row */}
               <div className="grid grid-cols-6 gap-2 mb-5">
                 {[
-                  { label: 'Overall Progress', value: `${project?.progress || 72}%`, progress: project?.progress || 72, change: '18.6%', up: true, icon: Activity, color: 'text-blue-500 bg-blue-50' },
+                  { label: 'Overall Progress', value: `${project?.progress || 72}%`, progress: project?.progress || 72, change: '18.6%', up: true, icon: Activity, color: 'text-blue-500 ' },
                   { label: 'SEO Score', value: '87/100', text: 'Very Good', icon: Zap, color: 'text-green-500 bg-green-50' },
                   { label: 'Keywords Ranked', value: keywords.length || 0, change: '12.4%', up: true, icon: TrendingUp, color: 'text-red-500 bg-red-50' },
                   { label: 'Organic Traffic', value: '24.6K', change: '22.1%', up: true, icon: Globe, color: 'text-purple-500 bg-purple-50' },
@@ -478,7 +478,7 @@ export default function SeoGmbProjectsPage() {
                           </div>
                           <div className="col-span-1 flex flex-col gap-3 justify-center">
                             {[
-                              { label: 'Total Clicks', value: '0', change: '0%', up: true, color: 'bg-blue-500' },
+                              { label: 'Total Clicks', value: '0', change: '0%', up: true, color: '0' },
                               { label: 'Total Impressions', value: '0', change: '0%', up: true, color: 'bg-green-500' },
                               { label: 'Avg. CTR', value: '0%', change: '0%', up: true, color: 'bg-indigo-500' },
                               { label: 'Avg. Position', value: '0', change: '0%', up: false, color: 'bg-red-500' },
@@ -615,7 +615,7 @@ export default function SeoGmbProjectsPage() {
                       {[
                         { name: 'Website Audit', progress: 100, label: 'Completed', color: 'bg-green-500 text-green-500' },
                         { name: 'Keyword Research', progress: 100, label: 'Completed', color: 'bg-green-500 text-green-500' },
-                        { name: 'Technical SEO', progress: 75, label: 'In Progress', color: 'bg-blue-500 text-blue-500' },
+                        { name: 'Technical SEO', progress: 75, label: 'In Progress', color: '0 text-blue-500' },
                         { name: 'On-Page SEO', progress: 60, label: 'In Progress', color: 'bg-amber-500 text-amber-500' },
                         { name: 'Content Creation', progress: 40, label: 'In Progress', color: 'bg-purple-500 text-purple-500' },
                         { name: 'Link Building', progress: 20, label: 'Upcoming', color: 'bg-slate-400 text-slate-400' },

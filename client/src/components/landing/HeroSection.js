@@ -72,7 +72,7 @@ const HeroSection = () => {
           <div className="flex items-center gap-5 text-sm font-medium text-slate-600 bg-white/50 backdrop-blur-sm px-6 py-3 rounded border border-slate-200/50 shadow-sm">
             <div className="flex -space-x-3">
               {[1, 2, 3, 4, 5].map((i) => (
-                <div key={i} className={`relative w-10 h-10 rounded border-2 border-white flex items-center justify-center text-xs  text-white shadow-md transition-transform hover:-translate-y-1 hover:z-50 ${['bg-red-600 z-40', 'bg-rose-500 z-30', 'bg-orange-500 z-20', 'bg-emerald-500 z-10', 'bg-purple-500 z-0'][i - 1]}`}>
+                <div key={i} className={`relative w-10 h-10 rounded border-2 border-white flex items-center justify-center text-xs  text-white shadow-md transition-transform hover:-translate-y-1 hover:z-50 ${['bg-red-600 z-40', 'bg-rose-500 z-30', 'bg-orange-500 z-20', '0 z-10', 'bg-purple-500 z-0'][i - 1]}`}>
                   {['S', 'M', 'A', 'J', 'R'][i - 1]}
                 </div>
               ))}

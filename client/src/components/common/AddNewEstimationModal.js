@@ -1160,7 +1160,7 @@ const QuotationModal = ({ isOpen, onClose, onSubmit, initialData, onGeneratePDF,
 
               {/* Client & Deal Details Card */}
               <div className="bg-white rounded border border-gray-200  overflow-hidden mt-2">
-                <div className="p-2 bg-blue-50/50 border-b border-gray-200 flex items-center gap-2">
+                <div className="p-2 /50 border-b border-gray-200 flex items-center gap-2">
                   <div className="bg-blue-100 p-1.5 rounded border border-blue-200">
                     <div className="w-4 h-4 bg-red-600 rounded flex items-center justify-center text-xs text-white font-[500]">C</div>
                   </div>
@@ -1339,7 +1339,7 @@ const QuotationModal = ({ isOpen, onClose, onSubmit, initialData, onGeneratePDF,
                     <button
                       type="button"
                       onClick={addItem}
-                      className="p-2 border border-dashed border-gray-200 rounded text-xs  text-gray-600 hover:border-blue-500 hover:text-blue-500 hover:bg-blue-50 transition-all flex items-center gap-2"
+                      className="p-2 border border-dashed border-gray-200 rounded text-xs  text-gray-600 hover:border-blue-500 hover:text-blue-500 hover: transition-all flex items-center gap-2"
                     >
                       <span className="text-sm font-[500]">+</span> Add Item
                     </button>
@@ -1453,7 +1453,7 @@ const QuotationModal = ({ isOpen, onClose, onSubmit, initialData, onGeneratePDF,
                         key={i}
                         onClick={() => handleSelectVersion(v)}
                         className={`flex items-start gap-3 p-2 rounded cursor-pointer transition-all ${isSelected
-                          ? 'bg-blue-50/80 border border-blue-300 shadow-xs'
+                          ? '/80 border border-blue-300 shadow-xs'
                           : 'hover:bg-gray-50 border border-transparent opacity-75 hover:opacity-100'
                           }`}
                       >
@@ -1470,7 +1470,7 @@ const QuotationModal = ({ isOpen, onClose, onSubmit, initialData, onGeneratePDF,
                           </div>
                           <div className="flex items-center gap-2 text-xs text-gray-400">
                             <span>{v.date}</span>
-                            {isSelected && <span className="w-1.5 h-1.5 rounded bg-blue-500"></span>}
+                            {isSelected && <span className="w-1.5 h-1.5 rounded 0"></span>}
                           </div>
                         </div>
                       </div>
@@ -1555,7 +1555,7 @@ const QuotationModal = ({ isOpen, onClose, onSubmit, initialData, onGeneratePDF,
                 setEmailToRecipient(email);
                 setIsEmailPreviewOpen(true);
               }}
-              className="p-2 bg-blue-500 text-white rounded text-xs hover:bg-red-600 transition-all font-medium flex items-center gap-1"
+              className="p-2 0 text-white rounded text-xs hover:bg-red-600 transition-all font-medium flex items-center gap-1"
             >
               <Mail size={12} />
               Send to Client
@@ -1601,7 +1601,7 @@ const QuotationModal = ({ isOpen, onClose, onSubmit, initialData, onGeneratePDF,
             {/* Modal Header */}
             <div className="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-blue-400">
+                <div className="w-9 h-9 rounded 0/20 border border-blue-400/30 flex items-center justify-center text-blue-400">
                   <Mail size={18} />
                 </div>
                 <div>
@@ -1641,7 +1641,7 @@ const QuotationModal = ({ isOpen, onClose, onSubmit, initialData, onGeneratePDF,
               </div>
 
               {/* Client & Quotation Info */}
-              <div className="grid grid-cols-2 gap-3 bg-blue-50/50 border border-blue-100 rounded p-3">
+              <div className="grid grid-cols-2 gap-3 /50 border border-blue-100 rounded p-3">
                 <div>
                   <p className="text-[11px] text-blue-600  uppercase tracking-wider">Client Information</p>
                   <p className=" text-gray-900 text-sm mt-0.5">{formData.contactPerson || formData.client || 'Valued Client'}</p>

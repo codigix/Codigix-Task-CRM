@@ -66,7 +66,7 @@ const TYPE_ICONS = {
 const HIDDEN_CARD_LABELS = new Set(['content-calendar', 'not-in-performance']);
 // chip: the badge itself; accent: the card's left edge, keyed off its first label.
 const LABEL_STYLES = {
-  'GMB': { chip: 'bg-blue-50 text-blue-700 ring-blue-200', accent: 'border-l-blue-500' },
+  'GMB': { chip: ' text-blue-700 ring-blue-200', accent: 'border-l-blue-500' },
   'GMB Graphics': { chip: 'bg-purple-50 text-purple-700 ring-purple-200', accent: 'border-l-purple-500' },
   'Content Writing': { chip: 'bg-green-50 text-green-700 ring-green-200', accent: 'border-l-green-500' },
   'Blogs': { chip: 'bg-amber-50 text-amber-700 ring-amber-200', accent: 'border-l-amber-500' },
@@ -118,7 +118,7 @@ const TYPE_ICONS_SM = {
 const COLUMN_COLORS = {
   'LAST MONTH PENDING': 'bg-amber-50',
   'TO DO': 'bg-gray-100',
-  'IN PROGRESS': 'bg-blue-50',
+  'IN PROGRESS': '',
   'IN REVIEW': 'bg-purple-50',
   'ON HOLD': 'bg-slate-100',
   'TESTING': 'bg-orange-50',
@@ -304,8 +304,8 @@ const colId = (c) => String(c || '').toUpperCase().replace(/[^A-Z]/g, '');
 const testerOf = (card) => (card && !card.isSubtask && isTestingStatus(card.status) && hasOwner(card.tester) ? card.tester : null);
 const TESTING_BADGE = {
   'TO TEST': { text: 'To test', cls: 'bg-slate-100 text-slate-700 ring-slate-300' },
-  TESTING: { text: 'Testing', cls: 'bg-blue-50 text-blue-700 ring-blue-200' },
-  PASSED: { text: 'Passed testing', cls: 'bg-emerald-50 text-emerald-700 ring-emerald-200' },
+  TESTING: { text: 'Testing', cls: ' text-blue-700 ring-blue-200' },
+  PASSED: { text: 'Passed testing', cls: ' text-emerald-700 ring-emerald-200' },
   FAILED: { text: 'Failed testing', cls: 'bg-red-50 text-red-700 ring-red-200' }
 };
 /** The testing badge a card shows: any state while in Testing, and a failure after it went back. */
@@ -327,8 +327,8 @@ const ITKanbanPage = ({ department }) => {
   const currentDept = department || (
     path.includes('/marketing') ? 'Marketing' :
       path.includes('/sales/') ? 'Sales' :
-      path.includes('/seo-gmb') ? 'Marketing' :
-        'IT'
+        path.includes('/seo-gmb') ? 'Marketing' :
+          'IT'
   );
 
   // The active sprint, if any. Drives the Scrum behaviour below: with a sprint running the
@@ -2200,849 +2200,710 @@ const ITKanbanPage = ({ department }) => {
 
           <div className="flex-1 overflow-hidden flex relative">
             {(
-            <div className="flex-1 flex flex-col p-4 pb-0 min-w-0 bg-white">
+              <div className="flex-1 flex flex-col p-4 pb-0 min-w-0 bg-white">
 
-              <div className="flex items-center justify-between gap-3 flex-wrap mb-4">
-                <div className="flex-1 min-w-0">
-                  {/* No sprint name or status here: Jira's board header carries only the
+                <div className="flex items-center justify-between gap-3 flex-wrap mb-4">
+                  <div className="flex-1 min-w-0">
+                    {/* No sprint name or status here: Jira's board header carries only the
                       toolbar and the Complete sprint button. Which sprints are running is
                       the Backlog's job to show. */}
-                  <div className="flex items-center gap-2 flex-wrap relative">
+                    <div className="flex items-center gap-2 flex-wrap relative">
 
-                    {/* JIRA USER AVATAR BUBBLES */}
-                    <div className="flex items-center -space-x-1.5 mr-1">
-                      {itUsersList.slice(0, 5).map((u) => {
-                        const fullName = `${u.first_name || ''} ${u.last_name || ''}`.trim() || u.username || 'User';
-                        const initials = (u.first_name ? u.first_name[0] : (u.username ? u.username[0] : 'U')) +
-                          (u.last_name ? u.last_name[0] : '');
-                        const uppercaseInitials = initials.toUpperCase();
+                      {/* JIRA USER AVATAR BUBBLES */}
+                      <div className="flex items-center -space-x-1.5 mr-1">
+                        {itUsersList.slice(0, 5).map((u) => {
+                          const fullName = `${u.first_name || ''} ${u.last_name || ''}`.trim() || u.username || 'User';
+                          const initials = (u.first_name ? u.first_name[0] : (u.username ? u.username[0] : 'U')) +
+                            (u.last_name ? u.last_name[0] : '');
+                          const uppercaseInitials = initials.toUpperCase();
 
-                        const isSelected = selectedAssignees.some(a =>
-                          a.toLowerCase() === fullName.toLowerCase() ||
-                          a.toLowerCase() === (u.username || '').toLowerCase() ||
-                          (u.first_name && a.toLowerCase().includes(u.first_name.toLowerCase()))
-                        );
+                          const isSelected = selectedAssignees.some(a =>
+                            a.toLowerCase() === fullName.toLowerCase() ||
+                            a.toLowerCase() === (u.username || '').toLowerCase() ||
+                            (u.first_name && a.toLowerCase().includes(u.first_name.toLowerCase()))
+                          );
 
-                        const colors = [
-                          'bg-emerald-600 text-white',
-                          'bg-red-600 text-white',
-                          'bg-purple-600 text-white',
-                          'bg-amber-600 text-white',
-                          'bg-pink-600 text-white',
-                          'bg-red-600 text-white',
-                          'bg-teal-600 text-white'
-                        ];
-                        const colorClass = colors[Number(u.id || 0) % colors.length];
+                          const colors = [
+                            'bg-emerald-600 text-white',
+                            'bg-red-600 text-white',
+                            'bg-purple-600 text-white',
+                            'bg-amber-600 text-white',
+                            'bg-pink-600 text-white',
+                            'bg-red-600 text-white',
+                            'bg-teal-600 text-white'
+                          ];
+                          const colorClass = colors[Number(u.id || 0) % colors.length];
 
-                        return (
-                          <button
-                            key={u.id || u.username}
-                            onClick={() => {
-                              if (isSelected) {
-                                setSelectedAssignees(prev => prev.filter(a =>
-                                  a.toLowerCase() !== fullName.toLowerCase() &&
-                                  a.toLowerCase() !== (u.username || '').toLowerCase() &&
-                                  !(u.first_name && a.toLowerCase().includes(u.first_name.toLowerCase()))
-                                ));
-                              } else {
-                                setSelectedAssignees(prev => [...prev, fullName]);
-                                setOnlyMyIssues(false);
-                              }
-                            }}
-                            title={`Filter issues by ${fullName}`}
-                            className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px]  transition-all relative border-2 border-white cursor-pointer ${isSelected
-                              ? 'ring-2 ring-blue-600 ring-offset-1 z-20 scale-110 shadow-md'
-                              : 'hover:z-10 hover:scale-105 opacity-90 hover:opacity-100'
-                              } ${colorClass}`}
-                          >
-                            {uppercaseInitials}
-                          </button>
-                        );
-                      })}
-                      {itUsersList.length > 5 && (
-                        <div className="w-7 h-7 rounded-full flex items-center justify-center text-[10px]  bg-gray-100 text-gray-600 border-2 border-white z-0 ml-[-8px]" title={`${itUsersList.length - 5} more members`}>
-                          +{itUsersList.length - 5}
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Project Filter (Searchable Select) */}
-                    <div className="w-40">
-                      <SearchableSelect
-                        prefix="Project:"
-                        buttonClassName={`h-8 px-2.5 rounded text-xs font-medium border transition-colors whitespace-nowrap ${selectedProjectId !== 'ALL' ? 'bg-blue-50 border-blue-200 text-blue-700 ' : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'}`}
-                        dropdownClassName="w-64"
-                        options={[
-                          { value: 'ALL', label: 'All Projects' },
-                          ...projectsList.map(p => ({ value: String(p.id), label: p.name }))
-                        ]}
-                        value={String(selectedProjectId)}
-                        onChange={(val) => setSelectedProjectId(val || 'ALL')}
-                        placeholder="All Projects"
-                      />
-                    </div>
-
-                    {/* Status Filter Dropdown */}
-                    <div className="relative" data-filter-dropdown="status">
-                      <button
-                        onClick={() => setActiveFilterDropdown(activeFilterDropdown === 'status' ? null : 'status')}
-                        className={`flex items-center gap-1.5 h-8 px-2.5 rounded text-xs font-medium border whitespace-nowrap hover:bg-gray-50 transition-colors ${selectedStatus !== 'ALL' ? 'bg-blue-50 border-blue-200 text-blue-700 ' : 'bg-white border-gray-300 text-gray-700'}`}
-                      >
-                        Status: {selectedStatus !== 'ALL' ? selectedStatus : 'All'} <ChevronDown size={14} />
-                      </button>
-                      {activeFilterDropdown === 'status' && (
-                        <div className="absolute left-0 top-full mt-1 w-40 bg-white border border-gray-200 rounded shadow-xl py-1 z-50 text-xs text-gray-700">
-                          {['ALL', ...columnOrder].map(s => (
-                            <div
-                              key={s}
-                              onClick={() => { setSelectedStatus(s); setActiveFilterDropdown(null); }}
-                              className={`px-3 py-1.5 hover:bg-gray-100 cursor-pointer ${selectedStatus === s ? 'text-blue-600  bg-blue-50' : ''}`}
+                          return (
+                            <button
+                              key={u.id || u.username}
+                              onClick={() => {
+                                if (isSelected) {
+                                  setSelectedAssignees(prev => prev.filter(a =>
+                                    a.toLowerCase() !== fullName.toLowerCase() &&
+                                    a.toLowerCase() !== (u.username || '').toLowerCase() &&
+                                    !(u.first_name && a.toLowerCase().includes(u.first_name.toLowerCase()))
+                                  ));
+                                } else {
+                                  setSelectedAssignees(prev => [...prev, fullName]);
+                                  setOnlyMyIssues(false);
+                                }
+                              }}
+                              title={`Filter issues by ${fullName}`}
+                              className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px]  transition-all relative border-2 border-white cursor-pointer ${isSelected
+                                ? 'ring-2 ring-blue-600 ring-offset-1 z-20 scale-110 shadow-md'
+                                : 'hover:z-10 hover:scale-105 opacity-90 hover:opacity-100'
+                                } ${colorClass}`}
                             >
-                              {s === 'ALL' ? 'All Statuses' : s}
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Priority Filter Dropdown */}
-                    <div className="relative" data-filter-dropdown="priority">
-                      <button
-                        onClick={() => setActiveFilterDropdown(activeFilterDropdown === 'priority' ? null : 'priority')}
-                        className={`flex items-center gap-1.5 h-8 px-2.5 rounded text-xs font-medium border whitespace-nowrap hover:bg-gray-50 transition-colors ${selectedPriority !== 'ALL' ? 'bg-blue-50  ' : 'bg-white border-gray-300 text-gray-700'}`}
-                      >
-                        Priority: {selectedPriority !== 'ALL' ? selectedPriority : 'All'} <ChevronDown size={14} />
-                      </button>
-                      {activeFilterDropdown === 'priority' && (
-                        <div className="absolute left-0 top-full mt-1 w-36 bg-white border border-gray-200 rounded shadow-xl py-1 z-50 text-xs text-gray-700">
-                          {['ALL', 'Critical', 'High', 'Medium', 'Low'].map(p => (
-                            <div
-                              key={p}
-                              onClick={() => { setSelectedPriority(p); setActiveFilterDropdown(null); }}
-                              className={`px-3 py-1.5 hover:bg-gray-100 cursor-pointer ${selectedPriority === p ? 'text-blue-600  bg-blue-50' : ''}`}
-                            >
-                              {p === 'ALL' ? 'All Priorities' : p}
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Labels Filter Dropdown */}
-                    <div className="relative" data-filter-dropdown="labels">
-                      <button
-                        onClick={() => { setActiveFilterDropdown(activeFilterDropdown === 'labels' ? null : 'labels'); setLabelSearch(''); }}
-                        className={`flex items-center gap-1.5 h-8 px-2.5 rounded text-xs font-medium border whitespace-nowrap hover:bg-gray-50 transition-colors ${selectedLabels.length > 0 ? 'bg-blue-50 border-blue-200 text-blue-700' : 'bg-white border-gray-300 text-gray-700'}`}
-                      >
-                        Labels: {selectedLabels.length === 0 ? 'All' : selectedLabels.length === 1 ? selectedLabels[0] : `${selectedLabels.length} selected`} <ChevronDown size={14} />
-                      </button>
-                      {activeFilterDropdown === 'labels' && (() => {
-                        // Every label in use, with how many tickets carry it ('content-calendar' only marks the source).
-                        const counts = new Map();
-                        allRawIssues.forEach(issue => labelsOf(issue).forEach(l => {
-                          if (HIDDEN_CARD_LABELS.has(l.toLowerCase())) return;
-                          counts.set(l, (counts.get(l) || 0) + 1);
-                        }));
-                        const q = labelSearch.trim().toLowerCase();
-                        const options = [...counts.entries()]
-                          .filter(([l]) => !q || l.toLowerCase().includes(q))
-                          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-                        const toggle = (l) => setSelectedLabels(prev => prev.includes(l) ? prev.filter(x => x !== l) : [...prev, l]);
-                        return (
-                          <div className="absolute left-0 top-full mt-1 w-64 bg-white border border-gray-200 rounded shadow-xl z-50 text-xs text-gray-700">
-                            <div className="p-2 border-b border-gray-100">
-                              <input
-                                autoFocus
-                                value={labelSearch}
-                                onChange={(e) => setLabelSearch(e.target.value)}
-                                placeholder="Search labels..."
-                                className="w-full border border-gray-300 rounded px-2 py-1.5 outline-none focus:border-blue-500"
-                              />
-                            </div>
-                            <div className="max-h-64 overflow-y-auto py-1">
-                              {options.length === 0 ? (
-                                <div className="px-3 py-2 text-gray-400">No labels found</div>
-                              ) : options.map(([l, n]) => (
-                                <label key={l} className="flex items-center gap-2 px-3 py-1.5 hover:bg-gray-50 cursor-pointer select-none">
-                                  <input type="checkbox" checked={selectedLabels.includes(l)} onChange={() => toggle(l)} />
-                                  <span className={`px-1.5 py-0.5 rounded ring-1 ring-inset text-[10px] font-semibold uppercase tracking-wide truncate max-w-[150px] ${getLabelStyle(l).chip}`}>{l}</span>
-                                  <span className="ml-auto text-gray-400 tabular-nums">{n}</span>
-                                </label>
-                              ))}
-                            </div>
-                            {selectedLabels.length > 0 && (
-                              <div className="p-2 border-t border-gray-100 flex justify-between">
-                                <button onClick={() => setSelectedLabels([])} className="text-red-600 hover:underline cursor-pointer">Clear</button>
-                                <button onClick={() => setActiveFilterDropdown(null)} className="text-blue-600 font-medium hover:underline cursor-pointer">Done</button>
-                              </div>
-                            )}
+                              {uppercaseInitials}
+                            </button>
+                          );
+                        })}
+                        {itUsersList.length > 5 && (
+                          <div className="w-7 h-7 rounded-full flex items-center justify-center text-[10px]  bg-gray-100 text-gray-600 border-2 border-white z-0 ml-[-8px]" title={`${itUsersList.length - 5} more members`}>
+                            +{itUsersList.length - 5}
                           </div>
-                        );
-                      })()}
-                    </div>
+                        )}
+                      </div>
 
-                    {/* Date Filter Dropdown */}
-                    <div className="relative" data-filter-dropdown="date">
-                      <button
-                        onClick={() => setActiveFilterDropdown(activeFilterDropdown === 'date' ? null : 'date')}
-                        className={`flex items-center gap-1.5 h-8 px-2.5 rounded text-xs font-medium border whitespace-nowrap hover:bg-gray-50 transition-colors ${dateFilter !== 'ALL' ? 'bg-blue-50 border-blue-200 text-blue-700 ' : 'bg-white border-gray-300 text-gray-700'}`}
-                        title="Filter issues date wise"
-                      >
-                        <Calendar size={13} className={dateFilter !== 'ALL' ? 'text-blue-600' : 'text-gray-500'} />
-                        <span>{getDateFilterLabel()}</span>
-                        <ChevronDown size={14} />
-                      </button>
-                      {activeFilterDropdown === 'date' && (
-                        <div className="absolute left-0 top-full mt-1 w-72 bg-white border border-gray-200 rounded shadow-xl p-3 z-50 text-xs text-gray-700 font-sans">
-                          <div className="flex items-center justify-between pb-2 mb-2 border-b border-gray-100">
-                            <span className=" text-gray-800 flex items-center gap-1.5">
-                              <Calendar size={13} className="text-blue-600" /> Filter by Date
-                            </span>
-                            {dateFilter !== 'ALL' && (
-                              <button
-                                onClick={() => {
-                                  setDateFilter('ALL');
-                                  setExactDate('');
-                                  setRangeStart('');
-                                  setRangeEnd('');
-                                }}
-                                className="text-[11px] text-blue-600 hover:text-blue-800 font-medium"
-                              >
-                                Clear
-                              </button>
-                            )}
-                          </div>
+                      {/* Project Filter (Searchable Select) */}
+                      <div className="w-40">
+                        <SearchableSelect
+                          prefix="Project:"
+                          buttonClassName={`h-8 px-2.5 rounded text-xs font-medium border transition-colors whitespace-nowrap ${selectedProjectId !== 'ALL' ? ' border-blue-200 text-blue-700 ' : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'}`}
+                          dropdownClassName="w-64"
+                          options={[
+                            { value: 'ALL', label: 'All Projects' },
+                            ...projectsList.map(p => ({ value: String(p.id), label: p.name }))
+                          ]}
+                          value={String(selectedProjectId)}
+                          onChange={(val) => setSelectedProjectId(val || 'ALL')}
+                          placeholder="All Projects"
+                        />
+                      </div>
 
-                          {/* Quick presets grid */}
-                          <div className="grid grid-cols-2 gap-1 mb-2.5">
-                            {[
-                              { key: 'ALL', label: 'All Dates' },
-                              { key: 'TODAY', label: 'Today' },
-                              { key: 'TOMORROW', label: 'Tomorrow' },
-                              { key: 'THIS_WEEK', label: 'This Week' },
-                              { key: 'THIS_MONTH', label: 'This Month' },
-                              { key: 'OVERDUE', label: 'Overdue' },
-                              { key: 'NO_DATE', label: 'No Date' }
-                            ].map(item => (
-                              <button
-                                key={item.key}
-                                onClick={() => {
-                                  setDateFilter(item.key);
-                                  if (item.key !== 'EXACT' && item.key !== 'RANGE') {
-                                    setActiveFilterDropdown(null);
-                                  }
-                                }}
-                                className={`px-2.5 py-1.5 rounded text-left transition-colors flex items-center justify-between ${dateFilter === item.key
-                                  ? 'bg-blue-50 text-blue-700  border border-blue-200'
-                                  : 'hover:bg-gray-100 text-gray-700 border border-transparent'
-                                  }`}
-                              >
-                                <span>{item.label}</span>
-                                {dateFilter === item.key && <Check size={12} className="text-blue-600" />}
-                              </button>
-                            ))}
-                          </div>
-
-                          {/* Custom Specific Date Picker */}
-                          <div className="border-t border-gray-100 pt-2 space-y-2">
-                            <div>
-                              <label className="block text-[11px]  text-gray-600 mb-1">
-                                Specific Date:
-                              </label>
-                              <input
-                                type="date"
-                                value={dateFilter === 'EXACT' ? exactDate : ''}
-                                onChange={(e) => {
-                                  setExactDate(e.target.value);
-                                  setDateFilter('EXACT');
-                                }}
-                                className={`w-full px-2 py-1 text-xs border rounded focus:outline-none transition-all ${dateFilter === 'EXACT'
-                                  ? 'border-blue-500 ring-1 ring-blue-500 bg-blue-50/40 text-blue-900 font-medium'
-                                  : 'border-gray-300 hover:border-gray-400'
-                                  }`}
-                              />
-                            </div>
-
-                            {/* Custom Date Range Picker */}
-                            <div>
-                              <label className="block text-[11px]  text-gray-600 mb-1">
-                                Date Range:
-                              </label>
-                              <div className="grid grid-cols-2 gap-1.5">
-                                <div>
-                                  <span className="text-[10px] text-gray-400 block mb-0.5">From</span>
-                                  <input
-                                    type="date"
-                                    value={dateFilter === 'RANGE' ? rangeStart : ''}
-                                    onChange={(e) => {
-                                      setRangeStart(e.target.value);
-                                      setDateFilter('RANGE');
-                                    }}
-                                    className={`w-full px-1.5 py-1 text-[11px] border rounded focus:outline-none ${dateFilter === 'RANGE'
-                                      ? 'border-blue-500 bg-blue-50/40'
-                                      : 'border-gray-300'
-                                      }`}
-                                  />
-                                </div>
-                                <div>
-                                  <span className="text-[10px] text-gray-400 block mb-0.5">To</span>
-                                  <input
-                                    type="date"
-                                    value={dateFilter === 'RANGE' ? rangeEnd : ''}
-                                    onChange={(e) => {
-                                      setRangeEnd(e.target.value);
-                                      setDateFilter('RANGE');
-                                    }}
-                                    className={`w-full px-1.5 py-1 text-[11px] border rounded focus:outline-none ${dateFilter === 'RANGE'
-                                      ? 'border-blue-500 bg-blue-50/40'
-                                      : 'border-gray-300'
-                                      }`}
-                                  />
-                                </div>
-                              </div>
-                            </div>
-
-                            {/* Done / Close button */}
-                            <div className="pt-1.5 flex justify-end">
-                              <button
-                                onClick={() => setActiveFilterDropdown(null)}
-                                className="px-3 py-1 bg-red-600 hover:bg-blue-700 text-white rounded text-xs font-medium transition-colors"
-                              >
-                                Done
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Assignee Filter (Searchable Select) */}
-                    <div className="w-40">
-                      <SearchableSelect
-                        prefix="Assignee:"
-                        multiple={true}
-                        buttonClassName={`h-8 px-2.5 rounded text-xs font-medium border transition-colors whitespace-nowrap ${selectedAssignees.length > 0 ? 'bg-blue-50 border-blue-200 text-blue-700 ' : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'}`}
-                        dropdownClassName="w-64"
-                        options={[
-                          { value: 'ALL', label: 'All Assignees' },
-                          { value: 'UNASSIGNED', label: 'Unassigned' },
-                          ...usersList.map(u => {
-                            const uName = u.name || `${u.first_name || ''} ${u.last_name || ''}`.trim();
-                            if (!uName) return null;
-                            return {
-                              value: uName,
-                              label: uName,
-                              avatar: getInitials(uName)
-                            };
-                          }).filter(Boolean)
-                        ]}
-                        value={selectedAssignees}
-                        onChange={(val) => {
-                          const nextAssignees = Array.isArray(val) ? val : (val && val !== 'ALL' ? [val] : []);
-                          setSelectedAssignees(nextAssignees);
-                          if (nextAssignees.length > 0) {
-                            setOnlyMyIssues(false);
-                          }
-                        }}
-                        placeholder="All"
-                      />
-                    </div>
-
-                    <span className="w-px h-6 bg-gray-200 mx-1" aria-hidden="true" />
-
-                    {/* Only My Tasks Quick Filter Pill — Visible to All */}
-                    <button
-                      onClick={() => {
-                        const nextVal = !onlyMyIssues;
-                        setOnlyMyIssues(nextVal);
-                        if (nextVal) {
-                          setSelectedAssignees([]);
-                        }
-                      }}
-                      className={`flex items-center gap-1.5 h-8 px-3 rounded text-xs font-medium border transition-all cursor-pointer whitespace-nowrap ${onlyMyIssues
-                        ? 'bg-red-600 border-red-600 text-white shadow-sm'
-                        : 'bg-gray-100 border-gray-200 text-gray-700 hover:bg-gray-200'
-                        }`}
-                      title="Show only tasks assigned to me"
-                    >
-                      <User size={13} />
-                      Only My Tasks
-                    </button>
-
-                    {/* Clear Filters reset button */}
-                    {(selectedProjectId !== 'ALL' || selectedType !== 'ALL' || selectedStatus !== 'ALL' || selectedPriority !== 'ALL' || selectedLabels.length > 0 || selectedAssignees.length > 0 || onlyMyIssues || searchQuery || dateFilter !== 'ALL') && (
-                      <button
-                        onClick={() => {
-                          setSelectedProjectId('ALL');
-                          setSelectedType('ALL');
-                          setSelectedStatus('ALL');
-                          setSelectedPriority('ALL');
-                          setSelectedLabels([]);
-                          setSelectedAssignees([]);
-                          setOnlyMyIssues(false);
-                          setSearchQuery('');
-                          setDateFilter('ALL');
-                          setExactDate('');
-                          setRangeStart('');
-                          setRangeEnd('');
-                        }}
-                        className="h-8 px-1 text-xs text-red-600 font-medium hover:underline whitespace-nowrap cursor-pointer"
-                      >
-                        Reset filters
-                      </button>
-                    )}
-                    {/* <button className="flex items-center gap-1 p-2 text-xs text-gray-600 hover:bg-gray-50 rounded">
-                      More filters <ChevronDown size={14} />
-                    </button> */}
-                    {/* <button className="text-xs text-blue-600 font-medium hover:underline ml-2">Save filter</button> */}
-                  </div>
-                </div>
-                <div className="flex items-center gap-2 shrink-0">
-                  {/* Sprint controls are manager-only; employees just work the board. */}
-                  {isManager && activeSprints.length > 0 && (
-                    <>
-                      <button
-                        onClick={() => { setCompleteAll(false); setIsCompletingSprint(true); }}
-                        className="h-8 px-3 text-xs font-semibold rounded bg-red-600 text-white hover:bg-red-700 transition-colors whitespace-nowrap cursor-pointer"
-                      >
-                        Complete sprint
-                      </button>
-                      <button
-                        onClick={() => { setCompleteAll(true); setIsCompletingSprint(true); }}
-                        title="Pick running sprints from every department (ended ones are ticked) and complete them together"
-                        className="h-8 px-3 text-xs font-semibold rounded border border-red-600 text-red-700 bg-white hover:bg-red-50 transition-colors whitespace-nowrap cursor-pointer"
-                      >
-                        Complete sprints{endedSprintCount > 0 ? ` (${endedSprintCount} ended)` : ''}
-                      </button>
-
-                      {/* Jira's sprint details popover: what is running, and how long is left. */}
-                      <div className="relative sprint-details-popover">
+                      {/* Status Filter Dropdown */}
+                      <div className="relative" data-filter-dropdown="status">
                         <button
-                          onClick={() => setShowSprintDetails(!showSprintDetails)}
-                          title="Sprint details"
-                          className={`h-8 w-8 flex items-center justify-center rounded border transition-colors cursor-pointer ${showSprintDetails
-                            ? 'bg-blue-50 border-blue-300 text-blue-700'
-                            : 'bg-white border-gray-300 text-gray-600 hover:bg-gray-50'}`}
+                          onClick={() => setActiveFilterDropdown(activeFilterDropdown === 'status' ? null : 'status')}
+                          className={`flex items-center gap-1.5 h-8 px-2.5 rounded text-xs font-medium border whitespace-nowrap hover:bg-gray-50 transition-colors ${selectedStatus !== 'ALL' ? ' border-blue-200 text-blue-700 ' : 'bg-white border-gray-300 text-gray-700'}`}
                         >
-                          <IterationCw size={16} />
+                          Status: {selectedStatus !== 'ALL' ? selectedStatus : 'All'} <ChevronDown size={14} />
                         </button>
-
-                        {showSprintDetails && (
-                          <div className="absolute right-0 top-full mt-2 w-[350px] bg-white border border-gray-200 rounded shadow-xl z-50 p-5 max-h-[70vh] overflow-y-auto">
-                            {activeSprints.map((s, i) => (
-                              <div key={s.id} className={i > 0 ? 'mt-5 pt-5 border-t border-gray-200' : ''}>
-                                <h4 className="text-[15px]  text-gray-900">{s.name}</h4>
-                                <p className="text-[14px] text-gray-700 mt-1.5">{sprintTimeLeft(s.end_date)}</p>
-                                {s.goal && <p className="text-[12px] text-gray-500 mt-1.5 italic">{s.goal}</p>}
-                                <div className="grid grid-cols-2 gap-3 mt-3">
-                                  <div>
-                                    <div className="text-[12px] text-gray-500">Start date</div>
-                                    <div className="text-[13px] text-gray-900">{formatSprintDate(s.start_date)}</div>
-                                  </div>
-                                  <div>
-                                    <div className="text-[12px] text-gray-500">End date</div>
-                                    <div className="text-[13px] text-gray-900">{formatSprintDate(s.end_date)}</div>
-                                  </div>
-                                </div>
+                        {activeFilterDropdown === 'status' && (
+                          <div className="absolute left-0 top-full mt-1 w-40 bg-white border border-gray-200 rounded shadow-xl py-1 z-50 text-xs text-gray-700">
+                            {['ALL', ...columnOrder].map(s => (
+                              <div
+                                key={s}
+                                onClick={() => { setSelectedStatus(s); setActiveFilterDropdown(null); }}
+                                className={`px-3 py-1.5 hover:bg-gray-100 cursor-pointer ${selectedStatus === s ? 'text-blue-600  ' : ''}`}
+                              >
+                                {s === 'ALL' ? 'All Statuses' : s}
                               </div>
                             ))}
                           </div>
                         )}
                       </div>
-                    </>
-                  )}
-                  {isManager && activeSprints.length > 0 && (
-                    <button
-                      onClick={() => (bulkMode ? exitBulk() : setBulkMode(true))}
-                      className={`h-8 px-3 flex items-center gap-1.5 rounded border text-xs font-medium whitespace-nowrap cursor-pointer ${bulkMode ? 'bg-blue-50 border-blue-500 text-blue-700' : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50'}`}
-                      title="Pick several tickets and assign them to one person"
-                    >
-                      <CheckSquare size={14} /> {bulkMode ? 'Cancel selection' : 'Select'}
-                    </button>
-                  )}
-                  <button className="h-8 px-3 flex items-center gap-1.5 rounded border border-gray-300 bg-white text-xs font-medium text-gray-700 hover:bg-gray-50 whitespace-nowrap cursor-pointer"><Download size={14} /> Export</button>
-                  {/* <button className="text-gray-400 hover:text-gray-600"><MoreHorizontal size={16} /></button> */}
+
+                      {/* Priority Filter Dropdown */}
+                      <div className="relative" data-filter-dropdown="priority">
+                        <button
+                          onClick={() => setActiveFilterDropdown(activeFilterDropdown === 'priority' ? null : 'priority')}
+                          className={`flex items-center gap-1.5 h-8 px-2.5 rounded text-xs font-medium border whitespace-nowrap hover:bg-gray-50 transition-colors ${selectedPriority !== 'ALL' ? '  ' : 'bg-white border-gray-300 text-gray-700'}`}
+                        >
+                          Priority: {selectedPriority !== 'ALL' ? selectedPriority : 'All'} <ChevronDown size={14} />
+                        </button>
+                        {activeFilterDropdown === 'priority' && (
+                          <div className="absolute left-0 top-full mt-1 w-36 bg-white border border-gray-200 rounded shadow-xl py-1 z-50 text-xs text-gray-700">
+                            {['ALL', 'Critical', 'High', 'Medium', 'Low'].map(p => (
+                              <div
+                                key={p}
+                                onClick={() => { setSelectedPriority(p); setActiveFilterDropdown(null); }}
+                                className={`px-3 py-1.5 hover:bg-gray-100 cursor-pointer ${selectedPriority === p ? 'text-blue-600  ' : ''}`}
+                              >
+                                {p === 'ALL' ? 'All Priorities' : p}
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Labels Filter Dropdown */}
+                      <div className="relative" data-filter-dropdown="labels">
+                        <button
+                          onClick={() => { setActiveFilterDropdown(activeFilterDropdown === 'labels' ? null : 'labels'); setLabelSearch(''); }}
+                          className={`flex items-center gap-1.5 h-8 px-2.5 rounded text-xs font-medium border whitespace-nowrap hover:bg-gray-50 transition-colors ${selectedLabels.length > 0 ? ' border-blue-200 text-blue-700' : 'bg-white border-gray-300 text-gray-700'}`}
+                        >
+                          Labels: {selectedLabels.length === 0 ? 'All' : selectedLabels.length === 1 ? selectedLabels[0] : `${selectedLabels.length} selected`} <ChevronDown size={14} />
+                        </button>
+                        {activeFilterDropdown === 'labels' && (() => {
+                          // Every label in use, with how many tickets carry it ('content-calendar' only marks the source).
+                          const counts = new Map();
+                          allRawIssues.forEach(issue => labelsOf(issue).forEach(l => {
+                            if (HIDDEN_CARD_LABELS.has(l.toLowerCase())) return;
+                            counts.set(l, (counts.get(l) || 0) + 1);
+                          }));
+                          const q = labelSearch.trim().toLowerCase();
+                          const options = [...counts.entries()]
+                            .filter(([l]) => !q || l.toLowerCase().includes(q))
+                            .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+                          const toggle = (l) => setSelectedLabels(prev => prev.includes(l) ? prev.filter(x => x !== l) : [...prev, l]);
+                          return (
+                            <div className="absolute left-0 top-full mt-1 w-64 bg-white border border-gray-200 rounded shadow-xl z-50 text-xs text-gray-700">
+                              <div className="p-2 border-b border-gray-100">
+                                <input
+                                  autoFocus
+                                  value={labelSearch}
+                                  onChange={(e) => setLabelSearch(e.target.value)}
+                                  placeholder="Search labels..."
+                                  className="w-full border border-gray-300 rounded px-2 py-1.5 outline-none focus:border-blue-500"
+                                />
+                              </div>
+                              <div className="max-h-64 overflow-y-auto py-1">
+                                {options.length === 0 ? (
+                                  <div className="px-3 py-2 text-gray-400">No labels found</div>
+                                ) : options.map(([l, n]) => (
+                                  <label key={l} className="flex items-center gap-2 px-3 py-1.5 hover:bg-gray-50 cursor-pointer select-none">
+                                    <input type="checkbox" checked={selectedLabels.includes(l)} onChange={() => toggle(l)} />
+                                    <span className={` text-[10px] font-semibold uppercase tracking-wide truncate max-w-[150px] ${getLabelStyle(l).chip}`}>{l}</span>
+                                    <span className="ml-auto text-gray-400 tabular-nums">{n}</span>
+                                  </label>
+                                ))}
+                              </div>
+                              {selectedLabels.length > 0 && (
+                                <div className="p-2 border-t border-gray-100 flex justify-between">
+                                  <button onClick={() => setSelectedLabels([])} className="text-red-600 hover:underline cursor-pointer">Clear</button>
+                                  <button onClick={() => setActiveFilterDropdown(null)} className="text-blue-600 font-medium hover:underline cursor-pointer">Done</button>
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })()}
+                      </div>
+
+                      {/* Date Filter Dropdown */}
+                      <div className="relative" data-filter-dropdown="date">
+                        <button
+                          onClick={() => setActiveFilterDropdown(activeFilterDropdown === 'date' ? null : 'date')}
+                          className={`flex items-center gap-1.5 h-8 px-2.5 rounded text-xs font-medium border whitespace-nowrap hover:bg-gray-50 transition-colors ${dateFilter !== 'ALL' ? ' border-blue-200 text-blue-700 ' : 'bg-white border-gray-300 text-gray-700'}`}
+                          title="Filter issues date wise"
+                        >
+                          <Calendar size={13} className={dateFilter !== 'ALL' ? 'text-blue-600' : 'text-gray-500'} />
+                          <span>{getDateFilterLabel()}</span>
+                          <ChevronDown size={14} />
+                        </button>
+                        {activeFilterDropdown === 'date' && (
+                          <div className="absolute left-0 top-full mt-1 w-72 bg-white border border-gray-200 rounded shadow-xl p-3 z-50 text-xs text-gray-700 font-sans">
+                            <div className="flex items-center justify-between pb-2 mb-2 border-b border-gray-100">
+                              <span className=" text-gray-800 flex items-center gap-1.5">
+                                <Calendar size={13} className="text-blue-600" /> Filter by Date
+                              </span>
+                              {dateFilter !== 'ALL' && (
+                                <button
+                                  onClick={() => {
+                                    setDateFilter('ALL');
+                                    setExactDate('');
+                                    setRangeStart('');
+                                    setRangeEnd('');
+                                  }}
+                                  className="text-[11px] text-blue-600 hover:text-blue-800 font-medium"
+                                >
+                                  Clear
+                                </button>
+                              )}
+                            </div>
+
+                            {/* Quick presets grid */}
+                            <div className="grid grid-cols-2 gap-1 mb-2.5">
+                              {[
+                                { key: 'ALL', label: 'All Dates' },
+                                { key: 'TODAY', label: 'Today' },
+                                { key: 'TOMORROW', label: 'Tomorrow' },
+                                { key: 'THIS_WEEK', label: 'This Week' },
+                                { key: 'THIS_MONTH', label: 'This Month' },
+                                { key: 'OVERDUE', label: 'Overdue' },
+                                { key: 'NO_DATE', label: 'No Date' }
+                              ].map(item => (
+                                <button
+                                  key={item.key}
+                                  onClick={() => {
+                                    setDateFilter(item.key);
+                                    if (item.key !== 'EXACT' && item.key !== 'RANGE') {
+                                      setActiveFilterDropdown(null);
+                                    }
+                                  }}
+                                  className={`px-2.5 py-1.5 rounded text-left transition-colors flex items-center justify-between ${dateFilter === item.key
+                                    ? ' text-blue-700  border border-blue-200'
+                                    : 'hover:bg-gray-100 text-gray-700 border border-transparent'
+                                    }`}
+                                >
+                                  <span>{item.label}</span>
+                                  {dateFilter === item.key && <Check size={12} className="text-blue-600" />}
+                                </button>
+                              ))}
+                            </div>
+
+                            {/* Custom Specific Date Picker */}
+                            <div className="border-t border-gray-100 pt-2 space-y-2">
+                              <div>
+                                <label className="block text-[11px]  text-gray-600 mb-1">
+                                  Specific Date:
+                                </label>
+                                <input
+                                  type="date"
+                                  value={dateFilter === 'EXACT' ? exactDate : ''}
+                                  onChange={(e) => {
+                                    setExactDate(e.target.value);
+                                    setDateFilter('EXACT');
+                                  }}
+                                  className={`w-full px-2 py-1 text-xs border rounded focus:outline-none transition-all ${dateFilter === 'EXACT'
+                                    ? 'border-blue-500 ring-1 ring-blue-500 /40 text-blue-900 font-medium'
+                                    : 'border-gray-300 hover:border-gray-400'
+                                    }`}
+                                />
+                              </div>
+
+                              {/* Custom Date Range Picker */}
+                              <div>
+                                <label className="block text-[11px]  text-gray-600 mb-1">
+                                  Date Range:
+                                </label>
+                                <div className="grid grid-cols-2 gap-1.5">
+                                  <div>
+                                    <span className="text-[10px] text-gray-400 block mb-0.5">From</span>
+                                    <input
+                                      type="date"
+                                      value={dateFilter === 'RANGE' ? rangeStart : ''}
+                                      onChange={(e) => {
+                                        setRangeStart(e.target.value);
+                                        setDateFilter('RANGE');
+                                      }}
+                                      className={`w-full px-1.5 py-1 text-[11px] border rounded focus:outline-none ${dateFilter === 'RANGE'
+                                        ? 'border-blue-500 /40'
+                                        : 'border-gray-300'
+                                        }`}
+                                    />
+                                  </div>
+                                  <div>
+                                    <span className="text-[10px] text-gray-400 block mb-0.5">To</span>
+                                    <input
+                                      type="date"
+                                      value={dateFilter === 'RANGE' ? rangeEnd : ''}
+                                      onChange={(e) => {
+                                        setRangeEnd(e.target.value);
+                                        setDateFilter('RANGE');
+                                      }}
+                                      className={`w-full px-1.5 py-1 text-[11px] border rounded focus:outline-none ${dateFilter === 'RANGE'
+                                        ? 'border-blue-500 /40'
+                                        : 'border-gray-300'
+                                        }`}
+                                    />
+                                  </div>
+                                </div>
+                              </div>
+
+                              {/* Done / Close button */}
+                              <div className="pt-1.5 flex justify-end">
+                                <button
+                                  onClick={() => setActiveFilterDropdown(null)}
+                                  className="px-3 py-1 bg-red-600 hover:bg-blue-700 text-white rounded text-xs font-medium transition-colors"
+                                >
+                                  Done
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Assignee Filter (Searchable Select) */}
+                      <div className="w-40">
+                        <SearchableSelect
+                          prefix="Assignee:"
+                          multiple={true}
+                          buttonClassName={`h-8 px-2.5 rounded text-xs font-medium border transition-colors whitespace-nowrap ${selectedAssignees.length > 0 ? ' border-blue-200 text-blue-700 ' : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'}`}
+                          dropdownClassName="w-64"
+                          options={[
+                            { value: 'ALL', label: 'All Assignees' },
+                            { value: 'UNASSIGNED', label: 'Unassigned' },
+                            ...usersList.map(u => {
+                              const uName = u.name || `${u.first_name || ''} ${u.last_name || ''}`.trim();
+                              if (!uName) return null;
+                              return {
+                                value: uName,
+                                label: uName,
+                                avatar: getInitials(uName)
+                              };
+                            }).filter(Boolean)
+                          ]}
+                          value={selectedAssignees}
+                          onChange={(val) => {
+                            const nextAssignees = Array.isArray(val) ? val : (val && val !== 'ALL' ? [val] : []);
+                            setSelectedAssignees(nextAssignees);
+                            if (nextAssignees.length > 0) {
+                              setOnlyMyIssues(false);
+                            }
+                          }}
+                          placeholder="All"
+                        />
+                      </div>
+
+                      <span className="w-px h-6 bg-gray-200 mx-1" aria-hidden="true" />
+
+                      {/* Only My Tasks Quick Filter Pill — Visible to All */}
+                      <button
+                        onClick={() => {
+                          const nextVal = !onlyMyIssues;
+                          setOnlyMyIssues(nextVal);
+                          if (nextVal) {
+                            setSelectedAssignees([]);
+                          }
+                        }}
+                        className={`flex items-center gap-1.5 h-8 px-3 rounded text-xs font-medium border transition-all cursor-pointer whitespace-nowrap ${onlyMyIssues
+                          ? 'bg-red-600 border-red-600 text-white shadow-sm'
+                          : 'bg-gray-100 border-gray-200 text-gray-700 hover:bg-gray-200'
+                          }`}
+                        title="Show only tasks assigned to me"
+                      >
+                        <User size={13} />
+                        Only My Tasks
+                      </button>
+
+                      {/* Clear Filters reset button */}
+                      {(selectedProjectId !== 'ALL' || selectedType !== 'ALL' || selectedStatus !== 'ALL' || selectedPriority !== 'ALL' || selectedLabels.length > 0 || selectedAssignees.length > 0 || onlyMyIssues || searchQuery || dateFilter !== 'ALL') && (
+                        <button
+                          onClick={() => {
+                            setSelectedProjectId('ALL');
+                            setSelectedType('ALL');
+                            setSelectedStatus('ALL');
+                            setSelectedPriority('ALL');
+                            setSelectedLabels([]);
+                            setSelectedAssignees([]);
+                            setOnlyMyIssues(false);
+                            setSearchQuery('');
+                            setDateFilter('ALL');
+                            setExactDate('');
+                            setRangeStart('');
+                            setRangeEnd('');
+                          }}
+                          className="h-8 px-1 text-xs text-red-600 font-medium hover:underline whitespace-nowrap cursor-pointer"
+                        >
+                          Reset filters
+                        </button>
+                      )}
+                      {/* <button className="flex items-center gap-1 p-2 text-xs text-gray-600 hover:bg-gray-50 rounded">
+                      More filters <ChevronDown size={14} />
+                    </button> */}
+                      {/* <button className="text-xs text-blue-600 font-medium hover:underline ml-2">Save filter</button> */}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    {/* Sprint controls are manager-only; employees just work the board. */}
+                    {isManager && activeSprints.length > 0 && (
+                      <>
+                        <button
+                          onClick={() => { setCompleteAll(false); setIsCompletingSprint(true); }}
+                          className="h-8 px-3 text-xs font-semibold rounded bg-red-600 text-white hover:bg-red-700 transition-colors whitespace-nowrap cursor-pointer"
+                        >
+                          Complete sprint
+                        </button>
+                        <button
+                          onClick={() => { setCompleteAll(true); setIsCompletingSprint(true); }}
+                          title="Pick running sprints from every department (ended ones are ticked) and complete them together"
+                          className="h-8 px-3 text-xs font-semibold rounded border border-red-600 text-red-700 bg-white hover:bg-red-50 transition-colors whitespace-nowrap cursor-pointer"
+                        >
+                          Complete sprints{endedSprintCount > 0 ? ` (${endedSprintCount} ended)` : ''}
+                        </button>
+
+                        {/* Jira's sprint details popover: what is running, and how long is left. */}
+                        <div className="relative sprint-details-popover">
+                          <button
+                            onClick={() => setShowSprintDetails(!showSprintDetails)}
+                            title="Sprint details"
+                            className={`h-8 w-8 flex items-center justify-center rounded border transition-colors cursor-pointer ${showSprintDetails
+                              ? ' border-blue-300 text-blue-700'
+                              : 'bg-white border-gray-300 text-gray-600 hover:bg-gray-50'}`}
+                          >
+                            <IterationCw size={16} />
+                          </button>
+
+                          {showSprintDetails && (
+                            <div className="absolute right-0 top-full mt-2 w-[350px] bg-white border border-gray-200 rounded shadow-xl z-50 p-5 max-h-[70vh] overflow-y-auto">
+                              {activeSprints.map((s, i) => (
+                                <div key={s.id} className={i > 0 ? 'mt-5 pt-5 border-t border-gray-200' : ''}>
+                                  <h4 className="text-[15px]  text-gray-900">{s.name}</h4>
+                                  <p className="text-[14px] text-gray-700 mt-1.5">{sprintTimeLeft(s.end_date)}</p>
+                                  {s.goal && <p className="text-[12px] text-gray-500 mt-1.5 italic">{s.goal}</p>}
+                                  <div className="grid grid-cols-2 gap-3 mt-3">
+                                    <div>
+                                      <div className="text-[12px] text-gray-500">Start date</div>
+                                      <div className="text-[13px] text-gray-900">{formatSprintDate(s.start_date)}</div>
+                                    </div>
+                                    <div>
+                                      <div className="text-[12px] text-gray-500">End date</div>
+                                      <div className="text-[13px] text-gray-900">{formatSprintDate(s.end_date)}</div>
+                                    </div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </>
+                    )}
+                    {isManager && activeSprints.length > 0 && (
+                      <button
+                        onClick={() => (bulkMode ? exitBulk() : setBulkMode(true))}
+                        className={`h-8 px-3 flex items-center gap-1.5 rounded border text-xs font-medium whitespace-nowrap cursor-pointer ${bulkMode ? ' border-blue-500 text-blue-700' : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50'}`}
+                        title="Pick several tickets and assign them to one person"
+                      >
+                        <CheckSquare size={14} /> {bulkMode ? 'Cancel selection' : 'Select'}
+                      </button>
+                    )}
+                    <button className="h-8 px-3 flex items-center gap-1.5 rounded border border-gray-300 bg-white text-xs font-medium text-gray-700 hover:bg-gray-50 whitespace-nowrap cursor-pointer"><Download size={14} /> Export</button>
+                    {/* <button className="text-gray-400 hover:text-gray-600"><MoreHorizontal size={16} /></button> */}
+                  </div>
                 </div>
-              </div>
 
-              {/* METRICS ROW */}
+                {/* METRICS ROW */}
 
-              {/* KANBAN BOARD.
+                {/* KANBAN BOARD.
                   With no sprint running the board is intentionally empty — work waits in the
                   Backlog until a sprint is started, which is how a Scrum board behaves. */}
-              {activeSprints.length === 0 ? (
-                <div className="flex-1 flex flex-col items-center justify-center text-center py-16">
-                  <div className="w-14 h-14 rounded bg-gray-100 flex items-center justify-center mb-4">
-                    <LayoutList size={24} className="text-gray-400" />
-                  </div>
-                  {isManager ? (
-                    <>
-                      <h3 className="text-base  text-gray-900 mb-1">Get started in the backlog</h3>
-                      <p className="text-sm text-gray-500 mb-4">Plan and start a sprint to see work items here.</p>
-                      <button
-                        onClick={() => navigate(`${workspaceBase}/backlog`)}
-                        className="p-2 bg-red-600 text-white rounded text-sm font-medium hover:bg-blue-700 transition-colors"
-                      >
-                        Go to Backlog
-                      </button>
-                    </>
-                  ) : (
-                    // Employees cannot open the Backlog, so pointing them there would dead-end.
-                    <>
-                      <h3 className="text-base  text-gray-900 mb-1">No work items yet</h3>
-                      <p className="text-sm text-gray-500">
-                        Your manager hasn't started a sprint. Work will appear here once it does.
-                      </p>
-                    </>
-                  )}
-                </div>
-              ) : (
-                <div className=" flex-1 flex flex-col min-h-0">
-                  <DragDropContext onDragEnd={onDragEnd}>
-                    <Droppable droppableId="all-columns" direction="horizontal" type="column">
-                      {(provided) => (
-                        <div
-                          {...provided.droppableProps}
-                          ref={provided.innerRef}
-                          className="flex gap-4 overflow-x-auto overflow-y-hidden h-full items-stretch no-scrollbar"
+                {activeSprints.length === 0 ? (
+                  <div className="flex-1 flex flex-col items-center justify-center text-center py-16">
+                    <div className="w-14 h-14 rounded bg-gray-100 flex items-center justify-center mb-4">
+                      <LayoutList size={24} className="text-gray-400" />
+                    </div>
+                    {isManager ? (
+                      <>
+                        <h3 className="text-base  text-gray-900 mb-1">Get started in the backlog</h3>
+                        <p className="text-sm text-gray-500 mb-4">Plan and start a sprint to see work items here.</p>
+                        <button
+                          onClick={() => navigate(`${workspaceBase}/backlog`)}
+                          className="p-2 bg-red-600 text-white rounded text-sm font-medium hover:bg-blue-700 transition-colors"
                         >
-                          {visibleColumns.map((col, index) => (
-                            <Draggable key={col} draggableId={col} index={index}>
-                              {(provided) => {
-                                const colBg = COLUMN_COLORS[col] || 'bg-gray-50';
-                                return (
-                                  <div
-                                    ref={provided.innerRef}
-                                    {...provided.draggableProps}
-                                    className={`flex-1 min-w-[300px] ${colBg} rounded p-2 flex flex-col`}
-                                  >
+                          Go to Backlog
+                        </button>
+                      </>
+                    ) : (
+                      // Employees cannot open the Backlog, so pointing them there would dead-end.
+                      <>
+                        <h3 className="text-base  text-gray-900 mb-1">No work items yet</h3>
+                        <p className="text-sm text-gray-500">
+                          Your manager hasn't started a sprint. Work will appear here once it does.
+                        </p>
+                      </>
+                    )}
+                  </div>
+                ) : (
+                  <div className=" flex-1 flex flex-col min-h-0">
+                    <DragDropContext onDragEnd={onDragEnd}>
+                      <Droppable droppableId="all-columns" direction="horizontal" type="column">
+                        {(provided) => (
+                          <div
+                            {...provided.droppableProps}
+                            ref={provided.innerRef}
+                            className="flex gap-4 overflow-x-auto overflow-y-hidden h-full items-stretch no-scrollbar"
+                          >
+                            {visibleColumns.map((col, index) => (
+                              <Draggable key={col} draggableId={col} index={index}>
+                                {(provided) => {
+                                  const colBg = COLUMN_COLORS[col] || 'bg-gray-50';
+                                  return (
                                     <div
-                                      {...provided.dragHandleProps}
-                                      className="flex items-center gap-2 pb-3 pt-1 px-1 shrink-0 cursor-grab active:cursor-grabbing sticky top-0 bg-inherit z-10"
+                                      ref={provided.innerRef}
+                                      {...provided.draggableProps}
+                                      className={`flex-1 min-w-[300px] ${colBg} rounded p-2 flex flex-col`}
                                     >
-                                      <span className={`text-xs ${isHoldStatus(col) ? 'text-slate-600 flex items-center gap-1' : 'text-gray-500'}`}>
-                                        {isHoldStatus(col) && <PauseCircle size={12} className="text-slate-500" />}
-                                        {columnTitle(col)}
-                                      </span>
-                                      <span className="text-xs text-gray-400 font-medium">{boardData[col] ? boardData[col].length : 0}</span>
-                                      {bulkMode && (() => {
-                                        // Only the cards showing in the column, not the ones further down still to load.
-                                        const colKeys = (boardData[col] || []).slice(0, limitFor(col)).filter(c => !c.isSubtask).map(c => c.key);
-                                        if (!colKeys.length) return null;
-                                        const all = colKeys.every(k => bulkKeys.includes(k));
-                                        return (
-                                          <button
-                                            type="button"
-                                            onClick={(e) => { e.stopPropagation(); setBulkKeys(prev => (all ? prev.filter(k => !colKeys.includes(k)) : [...new Set([...prev, ...colKeys])])); }}
-                                            className="ml-auto text-[11px] font-medium text-blue-600 hover:underline cursor-pointer"
-                                          >
-                                            {all ? 'Unselect all' : 'Select all'}
-                                          </button>
-                                        );
-                                      })()}
-                                    </div>
+                                      <div
+                                        {...provided.dragHandleProps}
+                                        className="flex items-center gap-2 pb-3 pt-1 px-1 shrink-0 cursor-grab active:cursor-grabbing sticky top-0 bg-inherit z-10"
+                                      >
+                                        <span className={`text-xs ${isHoldStatus(col) ? 'text-slate-600 flex items-center gap-1' : 'text-gray-500'}`}>
+                                          {isHoldStatus(col) && <PauseCircle size={12} className="text-slate-500" />}
+                                          {columnTitle(col)}
+                                        </span>
+                                        <span className="text-xs text-gray-400 font-medium">{boardData[col] ? boardData[col].length : 0}</span>
+                                        {bulkMode && (() => {
+                                          // Only the cards showing in the column, not the ones further down still to load.
+                                          const colKeys = (boardData[col] || []).slice(0, limitFor(col)).filter(c => !c.isSubtask).map(c => c.key);
+                                          if (!colKeys.length) return null;
+                                          const all = colKeys.every(k => bulkKeys.includes(k));
+                                          return (
+                                            <button
+                                              type="button"
+                                              onClick={(e) => { e.stopPropagation(); setBulkKeys(prev => (all ? prev.filter(k => !colKeys.includes(k)) : [...new Set([...prev, ...colKeys])])); }}
+                                              className="ml-auto text-[11px] font-medium text-blue-600 hover:underline cursor-pointer"
+                                            >
+                                              {all ? 'Unselect all' : 'Select all'}
+                                            </button>
+                                          );
+                                        })()}
+                                      </div>
 
-                                    <Droppable droppableId={col} type="task">
-                                      {(provided, snapshot) => (
-                                        <div
-                                          {...provided.droppableProps}
-                                          ref={provided.innerRef}
-                                          className={`flex-1 overflow-y-auto min-h-0 flex flex-col gap-2 pb-2 transition-colors rounded custom-scrollbar ${snapshot.isDraggingOver ? 'bg-blue-50/50' : ''}`}
-                                        >
-                                          {(boardData[col] || []).slice(0, limitFor(col)).map((card, idx) => (
-                                            <Draggable key={card.key} draggableId={card.key} index={idx} isDragDisabled={bulkMode}>
-                                              {(provided, snapshot) => (
-                                                <div
-                                                  ref={provided.innerRef}
-                                                  {...provided.draggableProps}
-                                                  {...provided.dragHandleProps}
-                                                  onClick={() => {
-                                                    if (bulkMode) { if (!card.isSubtask) toggleBulkKey(card.key); return; }
-                                                    if (card.isSubtask) {
-                                                      setSelectedIssue(card.parentKey);
-                                                      setSelectedSubtaskKey(card.subtaskId || card.key);
-                                                    } else {
-                                                      setSelectedIssue(card.key);
-                                                      setSelectedSubtaskKey(null);
-                                                    }
-                                                  }}
-                                                  style={{
-                                                    ...provided.draggableProps.style,
-                                                  }}
-                                                  className={`relative group bg-white border border-gray-200 border-l-4 ${getLabelStyle(getCardLabels(card)[0]).accent} rounded px-3 pt-2.5 pb-2 ${bulkMode && bulkKeys.includes(card.key) ? 'ring-2 ring-blue-500 bg-blue-50/60' : ''} ${bulkMode && card.isSubtask ? 'opacity-50' : ''} ${!bulkMode && (selectedIssue === card.key || (card.isSubtask && selectedIssue === card.parentKey && String(selectedSubtaskKey) === String(card.subtaskId))) ? 'ring-2 ring-blue-500 shadow-sm' : ''} ${snapshot.isDragging ? 'shadow-lg' : 'shadow-sm hover:shadow-md transition-shadow duration-150'}`}
-                                                >
-                                                  {bulkMode && !card.isSubtask && (
-                                                    <span className={`absolute top-2.5 right-2.5 w-4 h-4 rounded border flex items-center justify-center z-10 ${bulkKeys.includes(card.key) ? 'bg-blue-600 border-blue-600 text-white' : 'bg-white border-gray-400'}`}>
-                                                      {bulkKeys.includes(card.key) && <Check size={11} strokeWidth={3} />}
-                                                    </span>
-                                                  )}
-                                                  {/* Delete Trash Button (managers only) */}
-                                                  {canDelete && !bulkMode && <button
-                                                    onClick={(e) => {
-                                                      e.stopPropagation();
+                                      <Droppable droppableId={col} type="task">
+                                        {(provided, snapshot) => (
+                                          <div
+                                            {...provided.droppableProps}
+                                            ref={provided.innerRef}
+                                            className={`flex-1 overflow-y-auto min-h-0 flex flex-col gap-2 pb-2 transition-colors rounded custom-scrollbar ${snapshot.isDraggingOver ? '/50' : ''}`}
+                                          >
+                                            {(boardData[col] || []).slice(0, limitFor(col)).map((card, idx) => (
+                                              <Draggable key={card.key} draggableId={card.key} index={idx} isDragDisabled={bulkMode}>
+                                                {(provided, snapshot) => (
+                                                  <div
+                                                    ref={provided.innerRef}
+                                                    {...provided.draggableProps}
+                                                    {...provided.dragHandleProps}
+                                                    onClick={() => {
+                                                      if (bulkMode) { if (!card.isSubtask) toggleBulkKey(card.key); return; }
                                                       if (card.isSubtask) {
-                                                        if (window.confirm(`Are you sure you want to delete subtask "${card.title}"?`)) {
-                                                          const parent = allRawIssues.find(i => (i.issue_key === card.parentKey || i.key === card.parentKey));
-                                                          if (parent) {
-                                                            let curSt = parent.subtasks;
-                                                            if (typeof curSt === 'string') {
-                                                              try { curSt = JSON.parse(curSt); } catch (err) { curSt = []; }
-                                                            }
-                                                            const updated = (Array.isArray(curSt) ? curSt : []).filter(s => String(s.id) !== String(card.subtaskId));
-                                                            updateIssue(card.parentKey, { subtasks: updated });
-                                                          }
-                                                        }
+                                                        setSelectedIssue(card.parentKey);
+                                                        setSelectedSubtaskKey(card.subtaskId || card.key);
                                                       } else {
-                                                        if (window.confirm(`Are you sure you want to delete ticket ${card.key}?`)) {
-                                                          deleteIssue(card.key);
-                                                        }
+                                                        setSelectedIssue(card.key);
+                                                        setSelectedSubtaskKey(null);
                                                       }
                                                     }}
-                                                    className="absolute top-2.5 right-2.5 p-1 rounded hover:bg-red-50 text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-all duration-200 z-10 cursor-pointer"
-                                                    title={card.isSubtask ? "Delete Subtask" : "Delete Ticket"}
+                                                    style={{
+                                                      ...provided.draggableProps.style,
+                                                    }}
+                                                    className={`relative group bg-white border border-gray-200 border-l-4 ${getLabelStyle(getCardLabels(card)[0]).accent} rounded px-3 pt-2.5 pb-2 ${bulkMode && bulkKeys.includes(card.key) ? 'ring-2 ring-blue-500 /60' : ''} ${bulkMode && card.isSubtask ? 'opacity-50' : ''} ${!bulkMode && (selectedIssue === card.key || (card.isSubtask && selectedIssue === card.parentKey && String(selectedSubtaskKey) === String(card.subtaskId))) ? 'ring-2 ring-blue-500 shadow-sm' : ''} ${snapshot.isDragging ? 'shadow-lg' : 'shadow-sm hover:shadow-md transition-shadow duration-150'}`}
                                                   >
-                                                    <Trash2 size={13} />
-                                                  </button>}
-
-                                                  {(() => {
-                                                    const labels = getCardLabels(card);
-                                                    const split = splitCardTitle(card);
-                                                    const { text } = split;
-                                                    // Content-calendar cards name their client; every other card shows its project.
-                                                    const cardSprint = card.sprint_id ? sprintById.get(Number(card.sprint_id)) : null;
-                                                    const sprintName = cardSprint?.name || (typeof card.sprint === 'string' ? card.sprint : '') || '';
-                                                    const client = split.client || card.project_name || (card.project_id ? projectNameById.get(Number(card.project_id)) : null)
-                                                      || (cardSprint && Number(cardSprint.project_id) === Number(card.project_id) ? cardSprint.project_name : null) || null;
-                                                    return (
-                                                      <>
-                                                        {/* WORK-TYPE LABELS */}
-                                                        {(labels.length > 0 || card.isSubtask || isHoldStatus(card.status) || testingBadgeOf(card)) && (
-                                                          <div className="flex items-center gap-1 mb-1.5 flex-wrap pr-6">
-                                                            {testingBadgeOf(card) && (
-                                                              <span className={`text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded ring-1 ring-inset flex items-center gap-1 ${testingBadgeOf(card).cls}`}
-                                                                title={`${testingBadgeOf(card).text}${card.tester ? ` · tester: ${card.tester}` : ''}${card.testing_time_spent ? ` · testing time ${card.testing_time_spent}` : ''}`}>
-                                                                {card.test_timer_start && <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse" />}
-                                                                {testingBadgeOf(card).text}{card.tester && card.testing_state === 'TESTING' ? ` · ${String(card.tester).split(' ')[0]}` : ''}
-                                                              </span>
-                                                            )}
-                                                            {isHoldStatus(card.status) && (
-                                                              <span className="text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-300 flex items-center gap-1" title="Paused: no work or timer until it leaves this column">
-                                                                <PauseCircle size={10} /> On hold
-                                                              </span>
-                                                            )}
-                                                            {card.isSubtask && (
-                                                              <span className="text-[10px]  uppercase tracking-wide px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 ring-1 ring-inset ring-gray-200 max-w-[180px] truncate" title={`Subtask of ${card.parentKey}: ${card.parentTitle || ''}`}>
-                                                                Subtask of {card.parentKey}
-                                                              </span>
-                                                            )}
-                                                            {labels.map(label => (
-                                                              <span
-                                                                key={label}
-                                                                title={label}
-                                                                className={`text-[10px]  uppercase tracking-wide px-1.5 py-0.5 rounded ring-1 ring-inset max-w-[150px] truncate ${getLabelStyle(label).chip}`}
-                                                              >
-                                                                {label}
-                                                              </span>
-                                                            ))}
-                                                          </div>
-                                                        )}
-
-                                                        {/* CLIENT + TITLE */}
-                                                        {(client || sprintName) && (
-                                                          <div className={`flex items-center gap-1 text-[11px] text-gray-500 font-medium min-w-0 ${labels.length === 0 ? 'pr-6' : ''}`}>
-                                                            {client && <span className="truncate" title={client}>{client}</span>}
-                                                            {client && sprintName && <span className="text-gray-300 shrink-0">·</span>}
-                                                            {sprintName && (
-                                                              <span className="flex items-center gap-0.5 truncate text-blue-700" title={`Sprint: ${sprintName}`}>
-                                                                <Zap size={10} className="shrink-0" />
-                                                                <span className="truncate">{sprintName}</span>
-                                                              </span>
-                                                            )}
-                                                          </div>
-                                                        )}
-                                                        <div
-                                                          className={`text-[13px] text-gray-900 font-medium leading-snug line-clamp-2 mb-2.5 cursor-grab active:cursor-grabbing ${labels.length === 0 && !client && !sprintName ? 'pr-6' : ''}`}
-                                                          title={card.title}
-                                                        >
-                                                          {text}
-                                                        </div>
-                                                      </>
-                                                    );
-                                                  })()}
-
-                                                  {/* FOOTER: key + priority | date + assignee */}
-                                                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-gray-100">
-                                                    <div className="flex items-center gap-1.5 min-w-0">
-                                                      {TYPE_ICONS[card.type] || TYPE_ICONS.Task}
-                                                      {/* Jira strikes through the key of a finished work item. */}
-                                                      <span
-                                                        className={`text-[11px]  text-gray-500 hover:text-blue-600 hover:underline cursor-pointer truncate ${isDoneStatus(card.status) ? 'line-through' : ''}`}
-                                                        onClick={(e) => {
-                                                          e.stopPropagation();
-                                                          if (card.isSubtask) {
-                                                            setSelectedIssue(card.parentKey);
-                                                            setSelectedSubtaskKey(card.subtaskId || card.key);
-                                                          } else {
-                                                            setSelectedIssue(card.key);
-                                                            setSelectedSubtaskKey(null);
-                                                          }
-                                                        }}
-                                                      >
-                                                        {card.key}
+                                                    {bulkMode && !card.isSubtask && (
+                                                      <span className={`absolute top-2.5 right-2.5 w-4 h-4 rounded border flex items-center justify-center z-10 ${bulkKeys.includes(card.key) ? 'bg-blue-600 border-blue-600 text-white' : 'bg-white border-gray-400'}`}>
+                                                        {bulkKeys.includes(card.key) && <Check size={11} strokeWidth={3} />}
                                                       </span>
-                                                      <div className="relative card-priority-dropdown shrink-0">
-                                                        <button
-                                                          type="button"
-                                                          onClick={(e) => {
-                                                            handleOpenCardPriority(e, card.key);
-                                                          }}
-                                                          className={`flex items-center gap-0.5 pl-0.5 pr-1 py-0.5 rounded text-[11px] text-gray-600 hover:bg-gray-100 transition cursor-pointer ${openCardPriorityDropdown === card.key ? 'bg-gray-100' : ''}`}
-                                                          title={`Priority: ${card.priority || 'None'} (click to change)`}
-                                                        >
-                                                          {PRIORITY_ICONS[card.priority] || <ArrowUp size={14} className="text-gray-300" />}
-                                                          <span>{card.priority || 'Set'}</span>
-                                                        </button>
+                                                    )}
+                                                    {/* Delete Trash Button (managers only) */}
+                                                    {canDelete && !bulkMode && <button
+                                                      onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        if (card.isSubtask) {
+                                                          if (window.confirm(`Are you sure you want to delete subtask "${card.title}"?`)) {
+                                                            const parent = allRawIssues.find(i => (i.issue_key === card.parentKey || i.key === card.parentKey));
+                                                            if (parent) {
+                                                              let curSt = parent.subtasks;
+                                                              if (typeof curSt === 'string') {
+                                                                try { curSt = JSON.parse(curSt); } catch (err) { curSt = []; }
+                                                              }
+                                                              const updated = (Array.isArray(curSt) ? curSt : []).filter(s => String(s.id) !== String(card.subtaskId));
+                                                              updateIssue(card.parentKey, { subtasks: updated });
+                                                            }
+                                                          }
+                                                        } else {
+                                                          if (window.confirm(`Are you sure you want to delete ticket ${card.key}?`)) {
+                                                            deleteIssue(card.key);
+                                                          }
+                                                        }
+                                                      }}
+                                                      className="absolute top-2.5 right-2.5 p-1 rounded hover:bg-red-50 text-gray-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-all duration-200 z-10 cursor-pointer"
+                                                      title={card.isSubtask ? "Delete Subtask" : "Delete Ticket"}
+                                                    >
+                                                      <Trash2 size={13} />
+                                                    </button>}
 
-                                                        {openCardPriorityDropdown === card.key && (
-                                                          <BodyPortal>
-                                                            <div
-                                                              onClick={(e) => e.stopPropagation()}
-                                                              onMouseDown={(e) => e.stopPropagation()}
-                                                              onPointerDown={(e) => e.stopPropagation()}
-                                                              style={{
-                                                                position: 'fixed',
-                                                                top: `${cardPriorityPos.top}px`,
-                                                                left: `${cardPriorityPos.left}px`,
-                                                                width: '160px',
-                                                                zIndex: 99999
-                                                              }}
-                                                              className="card-priority-dropdown bg-white border border-gray-200 rounded shadow-xl py-1 text-xs text-gray-700"
-                                                            >
-                                                              <div className="px-3 pt-1 pb-1.5 text-[10px]  uppercase tracking-wide text-gray-400">Priority</div>
-                                                              {['Critical', 'High', 'Medium', 'Low'].map(p => (
-                                                                <div
-                                                                  key={p}
-                                                                  onClick={() => handleUpdateCardPriority(card, p)}
-                                                                  className={`px-3 py-1.5 flex items-center gap-2 cursor-pointer hover:bg-blue-50 transition-colors ${card.priority === p ? 'bg-[#deebff]  text-blue-900' : ''}`}
+                                                    {(() => {
+                                                      const labels = getCardLabels(card);
+                                                      const split = splitCardTitle(card);
+                                                      const { text } = split;
+                                                      // Content-calendar cards name their client; every other card shows its project.
+                                                      const cardSprint = card.sprint_id ? sprintById.get(Number(card.sprint_id)) : null;
+                                                      const sprintName = cardSprint?.name || (typeof card.sprint === 'string' ? card.sprint : '') || '';
+                                                      const client = split.client || card.project_name || (card.project_id ? projectNameById.get(Number(card.project_id)) : null)
+                                                        || (cardSprint && Number(cardSprint.project_id) === Number(card.project_id) ? cardSprint.project_name : null) || null;
+                                                      return (
+                                                        <>
+                                                          {/* WORK-TYPE LABELS */}
+                                                          {(labels.length > 0 || card.isSubtask || isHoldStatus(card.status) || testingBadgeOf(card)) && (
+                                                            <div className="flex items-center gap-1 mb-1.5 flex-wrap pr-6">
+                                                              {testingBadgeOf(card) && (
+                                                                <span className={`text-[10px] uppercase tracking-wide  flex items-center gap-1 ${testingBadgeOf(card).cls}`}
+                                                                  title={`${testingBadgeOf(card).text}${card.tester ? ` · tester: ${card.tester}` : ''}${card.testing_time_spent ? ` · testing time ${card.testing_time_spent}` : ''}`}>
+                                                                  {card.test_timer_start && <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse" />}
+                                                                  {testingBadgeOf(card).text}{card.tester && card.testing_state === 'TESTING' ? ` · ${String(card.tester).split(' ')[0]}` : ''}
+                                                                </span>
+                                                              )}
+                                                              {isHoldStatus(card.status) && (
+                                                                <span className="text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-300 flex items-center gap-1" title="Paused: no work or timer until it leaves this column">
+                                                                  <PauseCircle size={10} /> On hold
+                                                                </span>
+                                                              )}
+                                                              {card.isSubtask && (
+                                                                <span className="text-[10px]  uppercase tracking-wide px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 ring-1 ring-inset ring-gray-200 max-w-[180px] truncate" title={`Subtask of ${card.parentKey}: ${card.parentTitle || ''}`}>
+                                                                  Subtask of {card.parentKey}
+                                                                </span>
+                                                              )}
+                                                              {labels.map(label => (
+                                                                <span
+                                                                  key={label}
+                                                                  title={label}
+                                                                  className={`text-[10px]  uppercase tracking-wide  max-w-[150px] truncate ${getLabelStyle(label).chip}`}
                                                                 >
-                                                                  {PRIORITY_ICONS[p]}
-                                                                  <span>{p}</span>
-                                                                  {card.priority === p && <Check size={14} className="text-blue-600 ml-auto" />}
-                                                                </div>
+                                                                  {label}
+                                                                </span>
                                                               ))}
                                                             </div>
-                                                          </BodyPortal>
-                                                        )}
-                                                      </div>
-                                                    </div>
-                                                    <div className="flex items-center gap-1.5 shrink-0">
-                                                      {/* Due / Start Date Badge */}
-                                                      {(() => {
-                                                        const value = card.due_date || card.start_date;
-                                                        const text = formatDate(value);
-                                                        const isDue = !!card.due_date;
-                                                        const overdue = isDue && !isDoneStatus(card.status) && isPastDate(value);
-                                                        // Anyone can set or move the date of unfinished work; every move is logged.
-                                                        const canMove = !isDoneStatus(card.status);
-                                                        const dayStr = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-                                                        const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d; };
-                                                        // Next working day (Sunday is off).
-                                                        const nextWorkingDay = () => { const d = addDays(1); if (d.getDay() === 0) d.setDate(d.getDate() + 1); return d; };
-                                                        const nextMonday = () => { const d = new Date(); d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7)); return d; };
-                                                        const current = getIssueDateParts(value);
-                                                        const quick = [
-                                                          ['Today', dayStr(new Date())],
-                                                          ['Next working day', dayStr(nextWorkingDay())],
-                                                          ['Next Monday', dayStr(nextMonday())],
-                                                          ['In one week', dayStr(addDays(7))]
-                                                        ];
-                                                        if (!text && !canMove) return null;
-                                                        return (
-                                                          <div className="relative card-date-dropdown shrink-0">
-                                                            <button
-                                                              type="button"
-                                                              onClick={(e) => canMove ? handleOpenCardDate(e, card.key) : e.stopPropagation()}
-                                                              title={canMove ? `${text ? `${isDue ? 'Due' : 'Starts'} ${text}${overdue ? ' (overdue)' : ''}. ` : ''}Click to reschedule` : `${isDue ? 'Due' : 'Started'} ${text}`}
-                                                              className={`inline-flex items-center gap-1 text-[11px] px-1.5 py-0.5 rounded border transition ${canMove ? 'cursor-pointer hover:ring-1 hover:ring-blue-400' : 'cursor-default'} ${openCardDateDropdown === card.key ? 'ring-1 ring-blue-500' : ''} ${overdue
-                                                                ? 'bg-red-50 text-red-700 border-red-200 font-medium'
-                                                                : 'bg-gray-50 text-gray-600 border-gray-200'
-                                                                }`}
-                                                            >
-                                                              <Calendar size={11} className={overdue ? 'text-red-500' : 'text-gray-500'} />
-                                                              {text || 'Set date'}
-                                                            </button>
+                                                          )}
 
-                                                            {openCardDateDropdown === card.key && (
-                                                              <BodyPortal>
-                                                                <div
-                                                                  className="card-date-dropdown bg-white border border-gray-200 rounded shadow-2xl p-3 text-xs text-gray-700 border-t-2 border-t-blue-500"
-                                                                  onClick={(e) => e.stopPropagation()}
-                                                                  onMouseDown={(e) => e.stopPropagation()}
-                                                                  style={{ position: 'fixed', top: `${cardDatePos.top}px`, left: `${cardDatePos.left}px`, width: '250px', zIndex: 99999 }}
-                                                                >
-                                                                  <div className="font-semibold text-gray-900 mb-0.5">Reschedule {card.key}</div>
-                                                                  <div className="text-[11px] text-gray-500 mb-2">{text ? `Currently ${isDue ? 'due' : 'starting'} ${text}` : 'No date set'}</div>
-                                                                  <div className="grid grid-cols-2 gap-1.5 mb-2">
-                                                                    {quick.map(([label, d]) => (
-                                                                      <button
-                                                                        key={label}
-                                                                        type="button"
-                                                                        disabled={d === current}
-                                                                        onClick={() => handleRescheduleCard(card, d)}
-                                                                        className="px-2 py-1.5 rounded border border-gray-200 hover:bg-blue-50 hover:border-blue-300 text-left disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-                                                                      >
-                                                                        <div className="font-medium text-gray-800">{label}</div>
-                                                                        <div className="text-[10px] text-gray-500">{new Date(`${d}T00:00:00`).toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short' })}</div>
-                                                                      </button>
-                                                                    ))}
-                                                                  </div>
-                                                                  <label className="block text-[11px] text-gray-600 mb-1" htmlFor={`resched-${card.key}`}>Or pick a date</label>
-                                                                  <input
-                                                                    id={`resched-${card.key}`}
-                                                                    type="date"
-                                                                    autoFocus
-                                                                    min={dayStr(new Date())}
-                                                                    defaultValue={current || ''}
-                                                                    onChange={(e) => { if (e.target.value) handleRescheduleCard(card, e.target.value); }}
-                                                                    className="w-full border border-gray-300 rounded px-2 py-1.5 text-sm outline-none focus:border-blue-500"
-                                                                  />
-                                                                  <p className="text-[10px] text-gray-400 mt-2">The change is saved in the ticket's History.</p>
-                                                                </div>
-                                                              </BodyPortal>
-                                                            )}
-                                                          </div>
-                                                        );
-                                                      })()}
-
-                                                      {col === 'DONE' ? (
-                                                        <CheckCircleIcon className="text-green-500" size={16} />
-                                                      ) : (!card.isSubtask && isTestingStatus(card.status)) ? (
-                                                        <button
-                                                          onClick={(e) => { e.stopPropagation(); setTesterPick({ issueKey: card.key || card.issue_key, title: card.title, assignee: card.assignee, tester: card.tester, moving: false }); }}
-                                                          className={`w-6 h-6 rounded-full flex items-center justify-center text-[9px] border border-white shrink-0 cursor-pointer transition-transform hover:scale-110 ${testerOf(card) ? 'bg-purple-600 text-white shadow-sm' : 'bg-gray-100 text-gray-500 hover:bg-gray-200'}`}
-                                                          title={testerOf(card) ? `Tester: ${card.tester} · developer: ${card.assignee || 'Unassigned'} (Click to change the tester)` : 'No tester yet (Click to pick one)'}
-                                                        >
-                                                          {testerOf(card) ? getInitials(card.tester) : <FlaskConical size={12} className="text-gray-500" />}
-                                                        </button>
-                                                      ) : (
-                                                        <div className="relative card-assignee-dropdown">
-                                                          <button
-                                                            onClick={(e) => handleOpenCardAssignee(e, card.key)}
-                                                            className={`w-6 h-6 rounded-full flex items-center justify-center text-[9px]  border border-white shrink-0 cursor-pointer transition-transform hover:scale-110 ${card.assignee === 'Unassigned' || !card.assignee
-                                                              ? 'bg-gray-100 text-gray-500 hover:bg-gray-200'
-                                                              : 'bg-red-600 text-white shadow-sm'
-                                                              }`}
-                                                            title={`Assignee: ${card.assignee || 'Unassigned'} (Click to change)`}
+                                                          {/* CLIENT + TITLE */}
+                                                          {(client || sprintName) && (
+                                                            <div className={`flex items-center gap-1 text-[11px] text-gray-500 font-medium min-w-0 ${labels.length === 0 ? 'pr-6' : ''}`}>
+                                                              {client && <span className="truncate" title={client}>{client}</span>}
+                                                              {client && sprintName && <span className="text-gray-300 shrink-0">·</span>}
+                                                              {sprintName && (
+                                                                <span className="flex items-center gap-0.5 truncate text-blue-700" title={`Sprint: ${sprintName}`}>
+                                                                  <Zap size={10} className="shrink-0" />
+                                                                  <span className="truncate">{sprintName}</span>
+                                                                </span>
+                                                              )}
+                                                            </div>
+                                                          )}
+                                                          <div
+                                                            className={`text-[13px] text-gray-900 font-medium leading-snug line-clamp-2 mb-2.5 cursor-grab active:cursor-grabbing ${labels.length === 0 && !client && !sprintName ? 'pr-6' : ''}`}
+                                                            title={card.title}
                                                           >
-                                                            {card.assignee === 'Unassigned' || !card.assignee ? (
-                                                              <User size={12} className="text-gray-500" />
-                                                            ) : (
-                                                              getInitials(card.assignee)
-                                                            )}
+                                                            {text}
+                                                          </div>
+                                                        </>
+                                                      );
+                                                    })()}
+
+                                                    {/* FOOTER: key + priority | date + assignee */}
+                                                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-gray-100">
+                                                      <div className="flex items-center gap-1.5 min-w-0">
+                                                        {TYPE_ICONS[card.type] || TYPE_ICONS.Task}
+                                                        {/* Jira strikes through the key of a finished work item. */}
+                                                        <span
+                                                          className={`text-[11px]  text-gray-500 hover:text-blue-600 hover:underline cursor-pointer truncate ${isDoneStatus(card.status) ? 'line-through' : ''}`}
+                                                          onClick={(e) => {
+                                                            e.stopPropagation();
+                                                            if (card.isSubtask) {
+                                                              setSelectedIssue(card.parentKey);
+                                                              setSelectedSubtaskKey(card.subtaskId || card.key);
+                                                            } else {
+                                                              setSelectedIssue(card.key);
+                                                              setSelectedSubtaskKey(null);
+                                                            }
+                                                          }}
+                                                        >
+                                                          {card.key}
+                                                        </span>
+                                                        <div className="relative card-priority-dropdown shrink-0">
+                                                          <button
+                                                            type="button"
+                                                            onClick={(e) => {
+                                                              handleOpenCardPriority(e, card.key);
+                                                            }}
+                                                            className={`flex items-center gap-0.5 pl-0.5 pr-1 py-0.5 rounded text-[11px] text-gray-600 hover:bg-gray-100 transition cursor-pointer ${openCardPriorityDropdown === card.key ? 'bg-gray-100' : ''}`}
+                                                            title={`Priority: ${card.priority || 'None'} (click to change)`}
+                                                          >
+                                                            {PRIORITY_ICONS[card.priority] || <ArrowUp size={14} className="text-gray-300" />}
+                                                            <span>{card.priority || 'Set'}</span>
                                                           </button>
 
-                                                          {/* JIRA CARD ASSIGNEE POPUP MENU (Right Side Floating) */}
-                                                          {openCardAssigneeDropdown === card.key && (
+                                                          {openCardPriorityDropdown === card.key && (
                                                             <BodyPortal>
                                                               <div
                                                                 onClick={(e) => e.stopPropagation()}
@@ -3050,795 +2911,934 @@ const ITKanbanPage = ({ department }) => {
                                                                 onPointerDown={(e) => e.stopPropagation()}
                                                                 style={{
                                                                   position: 'fixed',
-                                                                  top: `${cardAssigneePos.top}px`,
-                                                                  left: `${cardAssigneePos.left}px`,
-                                                                  width: '260px',
+                                                                  top: `${cardPriorityPos.top}px`,
+                                                                  left: `${cardPriorityPos.left}px`,
+                                                                  width: '160px',
                                                                   zIndex: 99999
                                                                 }}
-                                                                className="card-assignee-dropdown bg-white border border-gray-200 rounded shadow-2xl py-1.5 text-xs text-gray-700 font-sans border-t-2 border-t-blue-500"
+                                                                className="card-priority-dropdown bg-white border border-gray-200 rounded shadow-xl py-1 text-xs text-gray-700"
                                                               >
-                                                                {/* Jira Top Active / Search Input Box */}
-                                                                <div className="p-2 border-b border-gray-100 bg-white">
-                                                                  <div className="relative">
-                                                                    <input
-                                                                      type="text"
-                                                                      autoFocus
-                                                                      value={assigneeSearchQuery}
-                                                                      onChange={(e) => setAssigneeSearchQuery(e.target.value)}
-                                                                      placeholder="Search users..."
-                                                                      className="w-full px-3 py-1.5 text-xs border-2 border-blue-500 rounded focus:outline-none bg-white text-gray-900 font-medium placeholder:text-gray-400"
-                                                                    />
-                                                                  </div>
-                                                                  {card.assignee && card.assignee !== 'Unassigned' && (
-                                                                    <div className="mt-1.5 px-0.5 flex items-center justify-between text-[11px] text-gray-500">
-                                                                      <span className="truncate">Current: <strong className="text-gray-800 ">{card.assignee}</strong></span>
-                                                                      <button
-                                                                        type="button"
-                                                                        onClick={() => handleUpdateCardAssignee(card.key, 'Unassigned', card)}
-                                                                        className="text-red-600 hover:text-red-700 hover:underline  ml-2 shrink-0 cursor-pointer"
-                                                                      >
-                                                                        Clear / Unassign
-                                                                      </button>
-                                                                    </div>
-                                                                  )}
-                                                                </div>
-
-                                                                <div className="max-h-60 overflow-y-auto py-1 custom-scrollbar">
-                                                                  {/* Unassigned Option */}
-                                                                  {(!assigneeSearchQuery.trim() || 'unassigned'.includes(assigneeSearchQuery.toLowerCase().trim())) && (
-                                                                    <div
-                                                                      onClick={() => handleUpdateCardAssignee(card.key, 'Unassigned', card)}
-                                                                      className={`px-3 py-2 hover:bg-blue-50 cursor-pointer flex items-center gap-2.5 transition-colors ${card.assignee === 'Unassigned' || !card.assignee ? 'bg-[#deebff]  text-blue-900' : 'text-gray-700'
-                                                                        }`}
-                                                                    >
-                                                                      <div className="w-6 h-6 rounded bg-gray-200 flex items-center justify-center text-gray-500 shrink-0">
-                                                                        <User size={13} className="text-gray-600" />
-                                                                      </div>
-                                                                      <span className="text-xs font-medium">Unassigned</span>
-                                                                      {(card.assignee === 'Unassigned' || !card.assignee) && <Check size={14} className="text-blue-600 ml-auto shrink-0" />}
-                                                                    </div>
-                                                                  )}
-
-                                                                  {/* Automatic Option */}
+                                                                <div className="px-3 pt-1 pb-1.5 text-[10px]  uppercase tracking-wide text-gray-400">Priority</div>
+                                                                {['Critical', 'High', 'Medium', 'Low'].map(p => (
                                                                   <div
-                                                                    onClick={() => {
-                                                                      const myName = user ? (`${user.first_name || ''} ${user.last_name || ''}`.trim() || user.username) : 'Unassigned';
-                                                                      handleUpdateCardAssignee(card.key, myName, card);
-                                                                    }}
-                                                                    className="px-3 py-2 hover:bg-blue-50 cursor-pointer flex items-center gap-2.5 text-gray-700 font-medium border-b border-gray-100 transition-colors"
+                                                                    key={p}
+                                                                    onClick={() => handleUpdateCardPriority(card, p)}
+                                                                    className={`px-3 py-1.5 flex items-center gap-2 cursor-pointer hover: transition-colors ${card.priority === p ? 'bg-[#deebff]  text-blue-900' : ''}`}
                                                                   >
-                                                                    <div className="w-6 h-6 rounded bg-gray-200 flex items-center justify-center text-gray-500 shrink-0">
-                                                                      <User size={13} className="text-gray-600" />
-                                                                    </div>
-                                                                    <span className="text-xs font-medium">Automatic</span>
+                                                                    {PRIORITY_ICONS[p]}
+                                                                    <span>{p}</span>
+                                                                    {card.priority === p && <Check size={14} className="text-blue-600 ml-auto" />}
                                                                   </div>
-
-                                                                  {/* Logged in User (Assign to me) Option */}
-                                                                  {user && (
-                                                                    <div
-                                                                      onClick={() => {
-                                                                        const myName = `${user.first_name || ''} ${user.last_name || ''}`.trim() || user.username;
-                                                                        handleUpdateCardAssignee(card.key, myName, card);
-                                                                      }}
-                                                                      className={`px-3 py-2 hover:bg-blue-50 cursor-pointer flex items-center gap-2.5 transition-colors ${card.assignee && (card.assignee.toLowerCase().includes((user.first_name || '').toLowerCase()) || card.assignee.toLowerCase() === user.username.toLowerCase())
-                                                                        ? 'bg-[#deebff]  text-blue-900'
-                                                                        : 'text-gray-700'
-                                                                        }`}
-                                                                    >
-                                                                      <div className="w-6 h-6 rounded bg-emerald-600 text-white flex items-center justify-center text-[10px]  shrink-0">
-                                                                        {getInitials(user.first_name || user.username)}
-                                                                      </div>
-                                                                      <div className="flex-1 min-w-0">
-                                                                        <div className="truncate text-xs font-medium text-gray-900">
-                                                                          {`${user.first_name || ''} ${user.last_name || ''}`.trim() || user.username} <span className="text-[10px] text-gray-500 font-normal">(assign to me)</span>
-                                                                        </div>
-                                                                        {user.email && <div className="text-[10px] text-gray-500 truncate leading-none mt-0.5">{user.email}</div>}
-                                                                      </div>
-                                                                    </div>
-                                                                  )}
-
-                                                                  {/* Team Users List */}
-                                                                  {itUsersList
-                                                                    .filter(u => {
-                                                                      if (user && (u.id === user.id || u.username === user.username)) return false;
-                                                                      const name = `${u.first_name || ''} ${u.last_name || ''}`.trim() || u.username || '';
-                                                                      return name.toLowerCase().includes(assigneeSearchQuery.toLowerCase()) || (u.email && u.email.toLowerCase().includes(assigneeSearchQuery.toLowerCase()));
-                                                                    })
-                                                                    .map((u) => {
-                                                                      const fullName = `${u.first_name || ''} ${u.last_name || ''}`.trim() || u.username || 'User';
-                                                                      const initials = getInitials(fullName);
-                                                                      const isCurrentAssignee = card.assignee && card.assignee.toLowerCase() === fullName.toLowerCase();
-
-                                                                      const colors = [
-                                                                        'bg-red-600 text-white',
-                                                                        'bg-purple-600 text-white',
-                                                                        'bg-amber-600 text-white',
-                                                                        'bg-pink-600 text-white',
-                                                                        'bg-red-600 text-white',
-                                                                        'bg-teal-600 text-white'
-                                                                      ];
-                                                                      const colorClass = colors[Number(u.id || 0) % colors.length];
-
-                                                                      return (
-                                                                        <div
-                                                                          key={u.id || u.username}
-                                                                          onClick={() => handleUpdateCardAssignee(card.key, fullName, card)}
-                                                                          className={`px-3 py-2 hover:bg-blue-50 cursor-pointer flex items-center gap-2.5 transition-colors ${isCurrentAssignee ? 'bg-[#deebff] text-blue-900 ' : 'text-gray-700'
-                                                                            }`}
-                                                                        >
-                                                                          <div className={`w-6 h-6 rounded flex items-center justify-center text-[10px]  shrink-0 ${colorClass}`}>
-                                                                            {initials}
-                                                                          </div>
-                                                                          <div className="flex-1 min-w-0">
-                                                                            <div className="truncate text-xs font-medium text-gray-900">{fullName}</div>
-                                                                            {u.email && <div className="text-[10px] text-gray-500 truncate leading-none mt-0.5">{u.email}</div>}
-                                                                          </div>
-                                                                          {isCurrentAssignee && <Check size={14} className="text-blue-600 shrink-0" />}
-                                                                        </div>
-                                                                      );
-                                                                    })}
-                                                                </div>
+                                                                ))}
                                                               </div>
                                                             </BodyPortal>
                                                           )}
                                                         </div>
+                                                      </div>
+                                                      <div className="flex items-center gap-1.5 shrink-0">
+                                                        {/* Due / Start Date Badge */}
+                                                        {(() => {
+                                                          const value = card.due_date || card.start_date;
+                                                          const text = formatDate(value);
+                                                          const isDue = !!card.due_date;
+                                                          const overdue = isDue && !isDoneStatus(card.status) && isPastDate(value);
+                                                          // Anyone can set or move the date of unfinished work; every move is logged.
+                                                          const canMove = !isDoneStatus(card.status);
+                                                          const dayStr = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+                                                          const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d; };
+                                                          // Next working day (Sunday is off).
+                                                          const nextWorkingDay = () => { const d = addDays(1); if (d.getDay() === 0) d.setDate(d.getDate() + 1); return d; };
+                                                          const nextMonday = () => { const d = new Date(); d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7)); return d; };
+                                                          const current = getIssueDateParts(value);
+                                                          const quick = [
+                                                            ['Today', dayStr(new Date())],
+                                                            ['Next working day', dayStr(nextWorkingDay())],
+                                                            ['Next Monday', dayStr(nextMonday())],
+                                                            ['In one week', dayStr(addDays(7))]
+                                                          ];
+                                                          if (!text && !canMove) return null;
+                                                          return (
+                                                            <div className="relative card-date-dropdown shrink-0">
+                                                              <button
+                                                                type="button"
+                                                                onClick={(e) => canMove ? handleOpenCardDate(e, card.key) : e.stopPropagation()}
+                                                                title={canMove ? `${text ? `${isDue ? 'Due' : 'Starts'} ${text}${overdue ? ' (overdue)' : ''}. ` : ''}Click to reschedule` : `${isDue ? 'Due' : 'Started'} ${text}`}
+                                                                className={`inline-flex items-center gap-1 text-[11px] px-1.5 py-0.5 rounded border transition ${canMove ? 'cursor-pointer hover:ring-1 hover:ring-blue-400' : 'cursor-default'} ${openCardDateDropdown === card.key ? 'ring-1 ring-blue-500' : ''} ${overdue
+                                                                  ? 'bg-red-50 text-red-700 border-red-200 font-medium'
+                                                                  : 'bg-gray-50 text-gray-600 border-gray-200'
+                                                                  }`}
+                                                              >
+                                                                <Calendar size={11} className={overdue ? 'text-red-500' : 'text-gray-500'} />
+                                                                {text || 'Set date'}
+                                                              </button>
+
+                                                              {openCardDateDropdown === card.key && (
+                                                                <BodyPortal>
+                                                                  <div
+                                                                    className="card-date-dropdown bg-white border border-gray-200 rounded shadow-2xl p-3 text-xs text-gray-700 border-t-2 border-t-blue-500"
+                                                                    onClick={(e) => e.stopPropagation()}
+                                                                    onMouseDown={(e) => e.stopPropagation()}
+                                                                    style={{ position: 'fixed', top: `${cardDatePos.top}px`, left: `${cardDatePos.left}px`, width: '250px', zIndex: 99999 }}
+                                                                  >
+                                                                    <div className="font-semibold text-gray-900 mb-0.5">Reschedule {card.key}</div>
+                                                                    <div className="text-[11px] text-gray-500 mb-2">{text ? `Currently ${isDue ? 'due' : 'starting'} ${text}` : 'No date set'}</div>
+                                                                    <div className="grid grid-cols-2 gap-1.5 mb-2">
+                                                                      {quick.map(([label, d]) => (
+                                                                        <button
+                                                                          key={label}
+                                                                          type="button"
+                                                                          disabled={d === current}
+                                                                          onClick={() => handleRescheduleCard(card, d)}
+                                                                          className="px-2 py-1.5 rounded border border-gray-200 hover: hover:border-blue-300 text-left disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                                                                        >
+                                                                          <div className="font-medium text-gray-800">{label}</div>
+                                                                          <div className="text-[10px] text-gray-500">{new Date(`${d}T00:00:00`).toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short' })}</div>
+                                                                        </button>
+                                                                      ))}
+                                                                    </div>
+                                                                    <label className="block text-[11px] text-gray-600 mb-1" htmlFor={`resched-${card.key}`}>Or pick a date</label>
+                                                                    <input
+                                                                      id={`resched-${card.key}`}
+                                                                      type="date"
+                                                                      autoFocus
+                                                                      min={dayStr(new Date())}
+                                                                      defaultValue={current || ''}
+                                                                      onChange={(e) => { if (e.target.value) handleRescheduleCard(card, e.target.value); }}
+                                                                      className="w-full border border-gray-300 rounded px-2 py-1.5 text-sm outline-none focus:border-blue-500"
+                                                                    />
+                                                                    <p className="text-[10px] text-gray-400 mt-2">The change is saved in the ticket's History.</p>
+                                                                  </div>
+                                                                </BodyPortal>
+                                                              )}
+                                                            </div>
+                                                          );
+                                                        })()}
+
+                                                        {col === 'DONE' ? (
+                                                          <CheckCircleIcon className="text-green-500" size={16} />
+                                                        ) : (!card.isSubtask && isTestingStatus(card.status)) ? (
+                                                          <button
+                                                            onClick={(e) => { e.stopPropagation(); setTesterPick({ issueKey: card.key || card.issue_key, title: card.title, assignee: card.assignee, tester: card.tester, moving: false }); }}
+                                                            className={`w-6 h-6 rounded-full flex items-center justify-center text-[9px] border border-white shrink-0 cursor-pointer transition-transform hover:scale-110 ${testerOf(card) ? 'bg-purple-600 text-white shadow-sm' : 'bg-gray-100 text-gray-500 hover:bg-gray-200'}`}
+                                                            title={testerOf(card) ? `Tester: ${card.tester} · developer: ${card.assignee || 'Unassigned'} (Click to change the tester)` : 'No tester yet (Click to pick one)'}
+                                                          >
+                                                            {testerOf(card) ? getInitials(card.tester) : <FlaskConical size={12} className="text-gray-500" />}
+                                                          </button>
+                                                        ) : (
+                                                          <div className="relative card-assignee-dropdown">
+                                                            <button
+                                                              onClick={(e) => handleOpenCardAssignee(e, card.key)}
+                                                              className={`w-6 h-6 rounded-full flex items-center justify-center text-[9px]  border border-white shrink-0 cursor-pointer transition-transform hover:scale-110 ${card.assignee === 'Unassigned' || !card.assignee
+                                                                ? 'bg-gray-100 text-gray-500 hover:bg-gray-200'
+                                                                : 'bg-red-600 text-white shadow-sm'
+                                                                }`}
+                                                              title={`Assignee: ${card.assignee || 'Unassigned'} (Click to change)`}
+                                                            >
+                                                              {card.assignee === 'Unassigned' || !card.assignee ? (
+                                                                <User size={12} className="text-gray-500" />
+                                                              ) : (
+                                                                getInitials(card.assignee)
+                                                              )}
+                                                            </button>
+
+                                                            {/* JIRA CARD ASSIGNEE POPUP MENU (Right Side Floating) */}
+                                                            {openCardAssigneeDropdown === card.key && (
+                                                              <BodyPortal>
+                                                                <div
+                                                                  onClick={(e) => e.stopPropagation()}
+                                                                  onMouseDown={(e) => e.stopPropagation()}
+                                                                  onPointerDown={(e) => e.stopPropagation()}
+                                                                  style={{
+                                                                    position: 'fixed',
+                                                                    top: `${cardAssigneePos.top}px`,
+                                                                    left: `${cardAssigneePos.left}px`,
+                                                                    width: '260px',
+                                                                    zIndex: 99999
+                                                                  }}
+                                                                  className="card-assignee-dropdown bg-white border border-gray-200 rounded shadow-2xl py-1.5 text-xs text-gray-700 font-sans border-t-2 border-t-blue-500"
+                                                                >
+                                                                  {/* Jira Top Active / Search Input Box */}
+                                                                  <div className="p-2 border-b border-gray-100 bg-white">
+                                                                    <div className="relative">
+                                                                      <input
+                                                                        type="text"
+                                                                        autoFocus
+                                                                        value={assigneeSearchQuery}
+                                                                        onChange={(e) => setAssigneeSearchQuery(e.target.value)}
+                                                                        placeholder="Search users..."
+                                                                        className="w-full px-3 py-1.5 text-xs border-2 border-blue-500 rounded focus:outline-none bg-white text-gray-900 font-medium placeholder:text-gray-400"
+                                                                      />
+                                                                    </div>
+                                                                    {card.assignee && card.assignee !== 'Unassigned' && (
+                                                                      <div className="mt-1.5 px-0.5 flex items-center justify-between text-[11px] text-gray-500">
+                                                                        <span className="truncate">Current: <strong className="text-gray-800 ">{card.assignee}</strong></span>
+                                                                        <button
+                                                                          type="button"
+                                                                          onClick={() => handleUpdateCardAssignee(card.key, 'Unassigned', card)}
+                                                                          className="text-red-600 hover:text-red-700 hover:underline  ml-2 shrink-0 cursor-pointer"
+                                                                        >
+                                                                          Clear / Unassign
+                                                                        </button>
+                                                                      </div>
+                                                                    )}
+                                                                  </div>
+
+                                                                  <div className="max-h-60 overflow-y-auto py-1 custom-scrollbar">
+                                                                    {/* Unassigned Option */}
+                                                                    {(!assigneeSearchQuery.trim() || 'unassigned'.includes(assigneeSearchQuery.toLowerCase().trim())) && (
+                                                                      <div
+                                                                        onClick={() => handleUpdateCardAssignee(card.key, 'Unassigned', card)}
+                                                                        className={`px-3 py-2 hover: cursor-pointer flex items-center gap-2.5 transition-colors ${card.assignee === 'Unassigned' || !card.assignee ? 'bg-[#deebff]  text-blue-900' : 'text-gray-700'
+                                                                          }`}
+                                                                      >
+                                                                        <div className="w-6 h-6 rounded bg-gray-200 flex items-center justify-center text-gray-500 shrink-0">
+                                                                          <User size={13} className="text-gray-600" />
+                                                                        </div>
+                                                                        <span className="text-xs font-medium">Unassigned</span>
+                                                                        {(card.assignee === 'Unassigned' || !card.assignee) && <Check size={14} className="text-blue-600 ml-auto shrink-0" />}
+                                                                      </div>
+                                                                    )}
+
+                                                                    {/* Automatic Option */}
+                                                                    <div
+                                                                      onClick={() => {
+                                                                        const myName = user ? (`${user.first_name || ''} ${user.last_name || ''}`.trim() || user.username) : 'Unassigned';
+                                                                        handleUpdateCardAssignee(card.key, myName, card);
+                                                                      }}
+                                                                      className="px-3 py-2 hover: cursor-pointer flex items-center gap-2.5 text-gray-700 font-medium border-b border-gray-100 transition-colors"
+                                                                    >
+                                                                      <div className="w-6 h-6 rounded bg-gray-200 flex items-center justify-center text-gray-500 shrink-0">
+                                                                        <User size={13} className="text-gray-600" />
+                                                                      </div>
+                                                                      <span className="text-xs font-medium">Automatic</span>
+                                                                    </div>
+
+                                                                    {/* Logged in User (Assign to me) Option */}
+                                                                    {user && (
+                                                                      <div
+                                                                        onClick={() => {
+                                                                          const myName = `${user.first_name || ''} ${user.last_name || ''}`.trim() || user.username;
+                                                                          handleUpdateCardAssignee(card.key, myName, card);
+                                                                        }}
+                                                                        className={`px-3 py-2 hover: cursor-pointer flex items-center gap-2.5 transition-colors ${card.assignee && (card.assignee.toLowerCase().includes((user.first_name || '').toLowerCase()) || card.assignee.toLowerCase() === user.username.toLowerCase())
+                                                                          ? 'bg-[#deebff]  text-blue-900'
+                                                                          : 'text-gray-700'
+                                                                          }`}
+                                                                      >
+                                                                        <div className="w-6 h-6 rounded bg-emerald-600 text-white flex items-center justify-center text-[10px]  shrink-0">
+                                                                          {getInitials(user.first_name || user.username)}
+                                                                        </div>
+                                                                        <div className="flex-1 min-w-0">
+                                                                          <div className="truncate text-xs font-medium text-gray-900">
+                                                                            {`${user.first_name || ''} ${user.last_name || ''}`.trim() || user.username} <span className="text-[10px] text-gray-500 font-normal">(assign to me)</span>
+                                                                          </div>
+                                                                          {user.email && <div className="text-[10px] text-gray-500 truncate leading-none mt-0.5">{user.email}</div>}
+                                                                        </div>
+                                                                      </div>
+                                                                    )}
+
+                                                                    {/* Team Users List */}
+                                                                    {itUsersList
+                                                                      .filter(u => {
+                                                                        if (user && (u.id === user.id || u.username === user.username)) return false;
+                                                                        const name = `${u.first_name || ''} ${u.last_name || ''}`.trim() || u.username || '';
+                                                                        return name.toLowerCase().includes(assigneeSearchQuery.toLowerCase()) || (u.email && u.email.toLowerCase().includes(assigneeSearchQuery.toLowerCase()));
+                                                                      })
+                                                                      .map((u) => {
+                                                                        const fullName = `${u.first_name || ''} ${u.last_name || ''}`.trim() || u.username || 'User';
+                                                                        const initials = getInitials(fullName);
+                                                                        const isCurrentAssignee = card.assignee && card.assignee.toLowerCase() === fullName.toLowerCase();
+
+                                                                        const colors = [
+                                                                          'bg-red-600 text-white',
+                                                                          'bg-purple-600 text-white',
+                                                                          'bg-amber-600 text-white',
+                                                                          'bg-pink-600 text-white',
+                                                                          'bg-red-600 text-white',
+                                                                          'bg-teal-600 text-white'
+                                                                        ];
+                                                                        const colorClass = colors[Number(u.id || 0) % colors.length];
+
+                                                                        return (
+                                                                          <div
+                                                                            key={u.id || u.username}
+                                                                            onClick={() => handleUpdateCardAssignee(card.key, fullName, card)}
+                                                                            className={`px-3 py-2 hover: cursor-pointer flex items-center gap-2.5 transition-colors ${isCurrentAssignee ? 'bg-[#deebff] text-blue-900 ' : 'text-gray-700'
+                                                                              }`}
+                                                                          >
+                                                                            <div className={`w-6 h-6 rounded flex items-center justify-center text-[10px]  shrink-0 ${colorClass}`}>
+                                                                              {initials}
+                                                                            </div>
+                                                                            <div className="flex-1 min-w-0">
+                                                                              <div className="truncate text-xs font-medium text-gray-900">{fullName}</div>
+                                                                              {u.email && <div className="text-[10px] text-gray-500 truncate leading-none mt-0.5">{u.email}</div>}
+                                                                            </div>
+                                                                            {isCurrentAssignee && <Check size={14} className="text-blue-600 shrink-0" />}
+                                                                          </div>
+                                                                        );
+                                                                      })}
+                                                                  </div>
+                                                                </div>
+                                                              </BodyPortal>
+                                                            )}
+                                                          </div>
+                                                        )}
+                                                      </div>
+                                                    </div>
+                                                  </div>
+                                                )}
+                                              </Draggable>
+                                            ))}
+                                            {provided.placeholder}
+                                            {(boardData[col] || []).length > limitFor(col) && (
+                                              <button
+                                                type="button"
+                                                onClick={() => setColumnLimits(prev => ({ ...prev, [col]: limitFor(col) + CARD_PAGE }))}
+                                                className="w-full py-2 text-xs font-medium text-gray-600 bg-white/70 border border-dashed border-gray-300 rounded hover:bg-white hover:text-gray-900 cursor-pointer"
+                                              >
+                                                Show more ({(boardData[col] || []).length - limitFor(col)} hidden)
+                                              </button>
+                                            )}
+                                          </div>
+                                        )}
+                                      </Droppable>
+
+                                      {activeCreateColumn === col ? (
+                                        <div className="mt-2 p-3 bg-white border border-blue-500 rounded shadow-md flex flex-col gap-2.5 font-sans text-xs inline-create-box">
+                                          {/* Text Area */}
+                                          <textarea
+                                            autoFocus
+                                            placeholder="What needs to be done?"
+                                            value={newIssueTitle}
+                                            onChange={(e) => setNewIssueTitle(e.target.value)}
+                                            className="w-full text-xs text-gray-800 placeholder-gray-400 focus:outline-none resize-none h-14"
+                                            onKeyDown={(e) => {
+                                              if (e.key === 'Enter' && !e.shiftKey) {
+                                                e.preventDefault();
+                                                handleCreateInlineIssue(col);
+                                              } else if (e.key === 'Escape') {
+                                                setActiveCreateColumn(null);
+                                                setOpenInlineDropdown(null);
+                                              }
+                                            }}
+                                          />
+
+                                          {/* Sprint, project and labels: what the ticket belongs to */}
+                                          <div className="flex items-center gap-1 flex-wrap">
+                                            {activeSprints.length > 0 && (
+                                              <div className="relative inline-dropdown">
+                                                <button
+                                                  type="button"
+                                                  onClick={() => setOpenInlineDropdown(openInlineDropdown === 'sprint' ? null : 'sprint')}
+                                                  className={`px-1.5 py-1 rounded border flex items-center gap-1 transition ${newIssueSprintId ? 'border-blue-200  text-blue-800' : 'border-amber-200 bg-amber-50 text-amber-800'}`}
+                                                  title="Sprint"
+                                                >
+                                                  <Zap size={12} className="shrink-0" />
+                                                  <span className="text-[11px] font-medium max-w-[90px] truncate">
+                                                    {activeSprints.find(sp => Number(sp.id) === Number(newIssueSprintId))?.name || 'Backlog'}
+                                                  </span>
+                                                  <ChevronDown size={10} />
+                                                </button>
+                                                {openInlineDropdown === 'sprint' && (
+                                                  <div className="absolute left-0 bottom-full mb-2 w-60 bg-white border border-gray-200 rounded shadow-xl py-1 z-50 text-xs">
+                                                    <div className="px-2.5 py-1 text-[10px] text-gray-400 uppercase tracking-wider">Running sprint</div>
+                                                    <div className="max-h-48 overflow-y-auto">
+                                                      {activeSprints.map(sp => (
+                                                        <div
+                                                          key={sp.id}
+                                                          onClick={() => { chooseInlineSprint(sp.id); setOpenInlineDropdown(null); }}
+                                                          className={`px-2.5 py-1.5 hover: cursor-pointer flex items-center gap-2 ${Number(newIssueSprintId) === Number(sp.id) ? 'bg-[#deebff] text-blue-900' : 'text-gray-700'}`}
+                                                        >
+                                                          <Zap size={12} className="text-blue-500 shrink-0" />
+                                                          <div className="min-w-0 flex-1">
+                                                            <div className="truncate font-medium">{sp.name}</div>
+                                                            {sp.project_name && <div className="truncate text-[10px] text-gray-500">{sp.project_name}</div>}
+                                                          </div>
+                                                          {Number(newIssueSprintId) === Number(sp.id) && <Check size={12} className="text-blue-600 shrink-0" />}
+                                                        </div>
+                                                      ))}
+                                                      <div
+                                                        onClick={() => { setNewIssueSprintId(''); setOpenInlineDropdown(null); }}
+                                                        className={`px-2.5 py-1.5 hover: cursor-pointer flex items-center gap-2 border-t border-gray-100 ${!newIssueSprintId ? 'bg-[#deebff] text-blue-900' : 'text-gray-700'}`}
+                                                      >
+                                                        <div className="min-w-0 flex-1">
+                                                          <div className="font-medium">Backlog</div>
+                                                          <div className="text-[10px] text-gray-500">Not shown on the board until it is added to a sprint</div>
+                                                        </div>
+                                                        {!newIssueSprintId && <Check size={12} className="text-blue-600 shrink-0" />}
+                                                      </div>
+                                                    </div>
+                                                  </div>
+                                                )}
+                                              </div>
+                                            )}
+
+                                            {projectsList.length > 0 && (
+                                              <div className="relative inline-dropdown">
+                                                <button
+                                                  type="button"
+                                                  onClick={() => { setInlineProjectSearch(''); setOpenInlineDropdown(openInlineDropdown === 'project' ? null : 'project'); }}
+                                                  className="px-1.5 py-1 rounded border border-gray-200 hover:bg-gray-50 text-gray-700 flex items-center gap-1 transition"
+                                                  title="Project"
+                                                >
+                                                  <Folder size={12} className="text-amber-500 shrink-0" />
+                                                  <span className="text-[11px] font-medium max-w-[90px] truncate">
+                                                    {projectsList.find(p => Number(p.id) === Number(newIssueProjectId))?.name || 'No project'}
+                                                  </span>
+                                                  <ChevronDown size={10} />
+                                                </button>
+                                                {openInlineDropdown === 'project' && (
+                                                  <div className="absolute left-0 bottom-full mb-2 w-60 bg-white border border-gray-200 rounded shadow-xl py-1 z-50 text-xs">
+                                                    <div className="px-2.5 py-1 text-[10px] text-gray-400 uppercase tracking-wider">Assign to project</div>
+                                                    <div className="px-2 pb-1.5">
+                                                      <div className="relative">
+                                                        <Search size={12} className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400" />
+                                                        <input
+                                                          autoFocus
+                                                          value={inlineProjectSearch}
+                                                          onChange={e => setInlineProjectSearch(e.target.value)}
+                                                          onKeyDown={e => { if (e.key === 'Escape') setOpenInlineDropdown(null); }}
+                                                          placeholder="Search projects"
+                                                          className="w-full h-7 pl-7 pr-2 text-xs border border-gray-300 rounded outline-none focus:border-blue-500"
+                                                        />
+                                                      </div>
+                                                    </div>
+                                                    <div className="max-h-48 overflow-y-auto">
+                                                      {!inlineProjectSearch.trim() && (
+                                                        <div
+                                                          onClick={() => { chooseInlineProject(''); setOpenInlineDropdown(null); }}
+                                                          className={`px-2.5 py-1.5 hover: cursor-pointer flex items-center gap-2 ${!newIssueProjectId ? 'bg-[#deebff] text-blue-900' : 'text-gray-500'}`}
+                                                        >
+                                                          <Folder size={12} className="text-gray-300 shrink-0" />
+                                                          <span className="truncate">No project</span>
+                                                        </div>
+                                                      )}
+                                                      {projectsList
+                                                        .filter(p => !inlineProjectSearch.trim() || String(p.name || '').toLowerCase().includes(inlineProjectSearch.trim().toLowerCase()))
+                                                        .map(proj => (
+                                                          <div
+                                                            key={proj.id}
+                                                            onClick={() => { chooseInlineProject(proj.id); setOpenInlineDropdown(null); }}
+                                                            className={`px-2.5 py-1.5 hover: cursor-pointer flex items-center gap-2 ${Number(newIssueProjectId) === Number(proj.id) ? 'bg-[#deebff] text-blue-900' : 'text-gray-700'}`}
+                                                          >
+                                                            <Folder size={12} className="text-amber-500 shrink-0" />
+                                                            <span className="truncate flex-1">{proj.name}</span>
+                                                            {Number(newIssueProjectId) === Number(proj.id) && <Check size={12} className="text-blue-600 shrink-0" />}
+                                                          </div>
+                                                        ))}
+                                                      {inlineProjectSearch.trim() && !projectsList.some(p => String(p.name || '').toLowerCase().includes(inlineProjectSearch.trim().toLowerCase())) && (
+                                                        <div className="px-2.5 py-2 text-gray-400">No project matches.</div>
                                                       )}
                                                     </div>
                                                   </div>
-                                                </div>
-                                              )}
-                                            </Draggable>
-                                          ))}
-                                          {provided.placeholder}
-                                          {(boardData[col] || []).length > limitFor(col) && (
-                                            <button
-                                              type="button"
-                                              onClick={() => setColumnLimits(prev => ({ ...prev, [col]: limitFor(col) + CARD_PAGE }))}
-                                              className="w-full py-2 text-xs font-medium text-gray-600 bg-white/70 border border-dashed border-gray-300 rounded hover:bg-white hover:text-gray-900 cursor-pointer"
-                                            >
-                                              Show more ({(boardData[col] || []).length - limitFor(col)} hidden)
-                                            </button>
-                                          )}
-                                        </div>
-                                      )}
-                                    </Droppable>
+                                                )}
+                                              </div>
+                                            )}
 
-                                    {activeCreateColumn === col ? (
-                                      <div className="mt-2 p-3 bg-white border border-blue-500 rounded shadow-md flex flex-col gap-2.5 font-sans text-xs inline-create-box">
-                                        {/* Text Area */}
-                                        <textarea
-                                          autoFocus
-                                          placeholder="What needs to be done?"
-                                          value={newIssueTitle}
-                                          onChange={(e) => setNewIssueTitle(e.target.value)}
-                                          className="w-full text-xs text-gray-800 placeholder-gray-400 focus:outline-none resize-none h-14"
-                                          onKeyDown={(e) => {
-                                            if (e.key === 'Enter' && !e.shiftKey) {
-                                              e.preventDefault();
-                                              handleCreateInlineIssue(col);
-                                            } else if (e.key === 'Escape') {
-                                              setActiveCreateColumn(null);
-                                              setOpenInlineDropdown(null);
-                                            }
-                                          }}
-                                        />
-
-                                        {/* Sprint, project and labels: what the ticket belongs to */}
-                                        <div className="flex items-center gap-1 flex-wrap">
-                                          {activeSprints.length > 0 && (
                                             <div className="relative inline-dropdown">
                                               <button
                                                 type="button"
-                                                onClick={() => setOpenInlineDropdown(openInlineDropdown === 'sprint' ? null : 'sprint')}
-                                                className={`px-1.5 py-1 rounded border flex items-center gap-1 transition ${newIssueSprintId ? 'border-blue-200 bg-blue-50 text-blue-800' : 'border-amber-200 bg-amber-50 text-amber-800'}`}
-                                                title="Sprint"
-                                              >
-                                                <Zap size={12} className="shrink-0" />
-                                                <span className="text-[11px] font-medium max-w-[90px] truncate">
-                                                  {activeSprints.find(sp => Number(sp.id) === Number(newIssueSprintId))?.name || 'Backlog'}
-                                                </span>
-                                                <ChevronDown size={10} />
-                                              </button>
-                                              {openInlineDropdown === 'sprint' && (
-                                                <div className="absolute left-0 bottom-full mb-2 w-60 bg-white border border-gray-200 rounded shadow-xl py-1 z-50 text-xs">
-                                                  <div className="px-2.5 py-1 text-[10px] text-gray-400 uppercase tracking-wider">Running sprint</div>
-                                                  <div className="max-h-48 overflow-y-auto">
-                                                    {activeSprints.map(sp => (
-                                                      <div
-                                                        key={sp.id}
-                                                        onClick={() => { chooseInlineSprint(sp.id); setOpenInlineDropdown(null); }}
-                                                        className={`px-2.5 py-1.5 hover:bg-blue-50 cursor-pointer flex items-center gap-2 ${Number(newIssueSprintId) === Number(sp.id) ? 'bg-[#deebff] text-blue-900' : 'text-gray-700'}`}
-                                                      >
-                                                        <Zap size={12} className="text-blue-500 shrink-0" />
-                                                        <div className="min-w-0 flex-1">
-                                                          <div className="truncate font-medium">{sp.name}</div>
-                                                          {sp.project_name && <div className="truncate text-[10px] text-gray-500">{sp.project_name}</div>}
-                                                        </div>
-                                                        {Number(newIssueSprintId) === Number(sp.id) && <Check size={12} className="text-blue-600 shrink-0" />}
-                                                      </div>
-                                                    ))}
-                                                    <div
-                                                      onClick={() => { setNewIssueSprintId(''); setOpenInlineDropdown(null); }}
-                                                      className={`px-2.5 py-1.5 hover:bg-blue-50 cursor-pointer flex items-center gap-2 border-t border-gray-100 ${!newIssueSprintId ? 'bg-[#deebff] text-blue-900' : 'text-gray-700'}`}
-                                                    >
-                                                      <div className="min-w-0 flex-1">
-                                                        <div className="font-medium">Backlog</div>
-                                                        <div className="text-[10px] text-gray-500">Not shown on the board until it is added to a sprint</div>
-                                                      </div>
-                                                      {!newIssueSprintId && <Check size={12} className="text-blue-600 shrink-0" />}
-                                                    </div>
-                                                  </div>
-                                                </div>
-                                              )}
-                                            </div>
-                                          )}
-
-                                          {projectsList.length > 0 && (
-                                            <div className="relative inline-dropdown">
-                                              <button
-                                                type="button"
-                                                onClick={() => { setInlineProjectSearch(''); setOpenInlineDropdown(openInlineDropdown === 'project' ? null : 'project'); }}
+                                                onClick={() => { setInlineLabelSearch(''); setOpenInlineDropdown(openInlineDropdown === 'labels' ? null : 'labels'); }}
                                                 className="px-1.5 py-1 rounded border border-gray-200 hover:bg-gray-50 text-gray-700 flex items-center gap-1 transition"
-                                                title="Project"
+                                                title="Labels"
                                               >
-                                                <Folder size={12} className="text-amber-500 shrink-0" />
-                                                <span className="text-[11px] font-medium max-w-[90px] truncate">
-                                                  {projectsList.find(p => Number(p.id) === Number(newIssueProjectId))?.name || 'No project'}
+                                                <Tag size={12} className="text-gray-500 shrink-0" />
+                                                <span className="text-[11px] font-medium">
+                                                  {newIssueLabels.length === 0 ? 'Label' : `${newIssueLabels.length} label${newIssueLabels.length > 1 ? 's' : ''}`}
                                                 </span>
                                                 <ChevronDown size={10} />
                                               </button>
-                                              {openInlineDropdown === 'project' && (
-                                                <div className="absolute left-0 bottom-full mb-2 w-60 bg-white border border-gray-200 rounded shadow-xl py-1 z-50 text-xs">
-                                                  <div className="px-2.5 py-1 text-[10px] text-gray-400 uppercase tracking-wider">Assign to project</div>
-                                                  <div className="px-2 pb-1.5">
-                                                    <div className="relative">
-                                                      <Search size={12} className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400" />
-                                                      <input
-                                                        autoFocus
-                                                        value={inlineProjectSearch}
-                                                        onChange={e => setInlineProjectSearch(e.target.value)}
-                                                        onKeyDown={e => { if (e.key === 'Escape') setOpenInlineDropdown(null); }}
-                                                        placeholder="Search projects"
-                                                        className="w-full h-7 pl-7 pr-2 text-xs border border-gray-300 rounded outline-none focus:border-blue-500"
-                                                      />
-                                                    </div>
-                                                  </div>
-                                                  <div className="max-h-48 overflow-y-auto">
-                                                    {!inlineProjectSearch.trim() && (
-                                                      <div
-                                                        onClick={() => { chooseInlineProject(''); setOpenInlineDropdown(null); }}
-                                                        className={`px-2.5 py-1.5 hover:bg-blue-50 cursor-pointer flex items-center gap-2 ${!newIssueProjectId ? 'bg-[#deebff] text-blue-900' : 'text-gray-500'}`}
-                                                      >
-                                                        <Folder size={12} className="text-gray-300 shrink-0" />
-                                                        <span className="truncate">No project</span>
+                                              {openInlineDropdown === 'labels' && (() => {
+                                                const q = inlineLabelSearch.trim();
+                                                const options = [...new Set([...Object.keys(LABEL_STYLES), ...labelOptions])]
+                                                  .filter(l => !q || l.toLowerCase().includes(q.toLowerCase()));
+                                                const toggle = (l) => setNewIssueLabels(prev => prev.includes(l) ? prev.filter(x => x !== l) : [...prev, l]);
+                                                const canAdd = q && !options.some(l => l.toLowerCase() === q.toLowerCase());
+                                                return (
+                                                  <div className="absolute right-0 bottom-full mb-2 w-56 bg-white border border-gray-200 rounded shadow-xl py-1 z-50 text-xs">
+                                                    <div className="px-2.5 py-1 text-[10px] text-gray-400 uppercase tracking-wider">Labels</div>
+                                                    <div className="px-2 pb-1.5">
+                                                      <div className="relative">
+                                                        <Search size={12} className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400" />
+                                                        <input
+                                                          autoFocus
+                                                          value={inlineLabelSearch}
+                                                          onChange={e => setInlineLabelSearch(e.target.value)}
+                                                          onKeyDown={e => {
+                                                            if (e.key === 'Enter' && canAdd) { e.preventDefault(); toggle(q); setInlineLabelSearch(''); }
+                                                            if (e.key === 'Escape') setOpenInlineDropdown(null);
+                                                          }}
+                                                          placeholder="Search or add a label"
+                                                          className="w-full h-7 pl-7 pr-2 text-xs border border-gray-300 rounded outline-none focus:border-blue-500"
+                                                        />
                                                       </div>
-                                                    )}
-                                                    {projectsList
-                                                      .filter(p => !inlineProjectSearch.trim() || String(p.name || '').toLowerCase().includes(inlineProjectSearch.trim().toLowerCase()))
-                                                      .map(proj => (
+                                                    </div>
+                                                    <div className="max-h-48 overflow-y-auto">
+                                                      {options.map(l => (
                                                         <div
-                                                          key={proj.id}
-                                                          onClick={() => { chooseInlineProject(proj.id); setOpenInlineDropdown(null); }}
-                                                          className={`px-2.5 py-1.5 hover:bg-blue-50 cursor-pointer flex items-center gap-2 ${Number(newIssueProjectId) === Number(proj.id) ? 'bg-[#deebff] text-blue-900' : 'text-gray-700'}`}
+                                                          key={l}
+                                                          onClick={() => toggle(l)}
+                                                          className="px-2.5 py-1.5 hover: cursor-pointer flex items-center gap-2"
                                                         >
-                                                          <Folder size={12} className="text-amber-500 shrink-0" />
-                                                          <span className="truncate flex-1">{proj.name}</span>
-                                                          {Number(newIssueProjectId) === Number(proj.id) && <Check size={12} className="text-blue-600 shrink-0" />}
+                                                          <span className={`w-3.5 h-3.5 rounded border flex items-center justify-center shrink-0 ${newIssueLabels.includes(l) ? 'bg-red-600 border-blue-600' : 'border-gray-300'}`}>
+                                                            {newIssueLabels.includes(l) && <Check size={10} className="text-white" />}
+                                                          </span>
+                                                          <span className={`text-[10px] uppercase tracking-wide  truncate ${getLabelStyle(l).chip}`}>{l}</span>
                                                         </div>
                                                       ))}
-                                                    {inlineProjectSearch.trim() && !projectsList.some(p => String(p.name || '').toLowerCase().includes(inlineProjectSearch.trim().toLowerCase())) && (
-                                                      <div className="px-2.5 py-2 text-gray-400">No project matches.</div>
-                                                    )}
+                                                      {canAdd && (
+                                                        <div
+                                                          onClick={() => { toggle(q); setInlineLabelSearch(''); }}
+                                                          className="px-2.5 py-1.5 hover: cursor-pointer flex items-center gap-2 text-blue-700 border-t border-gray-100"
+                                                        >
+                                                          <Plus size={12} className="shrink-0" />
+                                                          <span className="truncate">Add “{q}”</span>
+                                                        </div>
+                                                      )}
+                                                    </div>
                                                   </div>
-                                                </div>
-                                              )}
+                                                );
+                                              })()}
+                                            </div>
+                                          </div>
+
+                                          {newIssueLabels.length > 0 && (
+                                            <div className="flex items-center gap-1 flex-wrap -mt-1">
+                                              {newIssueLabels.map(l => (
+                                                <span key={l} className={`text-[10px] uppercase tracking-wide pl-1.5 pr-1 py-0.5 rounded ring-1 ring-inset flex items-center gap-1 ${getLabelStyle(l).chip}`}>
+                                                  {l}
+                                                  <button type="button" onClick={() => setNewIssueLabels(prev => prev.filter(x => x !== l))} className="opacity-60 hover:opacity-100" aria-label={`Remove ${l}`}>
+                                                    <X size={10} />
+                                                  </button>
+                                                </span>
+                                              ))}
                                             </div>
                                           )}
 
-                                          <div className="relative inline-dropdown">
-                                            <button
-                                              type="button"
-                                              onClick={() => { setInlineLabelSearch(''); setOpenInlineDropdown(openInlineDropdown === 'labels' ? null : 'labels'); }}
-                                              className="px-1.5 py-1 rounded border border-gray-200 hover:bg-gray-50 text-gray-700 flex items-center gap-1 transition"
-                                              title="Labels"
-                                            >
-                                              <Tag size={12} className="text-gray-500 shrink-0" />
-                                              <span className="text-[11px] font-medium">
-                                                {newIssueLabels.length === 0 ? 'Label' : `${newIssueLabels.length} label${newIssueLabels.length > 1 ? 's' : ''}`}
-                                              </span>
-                                              <ChevronDown size={10} />
-                                            </button>
-                                            {openInlineDropdown === 'labels' && (() => {
-                                              const q = inlineLabelSearch.trim();
-                                              const options = [...new Set([...Object.keys(LABEL_STYLES), ...labelOptions])]
-                                                .filter(l => !q || l.toLowerCase().includes(q.toLowerCase()));
-                                              const toggle = (l) => setNewIssueLabels(prev => prev.includes(l) ? prev.filter(x => x !== l) : [...prev, l]);
-                                              const canAdd = q && !options.some(l => l.toLowerCase() === q.toLowerCase());
-                                              return (
-                                                <div className="absolute right-0 bottom-full mb-2 w-56 bg-white border border-gray-200 rounded shadow-xl py-1 z-50 text-xs">
-                                                  <div className="px-2.5 py-1 text-[10px] text-gray-400 uppercase tracking-wider">Labels</div>
-                                                  <div className="px-2 pb-1.5">
-                                                    <div className="relative">
-                                                      <Search size={12} className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400" />
-                                                      <input
-                                                        autoFocus
-                                                        value={inlineLabelSearch}
-                                                        onChange={e => setInlineLabelSearch(e.target.value)}
-                                                        onKeyDown={e => {
-                                                          if (e.key === 'Enter' && canAdd) { e.preventDefault(); toggle(q); setInlineLabelSearch(''); }
-                                                          if (e.key === 'Escape') setOpenInlineDropdown(null);
-                                                        }}
-                                                        placeholder="Search or add a label"
-                                                        className="w-full h-7 pl-7 pr-2 text-xs border border-gray-300 rounded outline-none focus:border-blue-500"
-                                                      />
+                                          {/* Bottom Row Controls */}
+                                          <div className="flex items-center justify-between mt-1 relative">
+                                            <div className="flex items-center gap-1.5 flex-wrap">
+                                              {/* Work Type selector dropdown */}
+                                              <div className="relative inline-dropdown">
+                                                <button
+                                                  type="button"
+                                                  onClick={() => setOpenInlineDropdown(openInlineDropdown === 'type' ? null : 'type')}
+                                                  className="flex items-center gap-1 px-1.5 py-1 hover:bg-gray-100 rounded text-gray-600 hover:text-gray-900 transition"
+                                                  title={`Type: ${newIssueType}`}
+                                                >
+                                                  {TYPE_ICONS[newIssueType] || <CheckSquare size={14} className="text-blue-500 fill-blue-100" />}
+                                                  <ChevronDown size={10} />
+                                                </button>
+                                                {openInlineDropdown === 'type' && (
+                                                  <div className="absolute left-0 bottom-full mb-1.5 w-40 bg-white border border-gray-200 rounded shadow-xl py-1 z-50 text-xs text-gray-800 animate-in fade-in zoom-in-95 duration-100">
+                                                    <div className="px-2.5 py-1 text-[10px]  text-gray-400 uppercase tracking-wider">
+                                                      Work Type
                                                     </div>
-                                                  </div>
-                                                  <div className="max-h-48 overflow-y-auto">
-                                                    {options.map(l => (
+                                                    {deptIssueTypes.map(type => (
                                                       <div
-                                                        key={l}
-                                                        onClick={() => toggle(l)}
-                                                        className="px-2.5 py-1.5 hover:bg-blue-50 cursor-pointer flex items-center gap-2"
+                                                        key={type}
+                                                        onClick={() => {
+                                                          setNewIssueType(type);
+                                                          setOpenInlineDropdown(null);
+                                                        }}
+                                                        className={`px-2.5 py-1.5 hover: flex items-center gap-2 cursor-pointer font-medium ${newIssueType === type ? 'bg-[#deebff] text-blue-900 ' : 'text-gray-700'
+                                                          }`}
                                                       >
-                                                        <span className={`w-3.5 h-3.5 rounded border flex items-center justify-center shrink-0 ${newIssueLabels.includes(l) ? 'bg-red-600 border-blue-600' : 'border-gray-300'}`}>
-                                                          {newIssueLabels.includes(l) && <Check size={10} className="text-white" />}
-                                                        </span>
-                                                        <span className={`text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded ring-1 ring-inset truncate ${getLabelStyle(l).chip}`}>{l}</span>
+                                                        {TYPE_ICONS_SM[type] || <CheckSquare size={12} className="text-blue-500 fill-blue-100" />}
+                                                        <span>{type}</span>
+                                                        {newIssueType === type && <Check size={12} className="text-blue-600 ml-auto" />}
                                                       </div>
                                                     ))}
-                                                    {canAdd && (
-                                                      <div
-                                                        onClick={() => { toggle(q); setInlineLabelSearch(''); }}
-                                                        className="px-2.5 py-1.5 hover:bg-blue-50 cursor-pointer flex items-center gap-2 text-blue-700 border-t border-gray-100"
-                                                      >
-                                                        <Plus size={12} className="shrink-0" />
-                                                        <span className="truncate">Add “{q}”</span>
-                                                      </div>
-                                                    )}
                                                   </div>
-                                                </div>
-                                              );
-                                            })()}
-                                          </div>
-                                        </div>
+                                                )}
+                                              </div>
 
-                                        {newIssueLabels.length > 0 && (
-                                          <div className="flex items-center gap-1 flex-wrap -mt-1">
-                                            {newIssueLabels.map(l => (
-                                              <span key={l} className={`text-[10px] uppercase tracking-wide pl-1.5 pr-1 py-0.5 rounded ring-1 ring-inset flex items-center gap-1 ${getLabelStyle(l).chip}`}>
-                                                {l}
-                                                <button type="button" onClick={() => setNewIssueLabels(prev => prev.filter(x => x !== l))} className="opacity-60 hover:opacity-100" aria-label={`Remove ${l}`}>
-                                                  <X size={10} />
+                                              {/* Due date picker popover */}
+                                              <div className="relative inline-dropdown">
+                                                <button
+                                                  type="button"
+                                                  onClick={() => setOpenInlineDropdown(openInlineDropdown === 'date' ? null : 'date')}
+                                                  className={`px-1.5 py-1 rounded flex items-center gap-1 transition ${newIssueDueDate
+                                                    ? ' text-blue-600 font-medium'
+                                                    : 'text-gray-500 hover:bg-gray-100 hover:text-gray-700'
+                                                    }`}
+                                                  title={newIssueDueDate ? `Due: ${newIssueDueDate}` : "Set due date"}
+                                                >
+                                                  <Calendar size={13} />
+                                                  {newIssueDueDate ? (
+                                                    <span className="text-[11px] ">
+                                                      {(() => {
+                                                        const parts = newIssueDueDate.split('-');
+                                                        if (parts.length === 3) {
+                                                          const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                                                          return `${parts[2]} ${months[parseInt(parts[1], 10) - 1] || parts[1]}`;
+                                                        }
+                                                        return newIssueDueDate;
+                                                      })()}
+                                                    </span>
+                                                  ) : null}
                                                 </button>
-                                              </span>
-                                            ))}
-                                          </div>
-                                        )}
+                                                {openInlineDropdown === 'date' && (
+                                                  <div className="absolute left-0 bottom-full mb-2 w-64 bg-white border border-gray-200 rounded shadow-2xl p-3 z-50 text-gray-800 animate-in fade-in zoom-in-95 duration-100">
+                                                    <div className="flex items-center justify-between pb-2 border-b border-gray-100 mb-2.5">
+                                                      <span className=" text-xs text-gray-700 flex items-center gap-1.5">
+                                                        <Calendar size={13} className="text-blue-600" /> Due Date
+                                                      </span>
+                                                      {newIssueDueDate && (
+                                                        <button
+                                                          type="button"
+                                                          onClick={() => {
+                                                            setNewIssueDueDate('');
+                                                            setOpenInlineDropdown(null);
+                                                          }}
+                                                          className="text-[11px] text-red-500 hover:text-red-700 font-medium"
+                                                        >
+                                                          Clear
+                                                        </button>
+                                                      )}
+                                                    </div>
 
-                                        {/* Bottom Row Controls */}
-                                        <div className="flex items-center justify-between mt-1 relative">
-                                          <div className="flex items-center gap-1.5 flex-wrap">
-                                            {/* Work Type selector dropdown */}
-                                            <div className="relative inline-dropdown">
-                                              <button
-                                                type="button"
-                                                onClick={() => setOpenInlineDropdown(openInlineDropdown === 'type' ? null : 'type')}
-                                                className="flex items-center gap-1 px-1.5 py-1 hover:bg-gray-100 rounded text-gray-600 hover:text-gray-900 transition"
-                                                title={`Type: ${newIssueType}`}
-                                              >
-                                                {TYPE_ICONS[newIssueType] || <CheckSquare size={14} className="text-blue-500 fill-blue-100" />}
-                                                <ChevronDown size={10} />
-                                              </button>
-                                              {openInlineDropdown === 'type' && (
-                                                <div className="absolute left-0 bottom-full mb-1.5 w-40 bg-white border border-gray-200 rounded shadow-xl py-1 z-50 text-xs text-gray-800 animate-in fade-in zoom-in-95 duration-100">
-                                                  <div className="px-2.5 py-1 text-[10px]  text-gray-400 uppercase tracking-wider">
-                                                    Work Type
-                                                  </div>
-                                                  {deptIssueTypes.map(type => (
-                                                    <div
-                                                      key={type}
-                                                      onClick={() => {
-                                                        setNewIssueType(type);
+                                                    <input
+                                                      type="date"
+                                                      value={newIssueDueDate}
+                                                      onChange={(e) => {
+                                                        setNewIssueDueDate(e.target.value);
                                                         setOpenInlineDropdown(null);
                                                       }}
-                                                      className={`px-2.5 py-1.5 hover:bg-blue-50 flex items-center gap-2 cursor-pointer font-medium ${newIssueType === type ? 'bg-[#deebff] text-blue-900 ' : 'text-gray-700'
-                                                        }`}
-                                                    >
-                                                      {TYPE_ICONS_SM[type] || <CheckSquare size={12} className="text-blue-500 fill-blue-100" />}
-                                                      <span>{type}</span>
-                                                      {newIssueType === type && <Check size={12} className="text-blue-600 ml-auto" />}
-                                                    </div>
-                                                  ))}
-                                                </div>
-                                              )}
-                                            </div>
+                                                      className="w-full px-2.5 py-1.5 border border-gray-300 rounded text-xs focus:outline-none focus:border-blue-500 text-gray-800"
+                                                    />
 
-                                            {/* Due date picker popover */}
-                                            <div className="relative inline-dropdown">
-                                              <button
-                                                type="button"
-                                                onClick={() => setOpenInlineDropdown(openInlineDropdown === 'date' ? null : 'date')}
-                                                className={`px-1.5 py-1 rounded flex items-center gap-1 transition ${newIssueDueDate
-                                                  ? 'bg-blue-50 text-blue-600 font-medium'
-                                                  : 'text-gray-500 hover:bg-gray-100 hover:text-gray-700'
-                                                  }`}
-                                                title={newIssueDueDate ? `Due: ${newIssueDueDate}` : "Set due date"}
-                                              >
-                                                <Calendar size={13} />
-                                                {newIssueDueDate ? (
-                                                  <span className="text-[11px] ">
-                                                    {(() => {
-                                                      const parts = newIssueDueDate.split('-');
-                                                      if (parts.length === 3) {
-                                                        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-                                                        return `${parts[2]} ${months[parseInt(parts[1], 10) - 1] || parts[1]}`;
-                                                      }
-                                                      return newIssueDueDate;
-                                                    })()}
-                                                  </span>
-                                                ) : null}
-                                              </button>
-                                              {openInlineDropdown === 'date' && (
-                                                <div className="absolute left-0 bottom-full mb-2 w-64 bg-white border border-gray-200 rounded shadow-2xl p-3 z-50 text-gray-800 animate-in fade-in zoom-in-95 duration-100">
-                                                  <div className="flex items-center justify-between pb-2 border-b border-gray-100 mb-2.5">
-                                                    <span className=" text-xs text-gray-700 flex items-center gap-1.5">
-                                                      <Calendar size={13} className="text-blue-600" /> Due Date
-                                                    </span>
-                                                    {newIssueDueDate && (
+                                                    {/* Quick selection chips */}
+                                                    <div className="mt-2.5 pt-2 border-t border-gray-100 flex items-center gap-1.5 flex-wrap">
                                                       <button
                                                         type="button"
                                                         onClick={() => {
-                                                          setNewIssueDueDate('');
+                                                          const today = new Date();
+                                                          const y = today.getFullYear();
+                                                          const m = String(today.getMonth() + 1).padStart(2, '0');
+                                                          const d = String(today.getDate()).padStart(2, '0');
+                                                          setNewIssueDueDate(`${y}-${m}-${d}`);
                                                           setOpenInlineDropdown(null);
                                                         }}
-                                                        className="text-[11px] text-red-500 hover:text-red-700 font-medium"
+                                                        className="px-2 py-0.5 bg-gray-100 hover: hover:text-blue-600 text-[11px] font-medium rounded transition"
                                                       >
-                                                        Clear
+                                                        Today
                                                       </button>
-                                                    )}
+                                                      <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                          const tom = new Date();
+                                                          tom.setDate(tom.getDate() + 1);
+                                                          const y = tom.getFullYear();
+                                                          const m = String(tom.getMonth() + 1).padStart(2, '0');
+                                                          const d = String(tom.getDate()).padStart(2, '0');
+                                                          setNewIssueDueDate(`${y}-${m}-${d}`);
+                                                          setOpenInlineDropdown(null);
+                                                        }}
+                                                        className="px-2 py-0.5 bg-gray-100 hover: hover:text-blue-600 text-[11px] font-medium rounded transition"
+                                                      >
+                                                        Tomorrow
+                                                      </button>
+                                                      <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                          const nextWeek = new Date();
+                                                          nextWeek.setDate(nextWeek.getDate() + 7);
+                                                          const y = nextWeek.getFullYear();
+                                                          const m = String(nextWeek.getMonth() + 1).padStart(2, '0');
+                                                          const d = String(nextWeek.getDate()).padStart(2, '0');
+                                                          setNewIssueDueDate(`${y}-${m}-${d}`);
+                                                          setOpenInlineDropdown(null);
+                                                        }}
+                                                        className="px-2 py-0.5 bg-gray-100 hover: hover:text-blue-600 text-[11px] font-medium rounded transition"
+                                                      >
+                                                        Next week
+                                                      </button>
+                                                    </div>
                                                   </div>
-
-                                                  <input
-                                                    type="date"
-                                                    value={newIssueDueDate}
-                                                    onChange={(e) => {
-                                                      setNewIssueDueDate(e.target.value);
-                                                      setOpenInlineDropdown(null);
-                                                    }}
-                                                    className="w-full px-2.5 py-1.5 border border-gray-300 rounded text-xs focus:outline-none focus:border-blue-500 text-gray-800"
-                                                  />
-
-                                                  {/* Quick selection chips */}
-                                                  <div className="mt-2.5 pt-2 border-t border-gray-100 flex items-center gap-1.5 flex-wrap">
-                                                    <button
-                                                      type="button"
-                                                      onClick={() => {
-                                                        const today = new Date();
-                                                        const y = today.getFullYear();
-                                                        const m = String(today.getMonth() + 1).padStart(2, '0');
-                                                        const d = String(today.getDate()).padStart(2, '0');
-                                                        setNewIssueDueDate(`${y}-${m}-${d}`);
-                                                        setOpenInlineDropdown(null);
-                                                      }}
-                                                      className="px-2 py-0.5 bg-gray-100 hover:bg-blue-50 hover:text-blue-600 text-[11px] font-medium rounded transition"
-                                                    >
-                                                      Today
-                                                    </button>
-                                                    <button
-                                                      type="button"
-                                                      onClick={() => {
-                                                        const tom = new Date();
-                                                        tom.setDate(tom.getDate() + 1);
-                                                        const y = tom.getFullYear();
-                                                        const m = String(tom.getMonth() + 1).padStart(2, '0');
-                                                        const d = String(tom.getDate()).padStart(2, '0');
-                                                        setNewIssueDueDate(`${y}-${m}-${d}`);
-                                                        setOpenInlineDropdown(null);
-                                                      }}
-                                                      className="px-2 py-0.5 bg-gray-100 hover:bg-blue-50 hover:text-blue-600 text-[11px] font-medium rounded transition"
-                                                    >
-                                                      Tomorrow
-                                                    </button>
-                                                    <button
-                                                      type="button"
-                                                      onClick={() => {
-                                                        const nextWeek = new Date();
-                                                        nextWeek.setDate(nextWeek.getDate() + 7);
-                                                        const y = nextWeek.getFullYear();
-                                                        const m = String(nextWeek.getMonth() + 1).padStart(2, '0');
-                                                        const d = String(nextWeek.getDate()).padStart(2, '0');
-                                                        setNewIssueDueDate(`${y}-${m}-${d}`);
-                                                        setOpenInlineDropdown(null);
-                                                      }}
-                                                      className="px-2 py-0.5 bg-gray-100 hover:bg-blue-50 hover:text-blue-600 text-[11px] font-medium rounded transition"
-                                                    >
-                                                      Next week
-                                                    </button>
-                                                  </div>
-                                                </div>
-                                              )}
-                                            </div>
-
-                                            {/* Assignee selector dropdown */}
-                                            <div className="relative inline-dropdown">
-                                              <button
-                                                type="button"
-                                                onClick={() => {
-                                                  setOpenInlineDropdown(openInlineDropdown === 'assignee' ? null : 'assignee');
-                                                  setInlineAssigneeSearch('');
-                                                }}
-                                                className={`px-1 py-1 rounded flex items-center gap-1 transition ${newIssueAssignee && newIssueAssignee !== 'Unassigned'
-                                                  ? 'bg-blue-50 text-blue-700'
-                                                  : 'hover:bg-gray-100 text-gray-500 hover:text-gray-700'
-                                                  }`}
-                                                title={`Assignee: ${newIssueAssignee || 'Unassigned'}`}
-                                              >
-                                                {newIssueAssignee && newIssueAssignee !== 'Unassigned' && newIssueAssignee !== 'Automatic' ? (
-                                                  <div className="w-5 h-5 rounded bg-red-600 text-white flex items-center justify-center text-[9px] ">
-                                                    {getInitials(newIssueAssignee)}
-                                                  </div>
-                                                ) : (
-                                                  <User size={14} />
                                                 )}
-                                                {newIssueAssignee && newIssueAssignee !== 'Unassigned' && (
-                                                  <span className="text-[11px] font-medium max-w-[80px] truncate">
-                                                    {newIssueAssignee}
-                                                  </span>
-                                                )}
-                                              </button>
-                                              {openInlineDropdown === 'assignee' && (
-                                                <div className="absolute left-0 bottom-full mb-2 w-64 bg-white border border-gray-200 rounded shadow-2xl py-1.5 z-50 text-xs text-gray-700 border-t-2 border-t-blue-500 animate-in fade-in zoom-in-95 duration-100">
-                                                  <div className="p-2 border-b border-gray-100 bg-white">
-                                                    <input
-                                                      type="text"
-                                                      autoFocus
-                                                      value={inlineAssigneeSearch}
-                                                      onChange={(e) => setInlineAssigneeSearch(e.target.value)}
-                                                      placeholder="Search team members..."
-                                                      className="w-full px-2.5 py-1 text-xs border border-blue-400 rounded focus:outline-none focus:ring-1 focus:ring-blue-500 text-gray-900 placeholder:text-gray-400"
-                                                    />
-                                                    {newIssueAssignee && newIssueAssignee !== 'Unassigned' && (
-                                                      <div className="mt-1 px-0.5 flex items-center justify-between text-[11px] text-gray-500">
-                                                        <span className="truncate">Selected: <strong className="text-gray-800">{newIssueAssignee}</strong></span>
-                                                        <button
-                                                          type="button"
+                                              </div>
+
+                                              {/* Assignee selector dropdown */}
+                                              <div className="relative inline-dropdown">
+                                                <button
+                                                  type="button"
+                                                  onClick={() => {
+                                                    setOpenInlineDropdown(openInlineDropdown === 'assignee' ? null : 'assignee');
+                                                    setInlineAssigneeSearch('');
+                                                  }}
+                                                  className={`px-1 py-1 rounded flex items-center gap-1 transition ${newIssueAssignee && newIssueAssignee !== 'Unassigned'
+                                                    ? ' text-blue-700'
+                                                    : 'hover:bg-gray-100 text-gray-500 hover:text-gray-700'
+                                                    }`}
+                                                  title={`Assignee: ${newIssueAssignee || 'Unassigned'}`}
+                                                >
+                                                  {newIssueAssignee && newIssueAssignee !== 'Unassigned' && newIssueAssignee !== 'Automatic' ? (
+                                                    <div className="w-5 h-5 rounded bg-red-600 text-white flex items-center justify-center text-[9px] ">
+                                                      {getInitials(newIssueAssignee)}
+                                                    </div>
+                                                  ) : (
+                                                    <User size={14} />
+                                                  )}
+                                                  {newIssueAssignee && newIssueAssignee !== 'Unassigned' && (
+                                                    <span className="text-[11px] font-medium max-w-[80px] truncate">
+                                                      {newIssueAssignee}
+                                                    </span>
+                                                  )}
+                                                </button>
+                                                {openInlineDropdown === 'assignee' && (
+                                                  <div className="absolute left-0 bottom-full mb-2 w-64 bg-white border border-gray-200 rounded shadow-2xl py-1.5 z-50 text-xs text-gray-700 border-t-2 border-t-blue-500 animate-in fade-in zoom-in-95 duration-100">
+                                                    <div className="p-2 border-b border-gray-100 bg-white">
+                                                      <input
+                                                        type="text"
+                                                        autoFocus
+                                                        value={inlineAssigneeSearch}
+                                                        onChange={(e) => setInlineAssigneeSearch(e.target.value)}
+                                                        placeholder="Search team members..."
+                                                        className="w-full px-2.5 py-1 text-xs border border-blue-400 rounded focus:outline-none focus:ring-1 focus:ring-blue-500 text-gray-900 placeholder:text-gray-400"
+                                                      />
+                                                      {newIssueAssignee && newIssueAssignee !== 'Unassigned' && (
+                                                        <div className="mt-1 px-0.5 flex items-center justify-between text-[11px] text-gray-500">
+                                                          <span className="truncate">Selected: <strong className="text-gray-800">{newIssueAssignee}</strong></span>
+                                                          <button
+                                                            type="button"
+                                                            onClick={() => {
+                                                              setNewIssueAssignee('Unassigned');
+                                                              setOpenInlineDropdown(null);
+                                                            }}
+                                                            className="text-red-600 hover:text-red-700 hover:underline  ml-2 shrink-0 cursor-pointer"
+                                                          >
+                                                            Unassign
+                                                          </button>
+                                                        </div>
+                                                      )}
+                                                    </div>
+
+                                                    <div className="max-h-52 overflow-y-auto py-1 custom-scrollbar">
+                                                      {/* Unassigned Option */}
+                                                      {(!inlineAssigneeSearch.trim() || 'unassigned'.includes(inlineAssigneeSearch.toLowerCase().trim())) && (
+                                                        <div
                                                           onClick={() => {
                                                             setNewIssueAssignee('Unassigned');
                                                             setOpenInlineDropdown(null);
                                                           }}
-                                                          className="text-red-600 hover:text-red-700 hover:underline  ml-2 shrink-0 cursor-pointer"
+                                                          className={`px-3 py-1.5 hover: cursor-pointer flex items-center gap-2.5 transition-colors ${newIssueAssignee === 'Unassigned' ? 'bg-[#deebff]  text-blue-900' : 'text-gray-700'
+                                                            }`}
                                                         >
-                                                          Unassign
-                                                        </button>
-                                                      </div>
-                                                    )}
-                                                  </div>
-
-                                                  <div className="max-h-52 overflow-y-auto py-1 custom-scrollbar">
-                                                    {/* Unassigned Option */}
-                                                    {(!inlineAssigneeSearch.trim() || 'unassigned'.includes(inlineAssigneeSearch.toLowerCase().trim())) && (
-                                                      <div
-                                                        onClick={() => {
-                                                          setNewIssueAssignee('Unassigned');
-                                                          setOpenInlineDropdown(null);
-                                                        }}
-                                                        className={`px-3 py-1.5 hover:bg-blue-50 cursor-pointer flex items-center gap-2.5 transition-colors ${newIssueAssignee === 'Unassigned' ? 'bg-[#deebff]  text-blue-900' : 'text-gray-700'
-                                                          }`}
-                                                      >
-                                                        <div className="w-5 h-5 rounded bg-gray-200 flex items-center justify-center text-gray-500 shrink-0">
-                                                          <User size={12} />
-                                                        </div>
-                                                        <span className="text-xs font-medium">Unassigned</span>
-                                                        {newIssueAssignee === 'Unassigned' && <Check size={13} className="text-blue-600 ml-auto shrink-0" />}
-                                                      </div>
-                                                    )}
-
-                                                    {/* Automatic Option */}
-                                                    {(!inlineAssigneeSearch.trim() || 'automatic'.includes(inlineAssigneeSearch.toLowerCase().trim())) && (
-                                                      <div
-                                                        onClick={() => {
-                                                          setNewIssueAssignee('Automatic');
-                                                          setOpenInlineDropdown(null);
-                                                        }}
-                                                        className={`px-3 py-1.5 hover:bg-blue-50 cursor-pointer flex items-center gap-2.5 transition-colors ${newIssueAssignee === 'Automatic' ? 'bg-[#deebff]  text-blue-900' : 'text-gray-700'
-                                                          }`}
-                                                      >
-                                                        <div className="w-5 h-5 rounded bg-gray-200 flex items-center justify-center text-gray-500 shrink-0">
-                                                          <User size={12} />
-                                                        </div>
-                                                        <span className="text-xs font-medium">Automatic</span>
-                                                        {newIssueAssignee === 'Automatic' && <Check size={13} className="text-blue-600 ml-auto shrink-0" />}
-                                                      </div>
-                                                    )}
-
-                                                    {/* Logged-in User (Assign to me) Option */}
-                                                    {user && (!inlineAssigneeSearch.trim() || 'assign to me'.includes(inlineAssigneeSearch.toLowerCase()) || (user.first_name || '').toLowerCase().includes(inlineAssigneeSearch.toLowerCase())) && (
-                                                      <div
-                                                        onClick={() => {
-                                                          const myName = `${user.first_name || ''} ${user.last_name || ''}`.trim() || user.username;
-                                                          setNewIssueAssignee(myName);
-                                                          setOpenInlineDropdown(null);
-                                                        }}
-                                                        className={`px-3 py-1.5 hover:bg-blue-50 cursor-pointer flex items-center gap-2.5 border-b border-gray-100 transition-colors ${newIssueAssignee && (newIssueAssignee.toLowerCase() === (user.username || '').toLowerCase() || newIssueAssignee.toLowerCase().includes((user.first_name || '').toLowerCase()))
-                                                          ? 'bg-[#deebff]  text-blue-900'
-                                                          : 'text-gray-700'
-                                                          }`}
-                                                      >
-                                                        <div className="w-5 h-5 rounded bg-emerald-600 text-white flex items-center justify-center text-[9px]  shrink-0">
-                                                          {getInitials(user.first_name || user.username)}
-                                                        </div>
-                                                        <div className="flex-1 min-w-0">
-                                                          <div className="truncate text-xs font-medium text-gray-900">
-                                                            {`${user.first_name || ''} ${user.last_name || ''}`.trim() || user.username} <span className="text-[10px] text-gray-500 font-normal">(Assign to me)</span>
+                                                          <div className="w-5 h-5 rounded bg-gray-200 flex items-center justify-center text-gray-500 shrink-0">
+                                                            <User size={12} />
                                                           </div>
-                                                          {user.email && <div className="text-[10px] text-gray-500 truncate leading-none mt-0.5">{user.email}</div>}
+                                                          <span className="text-xs font-medium">Unassigned</span>
+                                                          {newIssueAssignee === 'Unassigned' && <Check size={13} className="text-blue-600 ml-auto shrink-0" />}
                                                         </div>
-                                                        {newIssueAssignee && (newIssueAssignee.toLowerCase() === (user.username || '').toLowerCase() || newIssueAssignee.toLowerCase().includes((user.first_name || '').toLowerCase())) && (
-                                                          <Check size={13} className="text-blue-600 shrink-0" />
-                                                        )}
-                                                      </div>
-                                                    )}
+                                                      )}
 
-                                                    {/* Team Users List from real users */}
-                                                    {itUsersList
-                                                      .filter(u => {
-                                                        if (user && (u.id === user.id || u.username === user.username)) return false;
-                                                        const name = `${u.first_name || ''} ${u.last_name || ''}`.trim() || u.username || '';
-                                                        return !inlineAssigneeSearch.trim() || name.toLowerCase().includes(inlineAssigneeSearch.toLowerCase()) || (u.email && u.email.toLowerCase().includes(inlineAssigneeSearch.toLowerCase()));
-                                                      })
-                                                      .map((u) => {
-                                                        const fullName = `${u.first_name || ''} ${u.last_name || ''}`.trim() || u.username || 'User';
-                                                        const initials = getInitials(fullName);
-                                                        const isSelected = newIssueAssignee && newIssueAssignee.toLowerCase() === fullName.toLowerCase();
-
-                                                        const colors = [
-                                                          'bg-red-600 text-white',
-                                                          'bg-purple-600 text-white',
-                                                          'bg-amber-600 text-white',
-                                                          'bg-pink-600 text-white',
-                                                          'bg-red-600 text-white',
-                                                          'bg-teal-600 text-white'
-                                                        ];
-                                                        const colorClass = colors[Number(u.id || 0) % colors.length];
-
-                                                        return (
-                                                          <div
-                                                            key={u.id || u.username}
-                                                            onClick={() => {
-                                                              setNewIssueAssignee(fullName);
-                                                              setOpenInlineDropdown(null);
-                                                            }}
-                                                            className={`px-3 py-1.5 hover:bg-blue-50 cursor-pointer flex items-center gap-2.5 transition-colors ${isSelected ? 'bg-[#deebff] text-blue-900 ' : 'text-gray-700'
-                                                              }`}
-                                                          >
-                                                            <div className={`w-5 h-5 rounded flex items-center justify-center text-[9px]  shrink-0 ${colorClass}`}>
-                                                              {initials}
-                                                            </div>
-                                                            <div className="flex-1 min-w-0">
-                                                              <div className="truncate text-xs font-medium text-gray-900">{fullName}</div>
-                                                              {u.email && <div className="text-[10px] text-gray-500 truncate leading-none mt-0.5">{u.email}</div>}
-                                                            </div>
-                                                            {isSelected && <Check size={13} className="text-blue-600 shrink-0" />}
+                                                      {/* Automatic Option */}
+                                                      {(!inlineAssigneeSearch.trim() || 'automatic'.includes(inlineAssigneeSearch.toLowerCase().trim())) && (
+                                                        <div
+                                                          onClick={() => {
+                                                            setNewIssueAssignee('Automatic');
+                                                            setOpenInlineDropdown(null);
+                                                          }}
+                                                          className={`px-3 py-1.5 hover: cursor-pointer flex items-center gap-2.5 transition-colors ${newIssueAssignee === 'Automatic' ? 'bg-[#deebff]  text-blue-900' : 'text-gray-700'
+                                                            }`}
+                                                        >
+                                                          <div className="w-5 h-5 rounded bg-gray-200 flex items-center justify-center text-gray-500 shrink-0">
+                                                            <User size={12} />
                                                           </div>
-                                                        );
-                                                      })}
+                                                          <span className="text-xs font-medium">Automatic</span>
+                                                          {newIssueAssignee === 'Automatic' && <Check size={13} className="text-blue-600 ml-auto shrink-0" />}
+                                                        </div>
+                                                      )}
+
+                                                      {/* Logged-in User (Assign to me) Option */}
+                                                      {user && (!inlineAssigneeSearch.trim() || 'assign to me'.includes(inlineAssigneeSearch.toLowerCase()) || (user.first_name || '').toLowerCase().includes(inlineAssigneeSearch.toLowerCase())) && (
+                                                        <div
+                                                          onClick={() => {
+                                                            const myName = `${user.first_name || ''} ${user.last_name || ''}`.trim() || user.username;
+                                                            setNewIssueAssignee(myName);
+                                                            setOpenInlineDropdown(null);
+                                                          }}
+                                                          className={`px-3 py-1.5 hover: cursor-pointer flex items-center gap-2.5 border-b border-gray-100 transition-colors ${newIssueAssignee && (newIssueAssignee.toLowerCase() === (user.username || '').toLowerCase() || newIssueAssignee.toLowerCase().includes((user.first_name || '').toLowerCase()))
+                                                            ? 'bg-[#deebff]  text-blue-900'
+                                                            : 'text-gray-700'
+                                                            }`}
+                                                        >
+                                                          <div className="w-5 h-5 rounded bg-emerald-600 text-white flex items-center justify-center text-[9px]  shrink-0">
+                                                            {getInitials(user.first_name || user.username)}
+                                                          </div>
+                                                          <div className="flex-1 min-w-0">
+                                                            <div className="truncate text-xs font-medium text-gray-900">
+                                                              {`${user.first_name || ''} ${user.last_name || ''}`.trim() || user.username} <span className="text-[10px] text-gray-500 font-normal">(Assign to me)</span>
+                                                            </div>
+                                                            {user.email && <div className="text-[10px] text-gray-500 truncate leading-none mt-0.5">{user.email}</div>}
+                                                          </div>
+                                                          {newIssueAssignee && (newIssueAssignee.toLowerCase() === (user.username || '').toLowerCase() || newIssueAssignee.toLowerCase().includes((user.first_name || '').toLowerCase())) && (
+                                                            <Check size={13} className="text-blue-600 shrink-0" />
+                                                          )}
+                                                        </div>
+                                                      )}
+
+                                                      {/* Team Users List from real users */}
+                                                      {itUsersList
+                                                        .filter(u => {
+                                                          if (user && (u.id === user.id || u.username === user.username)) return false;
+                                                          const name = `${u.first_name || ''} ${u.last_name || ''}`.trim() || u.username || '';
+                                                          return !inlineAssigneeSearch.trim() || name.toLowerCase().includes(inlineAssigneeSearch.toLowerCase()) || (u.email && u.email.toLowerCase().includes(inlineAssigneeSearch.toLowerCase()));
+                                                        })
+                                                        .map((u) => {
+                                                          const fullName = `${u.first_name || ''} ${u.last_name || ''}`.trim() || u.username || 'User';
+                                                          const initials = getInitials(fullName);
+                                                          const isSelected = newIssueAssignee && newIssueAssignee.toLowerCase() === fullName.toLowerCase();
+
+                                                          const colors = [
+                                                            'bg-red-600 text-white',
+                                                            'bg-purple-600 text-white',
+                                                            'bg-amber-600 text-white',
+                                                            'bg-pink-600 text-white',
+                                                            'bg-red-600 text-white',
+                                                            'bg-teal-600 text-white'
+                                                          ];
+                                                          const colorClass = colors[Number(u.id || 0) % colors.length];
+
+                                                          return (
+                                                            <div
+                                                              key={u.id || u.username}
+                                                              onClick={() => {
+                                                                setNewIssueAssignee(fullName);
+                                                                setOpenInlineDropdown(null);
+                                                              }}
+                                                              className={`px-3 py-1.5 hover: cursor-pointer flex items-center gap-2.5 transition-colors ${isSelected ? 'bg-[#deebff] text-blue-900 ' : 'text-gray-700'
+                                                                }`}
+                                                            >
+                                                              <div className={`w-5 h-5 rounded flex items-center justify-center text-[9px]  shrink-0 ${colorClass}`}>
+                                                                {initials}
+                                                              </div>
+                                                              <div className="flex-1 min-w-0">
+                                                                <div className="truncate text-xs font-medium text-gray-900">{fullName}</div>
+                                                                {u.email && <div className="text-[10px] text-gray-500 truncate leading-none mt-0.5">{u.email}</div>}
+                                                              </div>
+                                                              {isSelected && <Check size={13} className="text-blue-600 shrink-0" />}
+                                                            </div>
+                                                          );
+                                                        })}
+                                                    </div>
                                                   </div>
-                                                </div>
-                                              )}
+                                                )}
+                                              </div>
+
                                             </div>
 
-                                          </div>
+                                            {/* Right Side Action Buttons */}
+                                            <div className="flex items-center gap-1">
+                                              {/* Expand to Full Create Drawer */}
+                                              <button
+                                                type="button"
+                                                onClick={() => handleExpandToDrawer(col)}
+                                                className="p-1 hover:bg-gray-100 rounded text-gray-500 hover:text-gray-800 transition"
+                                                title="Open detailed create drawer"
+                                              >
+                                                <Maximize2 size={13} />
+                                              </button>
 
-                                          {/* Right Side Action Buttons */}
-                                          <div className="flex items-center gap-1">
-                                            {/* Expand to Full Create Drawer */}
-                                            <button
-                                              type="button"
-                                              onClick={() => handleExpandToDrawer(col)}
-                                              className="p-1 hover:bg-gray-100 rounded text-gray-500 hover:text-gray-800 transition"
-                                              title="Open detailed create drawer"
-                                            >
-                                              <Maximize2 size={13} />
-                                            </button>
+                                              {/* Cancel Button */}
+                                              <button
+                                                type="button"
+                                                onClick={() => {
+                                                  setActiveCreateColumn(null);
+                                                  setOpenInlineDropdown(null);
+                                                }}
+                                                className="p-1 hover:bg-gray-100 rounded text-gray-400 hover:text-gray-600 transition"
+                                                title="Cancel"
+                                              >
+                                                <X size={14} />
+                                              </button>
 
-                                            {/* Cancel Button */}
-                                            <button
-                                              type="button"
-                                              onClick={() => {
-                                                setActiveCreateColumn(null);
-                                                setOpenInlineDropdown(null);
-                                              }}
-                                              className="p-1 hover:bg-gray-100 rounded text-gray-400 hover:text-gray-600 transition"
-                                              title="Cancel"
-                                            >
-                                              <X size={14} />
-                                            </button>
-
-                                            {/* Submit Button */}
-                                            <button
-                                              type="button"
-                                              onClick={() => handleCreateInlineIssue(col)}
-                                              disabled={!newIssueTitle.trim()}
-                                              className={`p-1.5 rounded transition ${newIssueTitle.trim()
-                                                ? 'bg-red-600 text-white hover:bg-blue-700 shadow-sm'
-                                                : 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                                                }`}
-                                              title="Create task (Enter)"
-                                            >
-                                              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 10 4 15 9 20"></polyline><path d="M20 4v7a4 4 0 0 1-4 4H4"></path></svg>
-                                            </button>
+                                              {/* Submit Button */}
+                                              <button
+                                                type="button"
+                                                onClick={() => handleCreateInlineIssue(col)}
+                                                disabled={!newIssueTitle.trim()}
+                                                className={`p-1.5 rounded transition ${newIssueTitle.trim()
+                                                  ? 'bg-red-600 text-white hover:bg-blue-700 shadow-sm'
+                                                  : 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                                                  }`}
+                                                title="Create task (Enter)"
+                                              >
+                                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 10 4 15 9 20"></polyline><path d="M20 4v7a4 4 0 0 1-4 4H4"></path></svg>
+                                              </button>
+                                            </div>
                                           </div>
                                         </div>
-                                      </div>
-                                    ) : (
-                                      <button
-                                        onClick={() => handleOpenInlineCreate(col)}
-                                        className="mt-2 shrink-0 flex items-center gap-1.5 text-xs text-gray-500 hover:text-gray-800 hover:bg-gray-200 p-2 rounded transition-colors w-full create-trigger-btn"
-                                      >
-                                        <Plus size={14} /> Create issue
-                                      </button>
-                                    )}
-                                  </div>
-                                )
-                              }}
-                            </Draggable>
-                          ))}
-                          {/* ADD NEW COLUMN BUTTON */}
-                          <div className="min-w-[260px] h-min rounded p-3 bg-gray-50/50 hover:bg-gray-50 border border-transparent hover:border-gray-200 transition-colors flex flex-col">
-                            {isAddingColumn ? (
-                              <div className="flex flex-col gap-2">
-                                <input
-                                  autoFocus
-                                  type="text"
-                                  placeholder="Enter column name..."
-                                  className="w-full p-2 text-xs border border-gray-300 rounded focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
-                                  value={newColumnName}
-                                  onChange={(e) => setNewColumnName(e.target.value)}
-                                  onKeyDown={(e) => {
-                                    if (e.key === 'Enter' && newColumnName.trim()) {
-                                      const colName = newColumnName.toUpperCase();
-                                      if (!columnOrder.includes(colName)) {
-                                        setColumnOrder([...columnOrder, colName]);
-                                        setBoardData({ ...boardData, [colName]: [] });
+                                      ) : (
+                                        <button
+                                          onClick={() => handleOpenInlineCreate(col)}
+                                          className="mt-2 shrink-0 flex items-center gap-1.5 text-xs text-gray-500 hover:text-gray-800 hover:bg-gray-200 p-2 rounded transition-colors w-full create-trigger-btn"
+                                        >
+                                          <Plus size={14} /> Create issue
+                                        </button>
+                                      )}
+                                    </div>
+                                  )
+                                }}
+                              </Draggable>
+                            ))}
+                            {/* ADD NEW COLUMN BUTTON */}
+                            <div className="min-w-[260px] h-min rounded p-3 bg-gray-50/50 hover:bg-gray-50 border border-transparent hover:border-gray-200 transition-colors flex flex-col">
+                              {isAddingColumn ? (
+                                <div className="flex flex-col gap-2">
+                                  <input
+                                    autoFocus
+                                    type="text"
+                                    placeholder="Enter column name..."
+                                    className="w-full p-2 text-xs border border-gray-300 rounded focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                                    value={newColumnName}
+                                    onChange={(e) => setNewColumnName(e.target.value)}
+                                    onKeyDown={(e) => {
+                                      if (e.key === 'Enter' && newColumnName.trim()) {
+                                        const colName = newColumnName.toUpperCase();
+                                        if (!columnOrder.includes(colName)) {
+                                          setColumnOrder([...columnOrder, colName]);
+                                          setBoardData({ ...boardData, [colName]: [] });
+                                        }
+                                        setNewColumnName('');
+                                        setIsAddingColumn(false);
+                                      } else if (e.key === 'Escape') {
+                                        setIsAddingColumn(false);
+                                        setNewColumnName('');
+                                      }
+                                    }}
+                                    onBlur={() => {
+                                      if (newColumnName.trim()) {
+                                        const colName = newColumnName.toUpperCase();
+                                        if (!columnOrder.includes(colName)) {
+                                          setColumnOrder([...columnOrder, colName]);
+                                          setBoardData({ ...boardData, [colName]: [] });
+                                        }
                                       }
                                       setNewColumnName('');
                                       setIsAddingColumn(false);
-                                    } else if (e.key === 'Escape') {
-                                      setIsAddingColumn(false);
-                                      setNewColumnName('');
-                                    }
-                                  }}
-                                  onBlur={() => {
-                                    if (newColumnName.trim()) {
-                                      const colName = newColumnName.toUpperCase();
-                                      if (!columnOrder.includes(colName)) {
-                                        setColumnOrder([...columnOrder, colName]);
-                                        setBoardData({ ...boardData, [colName]: [] });
-                                      }
-                                    }
-                                    setNewColumnName('');
-                                    setIsAddingColumn(false);
-                                  }}
-                                />
-                              </div>
-                            ) : (
-                              <button
-                                onClick={() => setIsAddingColumn(true)}
-                                className="flex items-center gap-1.5 text-xs font-medium text-gray-500 hover:text-gray-700 w-full"
-                              >
-                                <Plus size={14} /> Add column
-                              </button>
-                            )}
+                                    }}
+                                  />
+                                </div>
+                              ) : (
+                                <button
+                                  onClick={() => setIsAddingColumn(true)}
+                                  className="flex items-center gap-1.5 text-xs font-medium text-gray-500 hover:text-gray-700 w-full"
+                                >
+                                  <Plus size={14} /> Add column
+                                </button>
+                              )}
+                            </div>
+
                           </div>
+                        )}
+                      </Droppable>
+                    </DragDropContext>
+                  </div>
+                )}
 
-                        </div>
-                      )}
-                    </Droppable>
-                  </DragDropContext>
-                </div>
-              )}
-
-            </div>
+              </div>
             )}
 
             {/* RIGHT SIDE PANEL (ISSUE DETAILS) */}

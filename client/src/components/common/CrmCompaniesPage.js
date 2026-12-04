@@ -46,7 +46,7 @@ const CrmCompaniesPage = () => {
             name: company.company_name || company.name,
             rating: company.rating || 4.5,
             tags: company.tags ? (typeof company.tags === 'string' ? company.tags.split(',').map(t => t.trim()) : company.tags) : [],
-            icon: 'bg-blue-500',
+            icon: '0',
             id: company.id || Math.random(),
             country: company.country || 'USA'
           }));

@@ -57,7 +57,7 @@ export default function LeadDistributionPage() {
               </tr></thead>
               <tbody className="divide-y divide-gray-100">
                 {leads.map(l => (
-                  <tr key={l.id} className={sel.has(l.id) ? 'bg-blue-50/40' : 'hover:bg-gray-50'}>
+                  <tr key={l.id} className={sel.has(l.id) ? '/40' : 'hover:bg-gray-50'}>
                     <td className="px-4"><input type="checkbox" checked={sel.has(l.id)} onChange={() => toggle(l.id)} aria-label={`Select ${l.name}`} /></td>
                     <td className="px-2 py-2.5"><button onClick={() => navigate(`${base}/enquiry/${l.id}`)} className="text-left cursor-pointer hover:text-blue-700"><span className="font-medium">{l.name}</span><span className="block text-[11.5px] text-gray-500">{[l.company, l.phone].filter(Boolean).join(' · ')}</span></button></td>
                     <td className="px-2 py-2.5 text-[12px] text-gray-600">{l.source || '—'}</td>
@@ -78,7 +78,7 @@ export default function LeadDistributionPage() {
               <div className="space-y-3">
                 <div className="space-y-1.5">
                   {data.people.map(p => (
-                    <label key={p.id} className={`flex items-center gap-2.5 border rounded px-2.5 py-2 cursor-pointer ${to.includes(p.id) ? 'border-blue-400 bg-blue-50/40' : 'border-gray-200 hover:bg-gray-50'}`}>
+                    <label key={p.id} className={`flex items-center gap-2.5 border rounded px-2.5 py-2 cursor-pointer ${to.includes(p.id) ? 'border-blue-400 /40' : 'border-gray-200 hover:bg-gray-50'}`}>
                       <input type="checkbox" checked={to.includes(p.id)} onChange={() => setTo(t => (t.includes(p.id) ? t.filter(x => x !== p.id) : [...t, p.id]))} />
                       <span className="min-w-0 flex-1"><span className="block text-[13px] font-medium truncate">{p.name}</span><span className="block text-[11px] text-gray-500">{p.openLeads} enquiries · {p.openDeals} deals{p.newLeads ? ` · ${p.newLeads} uncontacted` : ''}{p.overdue ? ` · ${p.overdue} overdue` : ''}</span></span>
                     </label>
@@ -88,7 +88,7 @@ export default function LeadDistributionPage() {
                   {busy ? <Loader2 size={13} className="animate-spin" /> : to.length > 1 ? <Shuffle size={13} /> : <UserPlus size={13} />} {to.length > 1 ? 'Share evenly' : 'Assign'} {sel.size ? `${sel.size} enquir${sel.size === 1 ? 'y' : 'ies'}` : ''}
                 </button>
                 {!sel.size && <div className="text-[11.5px] text-gray-500">Tick the enquiries on the left first.</div>}
-                {done && <div className="text-[12px] text-emerald-700 bg-emerald-50 border border-emerald-200 rounded px-2.5 py-1.5">Assigned {done}.</div>}
+                {done && <div className="text-[12px] text-emerald-700  border border-emerald-200 rounded px-2.5 py-1.5">Assigned {done}.</div>}
                 <ErrorNote text={error} />
               </div>
             )}

@@ -246,119 +246,119 @@ const WorkloadReportPage = ({ department }) => {
         </div>
 
         {view === 'daily' ? <DailyReport department={currentDept} /> : (<>
-        <div className="flex items-start justify-between gap-4 mb-5">
-          <div>
-            <div className="flex items-center gap-2 mb-1">
-              <ClipboardList size={18} className="text-gray-500" />
-              <h1 className="text-xl  text-gray-900">Workload</h1>
+          <div className="flex items-start justify-between gap-4 mb-5">
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <ClipboardList size={18} className="text-gray-500" />
+                <h1 className="text-xl  text-gray-900">Workload</h1>
+              </div>
+              <p className="text-[13px] text-gray-500">
+                {isManager
+                  ? 'Work items per person on this board, by status.'
+                  : 'Your work items, by status.'}
+                {' '}Counted by the month the work is scheduled in.
+              </p>
             </div>
-            <p className="text-[13px] text-gray-500">
-              {isManager
-                ? 'Work items per person on this board, by status.'
-                : 'Your work items, by status.'}
-              {' '}Counted by the month the work is scheduled in.
-            </p>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <select
+                value={month}
+                onChange={(e) => setMonth(e.target.value)}
+                disabled={months.length === 0}
+                className="border border-gray-300 rounded px-3 py-1.5 text-[13px] bg-white outline-none focus:border-blue-500 cursor-pointer disabled:opacity-50"
+              >
+                {months.length === 0 && <option value="">No dated work</option>}
+                {months.map(m => <option key={m} value={m}>{monthLabel(m)}</option>)}
+              </select>
+              <button
+                onClick={() => downloadPdf()}
+                disabled={rows.length === 0}
+                className="flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium rounded bg-red-600 text-white hover:bg-blue-700 transition disabled:opacity-50"
+              >
+                <Download size={14} /> Download PDF
+              </button>
+            </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <select
-              value={month}
-              onChange={(e) => setMonth(e.target.value)}
-              disabled={months.length === 0}
-              className="border border-gray-300 rounded px-3 py-1.5 text-[13px] bg-white outline-none focus:border-blue-500 cursor-pointer disabled:opacity-50"
-            >
-              {months.length === 0 && <option value="">No dated work</option>}
-              {months.map(m => <option key={m} value={m}>{monthLabel(m)}</option>)}
-            </select>
-            <button
-              onClick={() => downloadPdf()}
-              disabled={rows.length === 0}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium rounded bg-red-600 text-white hover:bg-blue-700 transition disabled:opacity-50"
-            >
-              <Download size={14} /> Download PDF
-            </button>
-          </div>
-        </div>
-
-        {isLoading ? (
-          <div className="py-16 text-center text-sm text-gray-400">Loading…</div>
-        ) : rows.length === 0 ? (
-          <div className="py-16 text-center text-sm text-gray-400 bg-white border border-gray-200 rounded">
-            {isManager ? 'No work items on this board yet.' : 'You have no work items assigned.'}
-          </div>
-        ) : (
-          <div className="bg-white border border-gray-200 rounded overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-[13px] whitespace-nowrap">
-                <thead className="bg-gray-50 border-b border-gray-200 text-gray-600">
-                  <tr>
-                    <th className="text-left font-medium p-2.5">
-                      <span className="flex items-center gap-1.5"><Users size={13} /> Assignee</span>
-                    </th>
-                    {COLUMNS.map(c => (
-                      <th key={c} className="text-center font-medium px-3 py-2.5">{label(c)}</th>
-                    ))}
-                    {hasOther && <th className="text-center font-medium px-3 py-2.5">Other</th>}
-                    <th className="text-center  p-2.5">Total</th>
-                    {/* A manager can pull one person's figures out on their own. */}
-                    {isManager && <th className="text-center font-medium p-2.5">Action</th>}
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-100">
-                  {rows.map(r => (
-                    <tr key={r.person} className="hover:bg-blue-50/40">
-                      <td className="p-2.5 text-gray-900 font-medium">
-                        {r.person === 'Unassigned'
-                          ? <span className="text-gray-400">Unassigned</span>
-                          : r.person}
-                      </td>
-                      {COLUMNS.map(c => (
-                        <td key={c} className={`text-center px-3 py-2.5 ${r[c] ? 'text-gray-800' : 'text-gray-300'}`}>
-                          {r[c]}
-                        </td>
-                      ))}
-                      {hasOther && (
-                        <td className={`text-center px-3 py-2.5 ${r.other ? 'text-gray-800' : 'text-gray-300'}`}>
-                          {r.other}
-                        </td>
-                      )}
-                      <td className="text-center p-2.5  text-gray-900">{r.total}</td>
-                      {isManager && (
-                        <td className="text-center p-2.5">
-                          {/* Unassigned isn't a person, so there's nothing to report on. */}
-                          {r.person === 'Unassigned' ? (
-                            <span className="text-gray-300">—</span>
-                          ) : (
-                            <button
-                              onClick={() => downloadPdf(r)}
-                              title={`Download ${r.person}'s report for ${month ? monthLabel(month) : 'all time'}`}
-                              className="inline-flex items-center gap-1 px-2 py-1 text-[12px] font-medium rounded border border-gray-300 text-gray-700 hover:bg-gray-100 transition"
-                            >
-                              <Download size={12} /> PDF
-                            </button>
-                          )}
-                        </td>
-                      )}
-                    </tr>
-                  ))}
-                </tbody>
-                {rows.length > 1 && (
-                  <tfoot className="bg-gray-50 border-t border-gray-200">
+          {isLoading ? (
+            <div className="py-16 text-center text-sm text-gray-400">Loading…</div>
+          ) : rows.length === 0 ? (
+            <div className="py-16 text-center text-sm text-gray-400 bg-white border border-gray-200 rounded">
+              {isManager ? 'No work items on this board yet.' : 'You have no work items assigned.'}
+            </div>
+          ) : (
+            <div className="bg-white border border-gray-200 rounded overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-[13px] whitespace-nowrap">
+                  <thead className="bg-gray-50 border-b border-gray-200 text-gray-600">
                     <tr>
-                      <td className="p-2.5  text-gray-700">All</td>
+                      <th className="text-left font-medium p-2.5">
+                        <span className="flex items-center gap-1.5"><Users size={13} /> Assignee</span>
+                      </th>
                       {COLUMNS.map(c => (
-                        <td key={c} className="text-center px-3 py-2.5  text-gray-700">{totals[c]}</td>
+                        <th key={c} className="text-center font-medium px-3 py-2.5">{label(c)}</th>
                       ))}
-                      {hasOther && <td className="text-center px-3 py-2.5  text-gray-700">{totals.other}</td>}
-                      <td className="text-center p-2.5  text-gray-900">{totals.total}</td>
-                      {isManager && <td className="p-2.5" />}
+                      {hasOther && <th className="text-center font-medium px-3 py-2.5">Other</th>}
+                      <th className="text-center  p-2.5">Total</th>
+                      {/* A manager can pull one person's figures out on their own. */}
+                      {isManager && <th className="text-center font-medium p-2.5">Action</th>}
                     </tr>
-                  </tfoot>
-                )}
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-gray-100">
+                    {rows.map(r => (
+                      <tr key={r.person} className="hover:/40">
+                        <td className="p-2.5 text-gray-900 font-medium">
+                          {r.person === 'Unassigned'
+                            ? <span className="text-gray-400">Unassigned</span>
+                            : r.person}
+                        </td>
+                        {COLUMNS.map(c => (
+                          <td key={c} className={`text-center px-3 py-2.5 ${r[c] ? 'text-gray-800' : 'text-gray-300'}`}>
+                            {r[c]}
+                          </td>
+                        ))}
+                        {hasOther && (
+                          <td className={`text-center px-3 py-2.5 ${r.other ? 'text-gray-800' : 'text-gray-300'}`}>
+                            {r.other}
+                          </td>
+                        )}
+                        <td className="text-center p-2.5  text-gray-900">{r.total}</td>
+                        {isManager && (
+                          <td className="text-center p-2.5">
+                            {/* Unassigned isn't a person, so there's nothing to report on. */}
+                            {r.person === 'Unassigned' ? (
+                              <span className="text-gray-300">—</span>
+                            ) : (
+                              <button
+                                onClick={() => downloadPdf(r)}
+                                title={`Download ${r.person}'s report for ${month ? monthLabel(month) : 'all time'}`}
+                                className="inline-flex items-center gap-1 px-2 py-1 text-[12px] font-medium rounded border border-gray-300 text-gray-700 hover:bg-gray-100 transition"
+                              >
+                                <Download size={12} /> PDF
+                              </button>
+                            )}
+                          </td>
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                  {rows.length > 1 && (
+                    <tfoot className="bg-gray-50 border-t border-gray-200">
+                      <tr>
+                        <td className="p-2.5  text-gray-700">All</td>
+                        {COLUMNS.map(c => (
+                          <td key={c} className="text-center px-3 py-2.5  text-gray-700">{totals[c]}</td>
+                        ))}
+                        {hasOther && <td className="text-center px-3 py-2.5  text-gray-700">{totals.other}</td>}
+                        <td className="text-center p-2.5  text-gray-900">{totals.total}</td>
+                        {isManager && <td className="p-2.5" />}
+                      </tr>
+                    </tfoot>
+                  )}
+                </table>
+              </div>
             </div>
-          </div>
-        )}
+          )}
         </>)}
       </div>
     </div>

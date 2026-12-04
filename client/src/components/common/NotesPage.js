@@ -226,7 +226,7 @@ const NotesPage = () => {
 
   const getCategoryColor = (category) => {
     const colors = {
-      'Personal': { bg: 'bg-blue-100', text: 'text-white ', dot: 'bg-blue-500' },
+      'Personal': { bg: 'bg-blue-100', text: 'text-white ', dot: '0' },
       'Work': { bg: 'bg-green-100', text: 'text-green-600', dot: 'bg-green-500' },
       'Social': { bg: 'bg-yellow-100', text: 'text-yellow-600', dot: 'bg-yellow-500' }
     };
@@ -244,7 +244,7 @@ const NotesPage = () => {
 
   const getTagColor = (tag) => {
     const colors = {
-      'Pending': 'bg-blue-500',
+      'Pending': '0',
       'Onhold': 'bg-red-500',
       'Inprogress': 'bg-yellow-500',
       'Done': 'bg-green-500'
@@ -424,8 +424,8 @@ const NotesPage = () => {
                   setSelectedPriority(null);
                 }}
                 className={`w-full p-2  rounded text-xs    mb-3 transition-smooth ${activeFilter === 'all' && !selectedTag && !selectedPriority
-                    ? 'bg-red-600 text-white hover:bg-red-700'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  ? 'bg-red-600 text-white hover:bg-red-700'
+                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                   }`}
               >
                 All Notes ({notes.length})
@@ -438,8 +438,8 @@ const NotesPage = () => {
                   setSelectedPriority(null);
                 }}
                 className={`w-full text-left p-2  text-xs  rounded flex items-center gap-2 mb-2 transition-smooth ${activeFilter === 'important'
-                    ? 'bg-red-50 text-red   '
-                    : 'text-gray-700 hover:bg-gray-50'
+                  ? 'bg-red-50 text-red   '
+                  : 'text-gray-700 hover:bg-gray-50'
                   }`}
               >
                 <Star size={16} className="text-yellow-400" />
@@ -453,8 +453,8 @@ const NotesPage = () => {
                   setSelectedPriority(null);
                 }}
                 className={`w-full text-left p-2  text-xs  rounded flex items-center gap-2 transition-smooth ${activeFilter === 'trash'
-                    ? 'bg-red-50 text-red   '
-                    : 'text-gray-700 hover:bg-gray-50'
+                  ? 'bg-red-50 text-red   '
+                  : 'text-gray-700 hover:bg-gray-50'
                   }`}
               >
                 <Trash2 size={16} />
@@ -473,8 +473,8 @@ const NotesPage = () => {
                         setSelectedPriority(null);
                       }}
                       className={`flex items-center gap-2 text-xs  w-full p-1  rounded transition-smooth ${selectedTag === tag
-                          ? 'bg-blue-50 text-blue-700  '
-                          : 'text-gray-700 hover:bg-gray-50'
+                        ? ' text-blue-700  '
+                        : 'text-gray-700 hover:bg-gray-50'
                         }`}
                     >
                       <span className={`w-2 h-2 rounded ${getTagColor(tag)}`}></span>
@@ -496,8 +496,8 @@ const NotesPage = () => {
                         setSelectedTag(null);
                       }}
                       className={`px-3 py-1 rounded text-xs   w-full transition-smooth ${selectedPriority === priority
-                          ? `${getPriorityBadge(priority)} border-2`
-                          : getPriorityBadge(priority)
+                        ? `${getPriorityBadge(priority)} border-2`
+                        : getPriorityBadge(priority)
                         }`}
                     >
                       {priority} ({notes.filter(n => n.priority === priority).length})

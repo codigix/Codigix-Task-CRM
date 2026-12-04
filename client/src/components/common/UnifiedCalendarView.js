@@ -203,7 +203,7 @@ const UnifiedCalendarView = () => {
                   key={index}
                   onClick={() => date && setSelectedDate(date)}
                   className={`min-h-24 p-1 rounded  border-2 cursor-pointer transition ${isToday ? 'border-red-500 bg-red-50' :
-                    isSelected ? 'border-blue-500 bg-blue-50' :
+                    isSelected ? 'border-blue-500 ' :
                       'border-gray-200 bg-white hover:border-gray-300'
                     }`}
                 >

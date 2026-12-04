@@ -151,12 +151,12 @@ const SeoGmbDocumentsPage = () => {
 
   const badgeColors = {
     'SRS': 'text-purple-600 bg-purple-50',
-    'BRD': 'text-blue-600 bg-blue-50',
+    'BRD': 'text-blue-600 ',
     'Architecture': 'text-amber-600 bg-amber-50',
     'Design': 'text-teal-600 bg-teal-50',
     'Database': 'text-indigo-600 bg-indigo-50',
     'API': 'text-pink-600 bg-pink-50',
-    'Test Plan': 'text-emerald-600 bg-emerald-50',
+    'Test Plan': 'text-emerald-600 ',
     'Deployment': 'text-orange-600 bg-orange-50',
     'User Manual': 'text-rose-600 bg-rose-50',
     'Security': 'text-green-600 bg-green-50'
@@ -190,9 +190,9 @@ const SeoGmbDocumentsPage = () => {
         {[
           { title: 'Total Documents', val: totalDocuments.toString(), sub: 'Files in library', icon: Folder, color: 'text-indigo-600', bg: 'bg-indigo-50' },
           { title: 'Total Folders', val: totalFolders.toString(), sub: 'Organized folders', icon: FolderOpen, color: 'text-amber-500', bg: 'bg-amber-50' },
-          { title: 'Total Size', val: '8.62 GB', sub: 'Storage used', icon: HardDrive, color: 'text-blue-500', bg: 'bg-blue-50' },
+          { title: 'Total Size', val: '8.62 GB', sub: 'Storage used', icon: HardDrive, color: 'text-blue-500', bg: '' },
           { title: 'PDF Documents', val: pdfDocuments.toString(), sub: 'PDF files', icon: FileText, color: 'text-rose-500', bg: 'bg-rose-50' },
-          { title: 'Recently Added', val: recentDocumentsCount.toString(), sub: 'This week', icon: Clock, color: 'text-emerald-500', bg: 'bg-emerald-50' },
+          { title: 'Recently Added', val: recentDocumentsCount.toString(), sub: 'This week', icon: Clock, color: 'text-emerald-500', bg: '' },
           { title: 'Shared Documents', val: sharedDocuments.toString(), sub: 'Shared files', icon: Users, color: 'text-cyan-500', bg: 'bg-cyan-50' },
         ].map((k, i) => (
           <div key={i} className="bg-white p-2 rounded border border-gray-100  flex items-center gap-2">
@@ -457,7 +457,7 @@ const SeoGmbDocumentsPage = () => {
             <div className="space-y-1">
               {[
                 { label: 'Recent Documents', icon: Clock, color: 'text-indigo-600', bg: 'bg-indigo-50', count: recentDocumentsCount },
-                { label: 'Starred Documents', icon: Star, color: 'text-blue-600', bg: 'bg-blue-50', count: 0 },
+                { label: 'Starred Documents', icon: Star, color: 'text-blue-600', bg: '', count: 0 },
                 { label: 'Shared with Me', icon: Users, color: 'text-indigo-600', bg: 'bg-indigo-50', count: sharedDocuments },
                 { label: 'Trash', icon: Trash2, color: 'text-orange-500', bg: 'bg-orange-50', count: 0 },
               ].map((q, i) => (

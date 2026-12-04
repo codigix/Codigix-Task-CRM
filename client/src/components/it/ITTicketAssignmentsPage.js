@@ -270,10 +270,10 @@ const ITTicketAssignmentsPage = () => {
   const getStatusBadgeClass = (status) => {
     const s = String(status || '').toUpperCase();
     if (s.includes('DONE') || s.includes('COMPLET') || s.includes('CLOSED')) {
-      return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      return ' text-emerald-700 border-emerald-200';
     }
     if (s.includes('PROGRESS')) {
-      return 'bg-blue-50 text-blue-700 border-blue-200';
+      return ' text-blue-700 border-blue-200';
     }
     if (s.includes('REVIEW') || s.includes('TEST')) {
       return 'bg-purple-50 text-purple-700 border-purple-200';
@@ -289,7 +289,7 @@ const ITTicketAssignmentsPage = () => {
     if (p.includes('medium')) {
       return 'bg-amber-50 text-amber-700 border-amber-200';
     }
-    return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+    return ' text-emerald-700 border-emerald-200';
   };
 
   return (
@@ -341,7 +341,7 @@ const ITTicketAssignmentsPage = () => {
               <div className="bg-white p-4 rounded border border-gray-200 shadow-sm">
                 <div className="flex items-center justify-between">
                   <span className="text-xs  text-gray-500 uppercase tracking-wider">Total Tickets</span>
-                  <div className="w-8 h-8 rounded bg-blue-50 text-blue-600 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded  text-blue-600 flex items-center justify-center">
                     <FileText size={16} />
                   </div>
                 </div>
@@ -352,7 +352,7 @@ const ITTicketAssignmentsPage = () => {
               <div className="bg-white p-4 rounded border border-gray-200 shadow-sm">
                 <div className="flex items-center justify-between">
                   <span className="text-xs  text-gray-500 uppercase tracking-wider">In Progress</span>
-                  <div className="w-8 h-8 rounded bg-blue-50 text-blue-600 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded  text-blue-600 flex items-center justify-center">
                     <Clock3 size={16} />
                   </div>
                 </div>
@@ -363,7 +363,7 @@ const ITTicketAssignmentsPage = () => {
               <div className="bg-white p-4 rounded border border-gray-200 shadow-sm">
                 <div className="flex items-center justify-between">
                   <span className="text-xs  text-gray-500 uppercase tracking-wider">Completed</span>
-                  <div className="w-8 h-8 rounded bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded  text-emerald-600 flex items-center justify-center">
                     <CheckCircle2 size={16} />
                   </div>
                 </div>
@@ -515,10 +515,10 @@ const ITTicketAssignmentsPage = () => {
                         <tr
                           key={task.id || idx}
                           onClick={() => setSelectedTicket(task)}
-                          className="hover:bg-blue-50/40 transition cursor-pointer group"
+                          className="hover:/40 transition cursor-pointer group"
                         >
                           <td className="py-3.5 px-4">
-                            <span className=" text-blue-600 bg-blue-50 px-2 py-1 rounded border border-blue-100 group-hover:underline">
+                            <span className=" text-blue-600  px-2 py-1 rounded border border-blue-100 group-hover:underline">
                               {task.key}
                             </span>
                           </td>
@@ -585,7 +585,7 @@ const ITTicketAssignmentsPage = () => {
                           <td className="py-3.5 px-4 text-right" onClick={(e) => e.stopPropagation()}>
                             <button
                               onClick={() => setSelectedTicket(task)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded text-xs  transition"
+                              className="inline-flex items-center gap-1 px-2.5 py-1  text-blue-600 hover:bg-blue-100 rounded text-xs  transition"
                             >
                               <Eye size={13} /> View
                             </button>
@@ -603,7 +603,7 @@ const ITTicketAssignmentsPage = () => {
                             {hasActiveFilters && (
                               <button
                                 onClick={resetFilters}
-                                className="mt-2 px-3 py-1.5 bg-blue-50 text-blue-600 rounded text-xs  hover:bg-blue-100 transition"
+                                className="mt-2 px-3 py-1.5  text-blue-600 rounded text-xs  hover:bg-blue-100 transition"
                               >
                                 Clear All Filters
                               </button>
@@ -677,7 +677,7 @@ const ITTicketAssignmentsPage = () => {
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs  text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">
+                    <span className="text-xs  text-blue-600  px-2 py-0.5 rounded border border-blue-100">
                       {selectedTicket.key}
                     </span>
                     <span className={`text-[10px]  px-2 py-0.5 rounded uppercase tracking-wider border ${selectedTicket.department?.toLowerCase() === 'marketing'
@@ -724,7 +724,7 @@ const ITTicketAssignmentsPage = () => {
                     <div>
                       <h4 className="text-xs  text-gray-500 uppercase tracking-wider">Initiated By</h4>
                       <div className="mt-1 flex items-center gap-2">
-                        <span className="text-xs  text-blue-700 bg-blue-50 px-2.5 py-1 rounded border border-blue-200">
+                        <span className="text-xs  text-blue-700  px-2.5 py-1 rounded border border-blue-200">
                           {selectedTicket.created_by_name || 'System User'}
                         </span>
                       </div>
@@ -766,7 +766,7 @@ const ITTicketAssignmentsPage = () => {
                     <h4 className="text-xs  text-gray-500 uppercase tracking-wider">Assigned To</h4>
                     <div className="mt-1 flex items-center gap-2">
                       {selectedTicket.assigned_to_name ? (
-                        <span className="text-xs  text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded border border-emerald-200">
+                        <span className="text-xs  text-emerald-700  px-2.5 py-1 rounded border border-emerald-200">
                           {selectedTicket.assigned_to_name}
                         </span>
                       ) : (
@@ -812,7 +812,7 @@ const ITTicketAssignmentsPage = () => {
                   setSelectedTicket(null);
                   navigate(`${urlPrefix}/kanban?ticketKey=${encodeURIComponent(selectedTicket.key)}`);
                 }}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs  text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded transition"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs  text-blue-600 hover:text-blue-800 hover: rounded transition"
               >
                 <ArrowUpRight size={14} /> Open in Kanban Board
               </button>

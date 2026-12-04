@@ -479,7 +479,7 @@ const ITIssueDetailsSidebar = ({
                       setAssigneeSearch('');
                       toggleDropdown('details-assignee');
                     }}
-                    className={`flex items-center gap-1.5 px-1.5 py-1 -ml-1 rounded cursor-pointer transition text-gray-800 hover:bg-gray-100/80 min-w-0 ${openDropdown === 'details-assignee' ? 'bg-blue-50 ring-1 ring-blue-300' : ''}`}
+                    className={`flex items-center gap-1.5 px-1.5 py-1 -ml-1 rounded cursor-pointer transition text-gray-800 hover:bg-gray-100/80 min-w-0 ${openDropdown === 'details-assignee' ? ' ring-1 ring-blue-300' : ''}`}
                     title="Click to change assignee"
                   >
                     <div className={`w-5 h-5 rounded flex items-center justify-center text-[10px]  shrink-0 ${!assignee?.name || assignee?.name === 'Unassigned' ? 'bg-gray-200 text-gray-500' : 'bg-blue-100 text-blue-700'}`}>
@@ -531,7 +531,7 @@ const ITIssueDetailsSidebar = ({
                             setAssigneeSearch('');
                             handleUpdate({ assignee: 'Unassigned' });
                           }}
-                          className={`px-3 py-2 hover:bg-blue-50 cursor-pointer flex items-center gap-2.5 transition text-xs ${(!assignee?.name || assignee?.name === 'Unassigned') ? 'bg-[#deebff]  text-blue-900' : 'text-gray-700'}`}
+                          className={`px-3 py-2 hover: cursor-pointer flex items-center gap-2.5 transition text-xs ${(!assignee?.name || assignee?.name === 'Unassigned') ? 'bg-[#deebff]  text-blue-900' : 'text-gray-700'}`}
                         >
                           <div className="w-5 h-5 rounded bg-gray-200 text-gray-500 flex items-center justify-center text-[10px] shrink-0">
                             <User size={12} className="text-gray-500" />
@@ -557,7 +557,7 @@ const ITIssueDetailsSidebar = ({
                               setAssigneeSearch('');
                               handleUpdate({ assignee: uName });
                             }}
-                            className={`px-3 py-2 hover:bg-blue-50 cursor-pointer flex items-center gap-2.5 transition text-xs ${isSelected ? 'bg-[#deebff]  text-blue-900' : 'text-gray-700'}`}
+                            className={`px-3 py-2 hover: cursor-pointer flex items-center gap-2.5 transition text-xs ${isSelected ? 'bg-[#deebff]  text-blue-900' : 'text-gray-700'}`}
                           >
                             <div className="w-5 h-5 rounded bg-blue-100 text-blue-700 flex items-center justify-center text-[10px]  shrink-0">
                               {uInitial}
@@ -602,7 +602,7 @@ const ITIssueDetailsSidebar = ({
                 {currentSubtask ? (
                   <button
                     onClick={onBackToParent}
-                    className="flex items-center gap-1.5 p-1 -ml-1 rounded hover:bg-blue-50 text-blue-600  cursor-pointer transition truncate w-fit"
+                    className="flex items-center gap-1.5 p-1 -ml-1 rounded hover: text-blue-600  cursor-pointer transition truncate w-fit"
                     title="Click to view parent issue"
                   >
                     <CheckSquare size={13} className="shrink-0 text-blue-500" />
@@ -635,7 +635,7 @@ const ITIssueDetailsSidebar = ({
                     setReporterSearch('');
                     toggleDropdown('details-reporter');
                   }}
-                  className={`flex items-center justify-between px-1.5 py-1 -ml-1 rounded cursor-pointer transition text-gray-800 hover:bg-gray-100/80 w-full ${openDropdown === 'details-reporter' ? 'bg-blue-50 ring-1 ring-blue-300' : ''}`}
+                  className={`flex items-center justify-between px-1.5 py-1 -ml-1 rounded cursor-pointer transition text-gray-800 hover:bg-gray-100/80 w-full ${openDropdown === 'details-reporter' ? ' ring-1 ring-blue-300' : ''}`}
                   title="Click to change reporter"
                 >
                   <div className="flex items-center gap-1.5 min-w-0">
@@ -685,7 +685,7 @@ const ITIssueDetailsSidebar = ({
                             setReporterSearch('');
                             handleUpdate({ reporter: 'Unassigned' });
                           }}
-                          className={`px-3 py-2 hover:bg-blue-50 cursor-pointer flex items-center gap-2.5 transition text-xs ${(!reporter?.name || reporter?.name === 'Unassigned') ? 'bg-[#deebff]  text-blue-900' : 'text-gray-700'}`}
+                          className={`px-3 py-2 hover: cursor-pointer flex items-center gap-2.5 transition text-xs ${(!reporter?.name || reporter?.name === 'Unassigned') ? 'bg-[#deebff]  text-blue-900' : 'text-gray-700'}`}
                         >
                           <div className="w-5 h-5 rounded bg-gray-200 text-gray-500 flex items-center justify-center text-[10px] shrink-0">
                             <User size={12} className="text-gray-500" />
@@ -713,7 +713,7 @@ const ITIssueDetailsSidebar = ({
                               setReporterSearch('');
                               handleUpdate({ reporter: uName });
                             }}
-                            className={`px-3 py-2 hover:bg-blue-50 cursor-pointer flex items-center gap-2.5 transition text-xs ${isSelected ? 'bg-[#deebff]  text-blue-900' : 'text-gray-700'}`}
+                            className={`px-3 py-2 hover: cursor-pointer flex items-center gap-2.5 transition text-xs ${isSelected ? 'bg-[#deebff]  text-blue-900' : 'text-gray-700'}`}
                           >
                             <div className="w-5 h-5 rounded bg-blue-100 text-blue-700 flex items-center justify-center text-[10px]  shrink-0">
                               {uInitial}
@@ -817,45 +817,45 @@ const ITIssueDetailsSidebar = ({
             {currentSubtask ? (
               <SubtaskClockRow parentKey={parentIssueKey} subtask={currentSubtask} me={loggedUserName} onStarted={() => setCurrentStatus && setCurrentStatus('In Progress')} />
             ) : (
-            <div className="flex items-center min-h-[32px] gap-2">
-              <span className="w-24 shrink-0 text-gray-500 font-medium text-xs" title="How long this should take. 1d = one working day (9h). Used for efficiency and effort points.">Planned time</span>
-              <div className="flex-1 min-w-0">
-                <input
-                  type="text"
-                  placeholder="e.g. 6h, 2h 30m, 1d"
-                  value={estimateDraft}
-                  disabled={lockSize}
-                  title={lockSize ? lockedTitle : undefined}
-                  onChange={(e) => setEstimateDraft(e.target.value)}
-                  onBlur={commitEstimate}
-                  onKeyDown={commitOnEnter(commitEstimate)}
-                  className={`text-xs border border-gray-300 rounded px-2 py-1 outline-none text-gray-700 bg-white font-medium w-full ${lockedCls}`}
-                />
-                {standard && (
-                  <div className="text-[10px] text-gray-500 mt-1 leading-snug">
-                    Standard for {standard.workType}: {standard.hours} h
-                    {!canManage && <> · up to {Math.round(standard.limitHours * 100) / 100} h without approval</>}
-                    {!canManage && toHours(estimateDraft) > standard.hours * 1.25 && (
-                      <span className="text-amber-600"> · above the standard: HR sees plans well over it</span>
-                    )}
-                    {issue?.original_estimate && !Number(issue?.estimate_approved) && toHours(issue.original_estimate) > 0 && (
-                      <> · scored on the standard until a manager sets the plan</>
-                    )}
-                  </div>
-                )}
-                {issue?.requested_estimate && (
-                  <div className="mt-1.5 p-1.5 rounded border border-amber-200 bg-amber-50 text-[11px] text-amber-900">
-                    {issue.estimate_requested_by || 'Someone'} asked for <strong>{issue.requested_estimate}</strong>. Waiting for a manager.
-                    {canManage && (
-                      <div className="flex gap-1.5 mt-1">
-                        <button type="button" onClick={() => reviewEstimate('approved')} className="px-2 py-0.5 rounded bg-green-600 text-white text-[10px] font-semibold hover:bg-green-700 cursor-pointer">Approve</button>
-                        <button type="button" onClick={() => reviewEstimate('rejected')} className="px-2 py-0.5 rounded border border-red-300 text-red-700 text-[10px] font-semibold hover:bg-red-50 cursor-pointer">Reject</button>
-                      </div>
-                    )}
-                  </div>
-                )}
+              <div className="flex items-center min-h-[32px] gap-2">
+                <span className="w-24 shrink-0 text-gray-500 font-medium text-xs" title="How long this should take. 1d = one working day (9h). Used for efficiency and effort points.">Planned time</span>
+                <div className="flex-1 min-w-0">
+                  <input
+                    type="text"
+                    placeholder="e.g. 6h, 2h 30m, 1d"
+                    value={estimateDraft}
+                    disabled={lockSize}
+                    title={lockSize ? lockedTitle : undefined}
+                    onChange={(e) => setEstimateDraft(e.target.value)}
+                    onBlur={commitEstimate}
+                    onKeyDown={commitOnEnter(commitEstimate)}
+                    className={`text-xs border border-gray-300 rounded px-2 py-1 outline-none text-gray-700 bg-white font-medium w-full ${lockedCls}`}
+                  />
+                  {standard && (
+                    <div className="text-[10px] text-gray-500 mt-1 leading-snug">
+                      Standard for {standard.workType}: {standard.hours} h
+                      {!canManage && <> · up to {Math.round(standard.limitHours * 100) / 100} h without approval</>}
+                      {!canManage && toHours(estimateDraft) > standard.hours * 1.25 && (
+                        <span className="text-amber-600"> · above the standard: HR sees plans well over it</span>
+                      )}
+                      {issue?.original_estimate && !Number(issue?.estimate_approved) && toHours(issue.original_estimate) > 0 && (
+                        <> · scored on the standard until a manager sets the plan</>
+                      )}
+                    </div>
+                  )}
+                  {issue?.requested_estimate && (
+                    <div className="mt-1.5 p-1.5 rounded border border-amber-200 bg-amber-50 text-[11px] text-amber-900">
+                      {issue.estimate_requested_by || 'Someone'} asked for <strong>{issue.requested_estimate}</strong>. Waiting for a manager.
+                      {canManage && (
+                        <div className="flex gap-1.5 mt-1">
+                          <button type="button" onClick={() => reviewEstimate('approved')} className="px-2 py-0.5 rounded bg-green-600 text-white text-[10px] font-semibold hover:bg-green-700 cursor-pointer">Approve</button>
+                          <button type="button" onClick={() => reviewEstimate('rejected')} className="px-2 py-0.5 rounded border border-red-300 text-red-700 text-[10px] font-semibold hover:bg-red-50 cursor-pointer">Reject</button>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
             )}
 
             {/* Timer Start Time */}
@@ -866,7 +866,7 @@ const ITIssueDetailsSidebar = ({
                   <span className="text-xs text-emerald-600 font-medium flex items-center gap-1">
                     <span className="relative flex h-2 w-2 mr-1">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded bg-emerald-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded h-2 w-2 bg-emerald-500"></span>
+                      <span className="relative inline-flex rounded h-2 w-2 0"></span>
                     </span>
                     {new Date(issue.timer_start_time).toLocaleString()}
                   </span>
@@ -877,61 +877,61 @@ const ITIssueDetailsSidebar = ({
             {/* Effort points, method and review status: admins and HR only */}
             {canSeeEffort() && (
               <>
-            {/* Effort Points */}
-            <div className="flex items-center min-h-[32px] gap-2">
-              <span className="w-24 shrink-0 text-gray-500 font-medium text-xs flex items-center justify-between" title="Total performance value of this task">
-                Effort Points
-                <button
-                  onClick={handleAutoCalculatePoints}
-                  disabled={loadingPoints || !canManage}
-                  title="Recalculate on the server from the kind of work and the priority"
-                  className="p-1 text-emerald-500 hover:bg-emerald-50 rounded transition disabled:opacity-50"
-                >
-                  <Sparkles size={14} className={loadingPoints ? "animate-spin" : ""} />
-                </button>
-              </span>
-              <div className="flex-1 min-w-0 flex items-center gap-2">
-                <span className="text-sm font-semibold text-gray-900 tabular-nums" title="Calculated by the system from the kind of work and the priority">{Number(effortPoints || 0)}</span>
-                <span className="text-xs text-gray-400">pts</span>
-                <span className="text-[10px] text-gray-400 truncate" title={pointsInfo ? `Standard size of ${pointsInfo.workType}: ${pointsInfo.sizeHours} h x priority weight ${pointsInfo.weight}` : 'Calculated by the system'}>
-                  {pointsInfo
-                    ? (String(issue?.type || '').toLowerCase() === 'meeting' ? 'meetings earn no points' : `${pointsInfo.workType} ${pointsInfo.sizeHours} h × ${pointsInfo.weight}${pointsInfo.sizeKnown ? '' : ' (no standard size set)'}`)
-                    : 'calculated automatically'}
-                </span>
-              </div>
-            </div>
-
-            {/* Contribution Method */}
-            <div className="flex items-center min-h-[32px] gap-2">
-              <span className="w-24 shrink-0 text-gray-500 font-medium text-xs">Method</span>
-              <div className="flex-1 min-w-0">
-                <select
-                  value={contributionMethod || 'WORK_BREAKDOWN'}
-                  onChange={(e) => {
-                    if (setContributionMethod) setContributionMethod(e.target.value);
-                    handleUpdate({ contribution_method: e.target.value });
-                  }}
-                  className="text-xs border border-gray-300 rounded px-2 py-1 outline-none text-gray-700 bg-white font-medium cursor-pointer w-full"
-                >
-                  <option value="WORK_BREAKDOWN">Work Breakdown (Subtasks)</option>
-                  <option value="TIME_BASED">Time Log Fallback</option>
-                  <option value="MANAGER_ALLOCATED">Manual Allocation</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Contribution Status */}
-            <div className="flex items-center min-h-[32px] gap-2">
-              <span className="w-24 shrink-0 text-gray-500 font-medium text-xs">Perf Review</span>
-              <div className="flex-1 min-w-0">
-                <div className={`text-xs px-2 py-1 rounded inline-flex items-center  ${contributionReviewStatus === 'Approved' ? 'bg-emerald-100 text-emerald-700' :
-                  contributionReviewStatus === 'Rejected' ? 'bg-red-100 text-red-700' :
-                    'bg-yellow-100 text-yellow-700'
-                  }`}>
-                  {contributionReviewStatus || 'Pending'}
+                {/* Effort Points */}
+                <div className="flex items-center min-h-[32px] gap-2">
+                  <span className="w-24 shrink-0 text-gray-500 font-medium text-xs flex items-center justify-between" title="Total performance value of this task">
+                    Effort Points
+                    <button
+                      onClick={handleAutoCalculatePoints}
+                      disabled={loadingPoints || !canManage}
+                      title="Recalculate on the server from the kind of work and the priority"
+                      className="p-1 text-emerald-500 hover: rounded transition disabled:opacity-50"
+                    >
+                      <Sparkles size={14} className={loadingPoints ? "animate-spin" : ""} />
+                    </button>
+                  </span>
+                  <div className="flex-1 min-w-0 flex items-center gap-2">
+                    <span className="text-sm font-semibold text-gray-900 tabular-nums" title="Calculated by the system from the kind of work and the priority">{Number(effortPoints || 0)}</span>
+                    <span className="text-xs text-gray-400">pts</span>
+                    <span className="text-[10px] text-gray-400 truncate" title={pointsInfo ? `Standard size of ${pointsInfo.workType}: ${pointsInfo.sizeHours} h x priority weight ${pointsInfo.weight}` : 'Calculated by the system'}>
+                      {pointsInfo
+                        ? (String(issue?.type || '').toLowerCase() === 'meeting' ? 'meetings earn no points' : `${pointsInfo.workType} ${pointsInfo.sizeHours} h × ${pointsInfo.weight}${pointsInfo.sizeKnown ? '' : ' (no standard size set)'}`)
+                        : 'calculated automatically'}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            </div>
+
+                {/* Contribution Method */}
+                <div className="flex items-center min-h-[32px] gap-2">
+                  <span className="w-24 shrink-0 text-gray-500 font-medium text-xs">Method</span>
+                  <div className="flex-1 min-w-0">
+                    <select
+                      value={contributionMethod || 'WORK_BREAKDOWN'}
+                      onChange={(e) => {
+                        if (setContributionMethod) setContributionMethod(e.target.value);
+                        handleUpdate({ contribution_method: e.target.value });
+                      }}
+                      className="text-xs border border-gray-300 rounded px-2 py-1 outline-none text-gray-700 bg-white font-medium cursor-pointer w-full"
+                    >
+                      <option value="WORK_BREAKDOWN">Work Breakdown (Subtasks)</option>
+                      <option value="TIME_BASED">Time Log Fallback</option>
+                      <option value="MANAGER_ALLOCATED">Manual Allocation</option>
+                    </select>
+                  </div>
+                </div>
+
+                {/* Contribution Status */}
+                <div className="flex items-center min-h-[32px] gap-2">
+                  <span className="w-24 shrink-0 text-gray-500 font-medium text-xs">Perf Review</span>
+                  <div className="flex-1 min-w-0">
+                    <div className={`text-xs px-2 py-1 rounded inline-flex items-center  ${contributionReviewStatus === 'Approved' ? 'bg-emerald-100 text-emerald-700' :
+                      contributionReviewStatus === 'Rejected' ? 'bg-red-100 text-red-700' :
+                        'bg-yellow-100 text-yellow-700'
+                      }`}>
+                      {contributionReviewStatus || 'Pending'}
+                    </div>
+                  </div>
+                </div>
 
               </>
             )}

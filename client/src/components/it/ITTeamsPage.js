@@ -28,7 +28,7 @@ const api = async (path, opts = {}) => {
 const LEVELS = {
   overloaded: { label: 'Overloaded', bar: 'bg-red-500', chip: 'bg-red-50 text-red-700 ring-red-200', hint: 'More planned work this week than working hours' },
   busy: { label: 'Busy', bar: 'bg-amber-500', chip: 'bg-amber-50 text-amber-800 ring-amber-200', hint: '80–100% of the week planned' },
-  balanced: { label: 'Balanced', bar: 'bg-emerald-500', chip: 'bg-emerald-50 text-emerald-700 ring-emerald-200', hint: '40–80% of the week planned' },
+  balanced: { label: 'Balanced', bar: '0', chip: ' text-emerald-700 ring-emerald-200', hint: '40–80% of the week planned' },
   light: { label: 'Light', bar: 'bg-sky-500', chip: 'bg-sky-50 text-sky-700 ring-sky-200', hint: 'Under 40% of the week planned' },
   idle: { label: 'No open work', bar: 'bg-gray-300', chip: 'bg-gray-100 text-gray-600 ring-gray-200', hint: 'Nothing open assigned' }
 };
@@ -152,7 +152,7 @@ function TeamModal({ team, data, onClose, onSaved }) {
               {peopleList.map(p => {
                 const m = form.members.find(x => x.userId === p.id);
                 return (
-                  <div key={p.id} className={`flex items-center gap-2 px-2.5 py-1.5 ${m ? 'bg-blue-50/40' : ''}`}>
+                  <div key={p.id} className={`flex items-center gap-2 px-2.5 py-1.5 ${m ? '/40' : ''}`}>
                     <input type="checkbox" checked={Boolean(m)} onChange={() => toggleMember(p)} aria-label={`Add ${p.name}`} />
                     <Avatar name={p.name} id={p.id} size="w-6 h-6" text="text-[9px]" />
                     <span className="min-w-0 flex-1"><span className="block text-[13px] truncate">{p.name}</span><span className="block text-[11px] text-gray-500 truncate">{p.department}</span></span>
@@ -190,7 +190,7 @@ function PersonPanel({ person, capacity, onClose, onTicket }) {
             <div className="text-[16px] font-semibold text-gray-900 truncate">{person.name}</div>
             <div className="text-xs text-gray-500 truncate">{[person.title, person.department, person.email].filter(Boolean).join(' · ')}</div>
             <div className="flex flex-wrap gap-1 mt-1.5">
-              <span className={`text-[11px] px-1.5 py-0.5 rounded ring-1 ring-inset ${L.chip}`}>{L.label}</span>
+              <span className={`text-[11px]  ${L.chip}`}>{L.label}</span>
               {person.teams.map(t => <span key={t.id} className="text-[11px] px-1.5 py-0.5 rounded bg-gray-100 text-gray-700">{t.name}</span>)}
             </div>
           </div>
@@ -198,7 +198,7 @@ function PersonPanel({ person, capacity, onClose, onTicket }) {
         </div>
         <div className="flex-1 overflow-y-auto p-5 space-y-5">
           {person.working && (
-            <button onClick={() => onTicket(person.working.key)} className="w-full text-left p-3 rounded border border-emerald-200 bg-emerald-50/60 cursor-pointer">
+            <button onClick={() => onTicket(person.working.key)} className="w-full text-left p-3 rounded border border-emerald-200 /60 cursor-pointer">
               <div className="text-[11px] font-semibold text-emerald-800 flex items-center gap-1"><PlayCircle size={12} /> Working now · {sinceText(person.working.since)}</div>
               <div className="text-[13px] text-gray-800 truncate mt-0.5"><span className="font-mono text-[11px] text-gray-500">{person.working.key}</span> {person.working.title}</div>
             </button>
@@ -394,12 +394,12 @@ const ITTeamsPage = ({ department }) => {
             <tbody className="divide-y divide-gray-100">
               {people.length === 0 && <tr><td colSpan={COLS.length} className="py-10 text-center text-sm text-gray-500">No one matches these filters.</td></tr>}
               {people.map(p => (
-                <tr key={p.id} onClick={() => setPerson(p)} className="hover:bg-blue-50/40 cursor-pointer">
+                <tr key={p.id} onClick={() => setPerson(p)} className="hover:/40 cursor-pointer">
                   <td className="py-2.5 px-3">
                     <div className="flex items-center gap-2.5">
                       <span className="relative">
                         <Avatar name={p.name} id={p.id} />
-                        {p.working && <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded bg-emerald-500 border-2 border-white" title={`Working on ${p.working.key}`} />}
+                        {p.working && <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded 0 border-2 border-white" title={`Working on ${p.working.key}`} />}
                       </span>
                       <div className="min-w-0">
                         <div className="font-medium text-gray-900 truncate flex items-center gap-1">{p.name}{p.isManager && <Crown size={11} className="text-amber-500" title="Manager" />}</div>
@@ -461,7 +461,7 @@ const ITTeamsPage = ({ department }) => {
                         <button key={m.userId} onClick={() => setPerson(data.people.find(p => p.id === m.userId))} className="w-full flex items-center gap-2 text-left hover:bg-gray-50 rounded px-1 py-0.5 cursor-pointer">
                           <Avatar name={m.name} id={m.userId} size="w-6 h-6" text="text-[9px]" />
                           <span className="text-[12px] text-gray-800 truncate flex-1">{m.name}<span className="text-gray-400"> · {m.role || 'Member'}</span></span>
-                          <span className={`text-[10px] px-1.5 py-0.5 rounded ring-1 ring-inset ${LEVELS[m.level]?.chip}`}>{m.loadPct}%</span>
+                          <span className={`text-[10px]  ${LEVELS[m.level]?.chip}`}>{m.loadPct}%</span>
                         </button>
                       ))}
                     </div>
@@ -470,7 +470,7 @@ const ITTeamsPage = ({ department }) => {
                 <div className="mt-3 pt-3 border-t border-gray-100">
                   <div className="text-[11px] text-gray-500 mb-1 flex items-center gap-1"><Folder size={11} /> Projects ({t.projects.length})</div>
                   <div className="flex flex-wrap gap-1">
-                    {t.projects.length === 0 ? <span className="text-[12px] text-gray-400">None</span> : t.projects.map(p => <span key={p.id} className="text-[11px] px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">{p.name}</span>)}
+                    {t.projects.length === 0 ? <span className="text-[12px] text-gray-400">None</span> : t.projects.map(p => <span key={p.id} className="text-[11px] px-1.5 py-0.5 rounded  text-blue-700">{p.name}</span>)}
                   </div>
                 </div>
               </div>

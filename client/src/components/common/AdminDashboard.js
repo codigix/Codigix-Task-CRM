@@ -327,7 +327,7 @@ export default function AdminDashboard() {
                 </thead>
                 <tbody>
                   {data.team.map(m => (
-                    <tr key={m.id} onClick={open(`${m.name}: open tasks`, { type: 'tasks', filter: 'open', person: m.name }, `${m.role} · ${m.department}`)} className="border-b border-gray-100 last:border-0 hover:bg-blue-50/40 cursor-pointer">
+                    <tr key={m.id} onClick={open(`${m.name}: open tasks`, { type: 'tasks', filter: 'open', person: m.name }, `${m.role} · ${m.department}`)} className="border-b border-gray-100 last:border-0 hover:/40 cursor-pointer">
                       <td className="py-2 px-4">
                         <div className="font-medium text-gray-900">{m.name}</div>
                         <div className="text-[11px] text-gray-500">{m.role} · {m.department}</div>
@@ -365,7 +365,7 @@ export default function AdminDashboard() {
                 </thead>
                 <tbody>
                   {pr.list.map(x => (
-                    <tr key={x.id} onClick={open(`${x.name}: tasks`, { type: 'tasks', filter: 'all', projectId: x.id }, x.status)} className="border-b border-gray-100 last:border-0 hover:bg-blue-50/40 cursor-pointer">
+                    <tr key={x.id} onClick={open(`${x.name}: tasks`, { type: 'tasks', filter: 'all', projectId: x.id }, x.status)} className="border-b border-gray-100 last:border-0 hover:/40 cursor-pointer">
                       <td className="py-2 px-4 font-medium text-gray-900 truncate max-w-[220px]" title={x.name}>{x.name}</td>
                       <td className="py-2 px-3 text-xs text-gray-700">{x.status}</td>
                       <td className="py-2 px-3">

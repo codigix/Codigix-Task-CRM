@@ -13,9 +13,9 @@ import { API_BASE_URL } from '../../config/environment';
  */
 
 const KIND_STYLE = {
-  Created: { icon: PlusCircle, tone: 'text-emerald-700 bg-emerald-50', label: 'Created' },
-  Status: { icon: ArrowRightLeft, tone: 'text-blue-700 bg-blue-50', label: 'Status' },
-  Assignment: { icon: UserCheck, tone: 'text-violet-700 bg-violet-50', label: 'Assignment' },
+  Created: { icon: PlusCircle, tone: 'text-emerald-700 ', label: 'Created' },
+  Status: { icon: ArrowRightLeft, tone: 'text-blue-700 ', label: 'Status' },
+  Assignment: { icon: UserCheck, tone: 'text-violet-700 ', label: 'Assignment' },
   Dates: { icon: CalendarClock, tone: 'text-amber-800 bg-amber-50', label: 'Dates' },
   'Planned time': { icon: Hourglass, tone: 'text-orange-700 bg-orange-50', label: 'Planned time' },
   Edited: { icon: Pencil, tone: 'text-gray-700 bg-gray-100', label: 'Edited' },
@@ -57,7 +57,7 @@ const ValueChange = ({ from, to }) => (
   <span className="inline-flex items-center gap-1 flex-wrap">
     {from != null && <span className="px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 line-through decoration-gray-400 max-w-[220px] truncate" title={String(from)}>{showValue(from)}</span>}
     {from != null && <span className="text-gray-400">→</span>}
-    <span className="px-1.5 py-0.5 rounded bg-blue-50 text-blue-800 max-w-[220px] truncate" title={String(to ?? '')}>{showValue(to)}</span>
+    <span className="px-1.5 py-0.5 rounded  text-blue-800 max-w-[220px] truncate" title={String(to ?? '')}>{showValue(to)}</span>
   </span>
 );
 
@@ -217,7 +217,7 @@ export default function ITActivitiesPage() {
             const isSel = selected?.id === r.id;
             return (
               <div key={r.id} onClick={() => setSelected(r)}
-                className={`flex gap-3 px-4 py-2.5 border-b border-gray-100 last:border-0 cursor-pointer ${isSel ? 'bg-blue-50/60' : 'hover:bg-gray-50'}`}>
+                className={`flex gap-3 px-4 py-2.5 border-b border-gray-100 last:border-0 cursor-pointer ${isSel ? '/60' : 'hover:bg-gray-50'}`}>
                 <span className={`w-7 h-7 rounded flex items-center justify-center shrink-0 ${style.tone}`}><Icon size={14} /></span>
                 <div className="flex-1 min-w-0">
                   <div className="text-[13px] text-gray-800 leading-snug">

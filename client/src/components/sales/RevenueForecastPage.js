@@ -160,7 +160,7 @@ const RevenueForecastPage = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white p-3 rounded border border-gray-200 ">
           <div className="flex justify-between items-start mb-4">
-            <div className="p-2 bg-blue-50 text-blue-600 rounded">
+            <div className="p-2  text-blue-600 rounded">
               <DollarSign size={20} />
             </div>
             <span className="flex items-center gap-1 text-green-600 text-xs ">
@@ -221,7 +221,7 @@ const RevenueForecastPage = () => {
             </div>
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded bg-blue-500" />
+                <div className="w-3 h-3 rounded 0" />
                 <span className="text-xs text-gray-500  ">Projected</span>
               </div>
               <div className="flex items-center gap-2">
@@ -292,7 +292,7 @@ const RevenueForecastPage = () => {
                 </div>
                 <div className="h-1.5 w-full bg-gray-100 rounded overflow-hidden">
                   <div
-                    className="h-full bg-blue-500 rounded"
+                    className="h-full 0 rounded"
                     style={{ width: `${(stage.value / metrics.totalPipeline) * 100}%`, backgroundColor: COLORS[i] }}
                   />
                 </div>
@@ -328,7 +328,7 @@ const RevenueForecastPage = () => {
                   <tr key={i} className="hover:bg-gray-50/50 transition-colors">
                     <td className="px-4 py-3 font-medium text-gray-900">{deal.deal_name || deal.name}</td>
                     <td className="px-4 py-3">
-                      <span className="px-2 py-0.5 rounded text-xs  bg-blue-50 text-blue-700 border border-blue-100">
+                      <span className="px-2 py-0.5 rounded text-xs   text-blue-700 border border-blue-100">
                         {deal.stage}
                       </span>
                     </td>

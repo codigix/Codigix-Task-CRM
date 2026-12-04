@@ -197,7 +197,7 @@ const CompleteSprintModal = ({ isOpen, sprints, initialSprintId, onCancel, onCom
                           <label key={s.id} className="flex items-center gap-2.5 px-3 py-1.5 text-[13px] hover:bg-gray-50 cursor-pointer">
                             <input type="checkbox" checked={picked.has(String(s.id))} onChange={() => toggle(String(s.id))} />
                             <span className="flex-1 min-w-0 truncate text-gray-800">{s.name}</span>
-                            <span className={`shrink-0 text-[11px] px-1.5 py-0.5 rounded ${ended ? 'bg-red-50 text-red-700' : 'bg-emerald-50 text-emerald-700'}`}>
+                            <span className={`shrink-0 text-[11px] px-1.5 py-0.5 rounded ${ended ? 'bg-red-50 text-red-700' : ' text-emerald-700'}`}>
                               {ended ? `Ended ${fmtDay(s.end_date)}` : s.end_date ? `Runs to ${fmtDay(s.end_date)}` : 'No end date'}
                             </span>
                             <span className="shrink-0 w-24 text-right text-[11px] text-gray-500">{t.done} done · {t.open} open</span>

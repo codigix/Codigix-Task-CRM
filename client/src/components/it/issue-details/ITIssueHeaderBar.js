@@ -116,8 +116,8 @@ const ITIssueHeaderBar = ({
         <button
           onClick={handleWatchToggle}
           className={`flex items-center gap-1 px-2.5 py-1 text-xs rounded border transition ${isWatching
-              ? 'bg-blue-50 text-blue-600 border-blue-200 hover:bg-blue-100'
-              : 'bg-white text-gray-600 border-gray-300 hover:bg-gray-50'
+            ? ' text-blue-600 border-blue-200 hover:bg-blue-100'
+            : 'bg-white text-gray-600 border-gray-300 hover:bg-gray-50'
             }`}
         >
           <Eye size={13} />

@@ -6,10 +6,10 @@ import { ProofAttachments } from '../../common/TransitionProofModal';
 // Comments saved when a task is submitted for review (proof of work) or signed off as Done.
 const PROOF_BADGE = {
   evidence: { text: 'Proof of work', cls: 'bg-purple-50 text-purple-800 ring-purple-200' },
-  approval: { text: 'Approved · Done', cls: 'bg-emerald-50 text-emerald-800 ring-emerald-200' }
+  approval: { text: 'Approved · Done', cls: ' text-emerald-800 ring-emerald-200' }
 };
 const ProofBadge = ({ kind }) => (PROOF_BADGE[kind]
-  ? <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded ring-1 ring-inset ${PROOF_BADGE[kind].cls}`}>{PROOF_BADGE[kind].text}</span>
+  ? <span className={`text-[10px] font-medium  ${PROOF_BADGE[kind].cls}`}>{PROOF_BADGE[kind].text}</span>
   : null);
 
 // "2 hours ago" style stamps, matching how Jira presents activity.
@@ -404,7 +404,7 @@ const ITIssueActivityTabs = ({
                           {entry.old_value || 'None'}
                         </span>
                         <span className="text-gray-400 text-[10px]">→</span>
-                        <span className="px-1.5 py-0.5 bg-blue-50 text-blue-700 rounded text-[10px] font-medium max-w-[200px] truncate">
+                        <span className="px-1.5 py-0.5  text-blue-700 rounded text-[10px] font-medium max-w-[200px] truncate">
                           {entry.new_value || 'None'}
                         </span>
                       </div>
@@ -463,7 +463,7 @@ const ITIssueActivityTabs = ({
                       {entry.old_value || 'None'}
                     </span>
                     <span className="text-gray-400 text-[10px]">→</span>
-                    <span className="px-1.5 py-0.5 bg-blue-50 text-blue-700 rounded text-[10px] font-medium max-w-[200px] truncate">
+                    <span className="px-1.5 py-0.5  text-blue-700 rounded text-[10px] font-medium max-w-[200px] truncate">
                       {entry.new_value || 'None'}
                     </span>
                   </div>
@@ -479,7 +479,7 @@ const ITIssueActivityTabs = ({
       {activeTab === 'Work log' && (() => {
         const verdictStyle = {
           'On plan': 'bg-green-50 text-green-800 border-green-200',
-          'Under plan': 'bg-emerald-50 text-emerald-800 border-emerald-200',
+          'Under plan': ' text-emerald-800 border-emerald-200',
           'Over plan': 'bg-red-50 text-red-800 border-red-200',
           'Not started': 'bg-gray-50 text-gray-600 border-gray-200',
           'No plan': 'bg-amber-50 text-amber-800 border-amber-200'
@@ -492,8 +492,8 @@ const ITIssueActivityTabs = ({
         const pctUsed = planned ? Math.round((((isSub ? worklogData.mainSpentSeconds || 0 : logged) + (timer.running ? liveElapsed : 0)) / planned) * 100) : null;
         const hm = (sec) => { const v = Math.max(0, Math.round(sec)); const h = Math.floor(v / 3600); const m = Math.floor((v % 3600) / 60); return h ? `${h}h ${m}m` : `${m}m`; };
         const sourceBadge = {
-          automatic: 'bg-blue-50 text-blue-700 border-blue-200',
-          timer: 'bg-violet-50 text-violet-700 border-violet-200',
+          automatic: ' text-blue-700 border-blue-200',
+          timer: ' text-violet-700 border-violet-200',
           manual: 'bg-gray-50 text-gray-600 border-gray-200',
           testing: 'bg-teal-50 text-teal-700 border-teal-200'
         };

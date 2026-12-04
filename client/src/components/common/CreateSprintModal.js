@@ -282,7 +282,7 @@ const CreateSprintModal = ({ isOpen, defaultName, defaultDepartment = 'IT', isMa
                         setIsProjectDropdownOpen(false);
                         setProjectSearch('');
                       }}
-                      className={`w-full text-left px-3 py-2.5 text-[13px] flex items-center justify-between transition ${projectId === '' ? 'bg-blue-50/70 text-blue-700 font-medium' : 'text-gray-700 hover:bg-gray-50'
+                      className={`w-full text-left px-3 py-2.5 text-[13px] flex items-center justify-between transition ${projectId === '' ? '/70 text-blue-700 font-medium' : 'text-gray-700 hover:bg-gray-50'
                         }`}
                     >
                       <div className="flex items-center gap-2">
@@ -309,7 +309,7 @@ const CreateSprintModal = ({ isOpen, defaultName, defaultDepartment = 'IT', isMa
                             setProjectSearch('');
                           }}
                           className={`w-full text-left px-3 py-2 text-[13px] flex items-center justify-between transition ${isSelected
-                            ? 'bg-blue-50/70 text-blue-700 font-medium'
+                            ? '/70 text-blue-700 font-medium'
                             : 'text-gray-800 hover:bg-gray-50'
                             }`}
                         >

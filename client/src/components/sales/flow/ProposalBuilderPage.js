@@ -72,7 +72,7 @@ function OptionCard({ option, onChange, onRemove, services, disabled }) {
   const gst = (base * (Number(option.gstPct) || 0)) / 100;
   const monthly = option.billing === 'monthly';
   return (
-    <div className="border border-blue-200 rounded bg-blue-50/20 p-3 space-y-3">
+    <div className="border border-blue-200 rounded /20 p-3 space-y-3">
       <div className="flex items-center gap-2">
         <span className="w-7 h-7 rounded bg-red-600 text-white text-xs font-bold flex items-center justify-center shrink-0">{option.key}</span>
         <input disabled={disabled} value={option.name} onChange={e => set({ name: e.target.value })} placeholder="e.g. Partial Modules (Option A) or Growth Plan" className={`${inputCls} font-semibold`} />
@@ -168,7 +168,7 @@ function MkVariant({ v, onChange, onRemove, canRemove, services, disabled }) {
   };
   const base = variantBase(v);
   return (
-    <div className="border border-blue-200 rounded bg-blue-50/20 p-3 space-y-2.5">
+    <div className="border border-blue-200 rounded /20 p-3 space-y-2.5">
       <div className="grid md:grid-cols-[1fr_130px_150px_auto] gap-2 items-end">
         <div><label className={labelCls}>Name of this price (optional)</label><input disabled={disabled} value={v.label || ''} onChange={e => set({ label: e.target.value })} placeholder="e.g. Basic" className={inputCls} /></div>
         <div><label className={labelCls}>Price from</label><Select disabled={disabled} value={v.priceMode} onChange={e => set({ priceMode: e.target.value })} className={inputCls}><option value="fixed">Typed price</option><option value="lines">Quantity × rate</option></Select></div>
@@ -496,7 +496,7 @@ export default function ProposalBuilderPage() {
             {optionsTotals.length === 0 ? <div className="text-[12.5px] text-gray-500 p-4">No options yet.</div> : (
               <ul className="divide-y divide-gray-100">{optionsTotals.map(o => (
                 <li key={o.key} className="px-4 py-2.5 text-[12.5px]">
-                  <div className="flex items-center justify-between gap-2"><span className="font-medium truncate">{p.kind === 'marketing' ? '' : `${o.key}. `}{o.name || 'Untitled option'}</span>{(p.kind === 'marketing' ? (c.chosen || []).includes(o.key) : p.chosenOption === o.key) && <Badge text="Chosen" tone="bg-emerald-50 text-emerald-800 ring-emerald-200" />}</div>
+                  <div className="flex items-center justify-between gap-2"><span className="font-medium truncate">{p.kind === 'marketing' ? '' : `${o.key}. `}{o.name || 'Untitled option'}</span>{(p.kind === 'marketing' ? (c.chosen || []).includes(o.key) : p.chosenOption === o.key) && <Badge text="Chosen" tone=" text-emerald-800 ring-emerald-200" />}</div>
                   <div className="text-gray-600 tabular-nums">{o.base > 0 ? `${money(o.base)}${o.monthly ? ' / month' : ''} + ${o.gstPct}% GST` : 'Price not set'}</div>
                   {p.kind !== 'marketing' && p.status === 'Accepted' && p.chosenOption === o.key && !p.quotationId && <button onClick={() => createQuotation(c.options.find(x => x.key === o.key))} disabled={!!busy} className={`${btn.green} mt-1.5`}>{busy === 'quote' ? <Loader2 size={13} className="animate-spin" /> : <Receipt size={13} />} Create quotation</button>}
                 </li>
@@ -540,8 +540,8 @@ function AcceptModal({ options, onClose, onConfirm, multi }) {
     <Modal title="Client accepted" onClose={onClose} width="max-w-md" footer={<><button onClick={onClose} className={btn.ghost}>Cancel</button><button onClick={async () => { try { await onConfirm(opt); } catch (e) { setError(e.message); } }} className={btn.green}>Save</button></>}>
       <div className="space-y-2">
         <label className={labelCls}>{multi ? 'Which services did the client agree to?' : 'Which option did they choose?'}</label>
-        {multi ? options.map(o => <label key={o.key} className={`flex items-center gap-2 border rounded px-3 py-2 cursor-pointer text-[13px] ${opt.includes(o.key) ? 'border-blue-500 bg-blue-50/40' : 'border-gray-200'}`}><input type="checkbox" checked={opt.includes(o.key)} onChange={() => setOpt(x => (x.includes(o.key) ? x.filter(k => k !== o.key) : [...x, o.key]))} /> <span className="flex-1">{o.name}</span><span className="text-gray-500 tabular-nums text-[12px]">{money(o.base)} / month</span></label>)
-          : options.map(o => <label key={o.key} className={`flex items-center gap-2 border rounded px-3 py-2 cursor-pointer text-[13px] ${opt === o.key ? 'border-blue-500 bg-blue-50/40' : 'border-gray-200'}`}><input type="radio" checked={opt === o.key} onChange={() => setOpt(o.key)} /> {o.key}. {o.name}</label>)}
+        {multi ? options.map(o => <label key={o.key} className={`flex items-center gap-2 border rounded px-3 py-2 cursor-pointer text-[13px] ${opt.includes(o.key) ? 'border-blue-500 /40' : 'border-gray-200'}`}><input type="checkbox" checked={opt.includes(o.key)} onChange={() => setOpt(x => (x.includes(o.key) ? x.filter(k => k !== o.key) : [...x, o.key]))} /> <span className="flex-1">{o.name}</span><span className="text-gray-500 tabular-nums text-[12px]">{money(o.base)} / month</span></label>)
+          : options.map(o => <label key={o.key} className={`flex items-center gap-2 border rounded px-3 py-2 cursor-pointer text-[13px] ${opt === o.key ? 'border-blue-500 /40' : 'border-gray-200'}`}><input type="radio" checked={opt === o.key} onChange={() => setOpt(o.key)} /> {o.key}. {o.name}</label>)}
         <ErrorNote text={error} />
       </div>
     </Modal>

@@ -28,7 +28,7 @@ const EmailPage = () => {
     {
       id: 2,
       avatar: 'RJ',
-      avatarColor: 'bg-blue-500',
+      avatarColor: '0',
       name: 'Rufana Joe',
       subject: 'UI project',
       preview: 'Regardless, you can usually expect an increase',
@@ -118,7 +118,7 @@ const EmailPage = () => {
           originalId: task.id,
           type: 'task',
           icon: '✓',
-          iconColor: 'bg-blue-500',
+          iconColor: '0',
           name: task.title || 'Untitled Task',
           subject: `Task: ${task.title || 'Untitled'}`,
           preview: task.description || 'No description provided',
@@ -273,7 +273,7 @@ const EmailPage = () => {
     const colors = {
       'Won': 'bg-green-500',
       'Lost': 'bg-red-500',
-      'In Progress': 'bg-blue-500',
+      'In Progress': '0',
       'Open': 'bg-purple-500'
     };
     return colors[status] || colors.Open;
@@ -282,7 +282,7 @@ const EmailPage = () => {
   const getProjectColor = (status) => {
     const colors = {
       'Completed': 'bg-green-500',
-      'In Progress': 'bg-blue-500',
+      'In Progress': '0',
       'Planning': 'bg-gray-500',
       'On Hold': 'bg-red-500'
     };
@@ -426,7 +426,7 @@ const EmailPage = () => {
                   </div>
                 )}
                 {selectedEmail.type !== 'email' && (
-                  <div className="bg-blue-50 border border-blue-200 rounded  p-3 text-xs  text-blue-700">
+                  <div className=" border border-blue-200 rounded  p-3 text-xs  text-blue-700">
                     <strong>Activity Details:</strong> This is a {selectedEmail.type}. View full details in the {selectedEmail.type}s section for more information.
                   </div>
                 )}

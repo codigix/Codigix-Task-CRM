@@ -23,10 +23,10 @@ const MONEY = new Set(['value', 'amount', 'paid', 'outstanding']);
 const DATES = new Set(['due', 'finished', 'joined', 'start', 'end', 'workDate', 'created', 'expectedClose', 'dueBy', 'requested_on']);
 const BUCKET_LABEL = { todo: 'To Do', inProgress: 'In Progress', review: 'In Review', done: 'Done' };
 const BUCKET_STYLE = {
-  todo: 'bg-blue-50 text-blue-800 border-blue-200',
+  todo: ' text-blue-800 border-blue-200',
   inProgress: 'bg-orange-50 text-orange-800 border-orange-200',
   review: 'bg-amber-50 text-amber-800 border-amber-200',
-  done: 'bg-emerald-50 text-emerald-800 border-emerald-200'
+  done: ' text-emerald-800 border-emerald-200'
 };
 
 const fmtDate = (v) => (v ? new Date(String(v).length === 10 ? `${v}T00:00:00` : v).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: '2-digit' }) : '—');

@@ -18,7 +18,7 @@ const todayYmd = () => { const d = new Date(); return `${d.getFullYear()}-${Stri
 
 // Work item types; what kind of work it is (GMB, SEO, design, video, content...) goes in Labels.
 const WORK_TYPES = [
-  { name: 'Task', icon: CheckSquare, color: 'text-blue-500 bg-blue-50', description: 'General task or deliverable' },
+  { name: 'Task', icon: CheckSquare, color: 'text-blue-500 ', description: 'General task or deliverable' },
   { name: 'Story', icon: Bookmark, color: 'text-green-500 bg-green-50', description: 'A larger piece of work or feature' },
   { name: 'Bug', icon: AlertCircle, color: 'text-red-600 bg-red-100', description: 'Website error or tracking pixel issue' },
 ];
@@ -805,7 +805,7 @@ const MarketingCreateIssueDrawer = ({ isOpen, onClose, onIssueCreated, projectId
                   style={{ minHeight: '120px' }}
                 ></div>
                 {isUploadingFile && (
-                  <div className="flex items-center gap-2 px-3 py-1.5 text-[12px] text-blue-600 border-t border-gray-200 bg-blue-50/50">
+                  <div className="flex items-center gap-2 px-3 py-1.5 text-[12px] text-blue-600 border-t border-gray-200 /50">
                     <div className="w-3 h-3 border-2 border-blue-500 border-t-transparent rounded animate-spin" />
                     Uploading file…
                   </div>
@@ -1035,7 +1035,7 @@ const MarketingCreateIssueDrawer = ({ isOpen, onClose, onIssueCreated, projectId
                           {isImg ? (
                             <img src={previewUrl} alt="" className="w-9 h-9 rounded object-cover border border-gray-100 shrink-0" />
                           ) : (
-                            <div className="w-9 h-9 rounded bg-blue-50 text-blue-600 flex items-center justify-center text-sm  shrink-0 border border-blue-100">
+                            <div className="w-9 h-9 rounded  text-blue-600 flex items-center justify-center text-sm  shrink-0 border border-blue-100">
                               <FileText size={16} />
                             </div>
                           )}

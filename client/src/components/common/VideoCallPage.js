@@ -480,8 +480,8 @@ export default function VideoCallPage() {
                         {meetingProvider === 'google' ? 'Google Meet' : 'Zoom Meet'} is running in its dedicated Integrated Bridge Window.
                         Use the right panel to take notes and track AI analysis.
                       </p>
-                      <div className="inline-flex items-center gap-2 bg-blue-500/10 p-2 rounded border border-blue-500/20 text-blue-400 text-xs font-medium">
-                        <div className="w-2 h-2 bg-blue-500 rounded"></div>
+                      <div className="inline-flex items-center gap-2 0/10 p-2 rounded border border-blue-500/20 text-blue-400 text-xs font-medium">
+                        <div className="w-2 h-2 0 rounded"></div>
                         Synced with CRM: {clientName}
                       </div>
                     </div>
@@ -499,8 +499,8 @@ export default function VideoCallPage() {
 
               <div className="h-12 bg-black/40 border-t border-white/5 flex items-center justify-between px-6 backdrop-blur-xl">
                 <div className="flex items-center gap-3">
-                  <div className="flex items-center gap-2 bg-blue-500/10 px-3 py-1 rounded border border-blue-500/20">
-                    <div className="w-1.5 h-1.5 bg-blue-500 rounded"></div>
+                  <div className="flex items-center gap-2 0/10 px-3 py-1 rounded border border-blue-500/20">
+                    <div className="w-1.5 h-1.5 0 rounded"></div>
                     <span className="text-xs  text-blue-400  tracking-wider">Internal Video Pipeline Active</span>
                   </div>
                 </div>

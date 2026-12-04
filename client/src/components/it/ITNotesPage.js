@@ -26,13 +26,13 @@ const DEPARTMENTS_LIST = [
 ];
 
 const TYPE_META = {
-  note: { label: 'Note', plural: 'Notes', icon: FileText, tone: 'bg-emerald-50 text-emerald-700' },
-  link: { label: 'Link', plural: 'Links', icon: Link2, tone: 'bg-blue-50 text-blue-700' },
+  note: { label: 'Note', plural: 'Notes', icon: FileText, tone: ' text-emerald-700' },
+  link: { label: 'Link', plural: 'Links', icon: Link2, tone: ' text-blue-700' },
   credential: { label: 'Password / login', plural: 'Passwords & logins', icon: KeyRound, tone: 'bg-amber-50 text-amber-800' },
-  document: { label: 'Document', plural: 'Documents', icon: FileArchive, tone: 'bg-violet-50 text-violet-700' }
+  document: { label: 'Document', plural: 'Documents', icon: FileArchive, tone: ' text-violet-700' }
 };
 const VIS_META = {
-  team: { label: 'Everyone in company', short: 'All Team', desc: 'Accessible to all employees in every department', icon: Users, tone: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+  team: { label: 'Everyone in company', short: 'All Team', desc: 'Accessible to all employees in every department', icon: Users, tone: ' text-emerald-700 border-emerald-200' },
   department: { label: 'Department members only', short: 'Department', desc: 'Accessible only to people in the selected department & managers', icon: Building2, tone: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
   managers: { label: 'Managers & Admins only', short: 'Managers', desc: 'Restricted to administrators, HR and managers', icon: ShieldCheck, tone: 'bg-purple-50 text-purple-700 border-purple-200' },
   specific: { label: 'Specific people (given access)', short: 'Specific', desc: 'Restricted to particular colleagues you choose', icon: UserCheck, tone: 'bg-amber-50 text-amber-700 border-amber-200' },
@@ -255,7 +255,7 @@ function ItemForm({ hideProjects, initial, projects, categories, allUsers = [], 
             const Icon = m.icon;
             return (
               <button key={k} type="button" onClick={() => setF(prev => ({ ...prev, type: k, visibility: k === 'credential' && prev.visibility === 'team' ? 'managers' : prev.visibility }))}
-                className={`flex flex-col items-center gap-1 py-2 rounded border text-[11px] font-medium cursor-pointer ${f.type === k ? 'border-blue-500 bg-blue-50 text-blue-800' : 'border-gray-200 text-gray-600 hover:bg-gray-50'}`}>
+                className={`flex flex-col items-center gap-1 py-2 rounded border text-[11px] font-medium cursor-pointer ${f.type === k ? 'border-blue-500  text-blue-800' : 'border-gray-200 text-gray-600 hover:bg-gray-50'}`}>
                 <Icon size={15} /> {m.label}
               </button>
             );
@@ -312,7 +312,7 @@ function ItemForm({ hideProjects, initial, projects, categories, allUsers = [], 
         <label className={label}>{f.type === 'document' ? <>Files <span className="text-red-600">*</span></> : 'Attachments'}</label>
         <button type="button" onClick={() => fileInput.current?.click()}
           onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); addFiles(e.dataTransfer.files); }}
-          className="w-full border-2 border-dashed border-gray-300 rounded p-3 text-xs text-gray-500 hover:border-blue-400 hover:bg-blue-50/30 flex items-center justify-center gap-2 cursor-pointer">
+          className="w-full border-2 border-dashed border-gray-300 rounded p-3 text-xs text-gray-500 hover:border-blue-400 hover:/30 flex items-center justify-center gap-2 cursor-pointer">
           {uploading ? <Loader2 size={14} className="animate-spin" /> : <Paperclip size={14} />}
           {uploading ? `Uploading ${uploading}…` : 'Click to choose, drag files here, or paste a screenshot'}
         </button>
@@ -328,13 +328,13 @@ function ItemForm({ hideProjects, initial, projects, categories, allUsers = [], 
           </select>
         </div>
         {!hideProjects && (
-        <div>
-          <label className={label}>Project</label>
-          <select value={f.projectId || ''} onChange={e => set('projectId', e.target.value)} className={input}>
-            <option value="">No project (general)</option>
-            {projects.map(p => <option key={p.id} value={p.id}>{p.name || p.title}</option>)}
-          </select>
-        </div>
+          <div>
+            <label className={label}>Project</label>
+            <select value={f.projectId || ''} onChange={e => set('projectId', e.target.value)} className={input}>
+              <option value="">No project (general)</option>
+              {projects.map(p => <option key={p.id} value={p.id}>{p.name || p.title}</option>)}
+            </select>
+          </div>
         )}
       </div>
 
@@ -553,7 +553,7 @@ function ItemDetails({ item, onEdit, onChanged, isTrash }) {
       {(item.category || item.tags?.length > 0) && (
         <div className="flex flex-wrap gap-1.5">
           {item.category && <span className="text-[11px] px-2 py-0.5 rounded bg-gray-100 text-gray-700">{item.category}</span>}
-          {item.tags.map(t => <span key={t} className="text-[11px] px-2 py-0.5 rounded bg-blue-50 text-blue-700">#{t}</span>)}
+          {item.tags.map(t => <span key={t} className="text-[11px] px-2 py-0.5 rounded  text-blue-700">#{t}</span>)}
         </div>
       )}
 
@@ -755,7 +755,7 @@ export default function ITNotesPage() {
               <div className="px-2 flex flex-wrap gap-1">
                 {data.tags.slice(0, 30).map(t => (
                   <button key={t.name} onClick={() => setTag(tag === t.name ? '' : t.name)}
-                    className={`text-[11px] px-2 py-0.5 rounded cursor-pointer ${tag === t.name ? 'bg-red-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-blue-50'}`}>#{t.name}</button>
+                    className={`text-[11px] px-2 py-0.5 rounded cursor-pointer ${tag === t.name ? 'bg-red-600 text-white' : 'bg-gray-100 text-gray-600 hover:'}`}>#{t.name}</button>
                 ))}
               </div>
             </div>
@@ -845,7 +845,7 @@ export default function ITNotesPage() {
                       : String(it.body || '').replace(/\s+/g, ' ').slice(0, 140);
                 return (
                   <div key={it.id} onClick={() => setPanel({ mode: 'view', item: it })}
-                    className={`flex items-center gap-3 px-4 py-3 cursor-pointer ${selectedId === it.id ? 'bg-blue-50/60' : 'hover:bg-gray-50'}`}>
+                    className={`flex items-center gap-3 px-4 py-3 cursor-pointer ${selectedId === it.id ? '/60' : 'hover:bg-gray-50'}`}>
                     <TypeIcon type={it.type} />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-1.5">
@@ -867,7 +867,7 @@ export default function ITNotesPage() {
                       {(it.project || it.tags.length > 0) && (
                         <div className="flex flex-wrap items-center gap-1 mt-1">
                           {it.project && <span className="text-[10px] px-1.5 py-0.5 rounded bg-gray-100 text-gray-700 flex items-center gap-1"><FolderOpen size={10} /> {it.project}</span>}
-                          {it.tags.slice(0, 4).map(t => <span key={t} className="text-[10px] px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">#{t}</span>)}
+                          {it.tags.slice(0, 4).map(t => <span key={t} className="text-[10px] px-1.5 py-0.5 rounded  text-blue-700">#{t}</span>)}
                         </div>
                       )}
                     </div>

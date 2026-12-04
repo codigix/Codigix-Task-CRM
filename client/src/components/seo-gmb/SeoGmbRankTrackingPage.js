@@ -146,7 +146,7 @@ const changeBadge = (c) => {
   const up = c.includes('↑');
   const down = c.includes('↓');
   return (
-    <span className={`text-xs  px-1.5 py-0.5 rounded ${up ? 'bg-emerald-50 text-emerald-600' : down ? 'bg-rose-50 text-rose-600' : 'bg-slate-100 text-slate-500'}`}>
+    <span className={`text-xs  px-1.5 py-0.5 rounded ${up ? ' text-emerald-600' : down ? 'bg-rose-50 text-rose-600' : 'bg-slate-100 text-slate-500'}`}>
       {c}
     </span>
   );
@@ -261,8 +261,8 @@ export default function SeoGmbRankTrackingPage() {
               {[
                 { label: 'Total Keywords', val: '1,248', sub: '+8.45% vs last 7 days', pos: true, icon: BarChart2, color: 'text-indigo-500 bg-indigo-50' },
                 { label: 'Top 3 Rankings', val: '312', sub: '+12.28% vs last 7 days', pos: true, icon: Star, color: 'text-amber-500 bg-amber-50' },
-                { label: 'Top 10 Rankings', val: '712', sub: '+9.15% vs last 7 days', pos: true, icon: Target, color: 'text-emerald-500 bg-emerald-50' },
-                { label: 'Top 20 Rankings', val: '980', sub: '+6.72% vs last 7 days', pos: true, icon: TrendingUp, color: 'text-blue-500 bg-blue-50' },
+                { label: 'Top 10 Rankings', val: '712', sub: '+9.15% vs last 7 days', pos: true, icon: Target, color: 'text-emerald-500 ' },
+                { label: 'Top 20 Rankings', val: '980', sub: '+6.72% vs last 7 days', pos: true, icon: TrendingUp, color: 'text-blue-500 ' },
                 { label: 'No Change', val: '156', sub: '-3.21% vs last 7 days', pos: false, icon: Minus, color: 'text-slate-500 bg-slate-100' },
                 { label: 'Dropped Rankings', val: '88', sub: '-10.43% vs last 7 days', pos: false, icon: TrendingDown, color: 'text-rose-500 bg-rose-50' },
               ].map((c, i) => (

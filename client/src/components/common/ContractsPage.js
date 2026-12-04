@@ -314,7 +314,7 @@ const ContractsPage = () => {
       </div>
 
       <div className="flex items-center justify-between">
-        <span className="text-xs  bg-blue-50 text-blue-700 px-2.5 py-1 rounded border border-blue-200">
+        <span className="text-xs   text-blue-700 px-2.5 py-1 rounded border border-blue-200">
           ₹{formatContractValue(contract.contract_value)}
         </span>
       </div>

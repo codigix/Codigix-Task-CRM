@@ -15,11 +15,10 @@ const ColumnFilterDropdown = ({ columns, visibleColumns, onColumnsChange }) => {
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`p-2 rounded text-xs transition-colors flex items-center gap-2 border ${
-          isOpen
-            ? 'bg-blue-500 text-white border-blue-500'
+        className={`p-2 rounded text-xs transition-colors flex items-center gap-2 border ${isOpen
+            ? '0 text-white border-blue-500'
             : 'bg-white text-gray-700 border border-gray-200 hover:bg-blue-100 hover:text-blue-700 hover:border-blue-300'
-        }`}
+          }`}
       >
         <span>Columns</span>
         <ChevronDown size={16} />
@@ -33,7 +32,7 @@ const ColumnFilterDropdown = ({ columns, visibleColumns, onColumnsChange }) => {
             {columns.map((column) => (
               <label
                 key={column.key}
-                className="flex items-center p-2  hover:bg-blue-50 transition-colors cursor-pointer"
+                className="flex items-center p-2  hover: transition-colors cursor-pointer"
               >
                 <input
                   type="checkbox"

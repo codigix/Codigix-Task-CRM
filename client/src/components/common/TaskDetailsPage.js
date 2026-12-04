@@ -277,7 +277,7 @@ const TaskDetailsPage = () => {
     switch (item.activity_source) {
       case 'Note': return 'bg-red-500';
       case 'Activity':
-        if (item.type === 'Meeting') return 'bg-blue-500';
+        if (item.type === 'Meeting') return '0';
         if (item.type === 'Call') return 'bg-teal-500';
         return 'bg-green-500';
       case 'Task': return 'bg-indigo-500';
@@ -591,7 +591,7 @@ const TaskDetailsPage = () => {
                   <div className="space-y-8">
                     {Object.entries(groupFollowupsByDate(followups)).map(([date, items]) => (
                       <div key={date}>
-                        <div className="flex items-center gap-2 text-xs text-blue-500 bg-blue-50 w-fit px-2 py-1 rounded mb-4">
+                        <div className="flex items-center gap-2 text-xs text-blue-500  w-fit px-2 py-1 rounded mb-4">
                           <Calendar size={12} /> {date}
                         </div>
                         <div className="space-y-4">
@@ -630,7 +630,7 @@ const TaskDetailsPage = () => {
                                     </span>
                                   </div>
                                   {(item.scheduled_date || item.scheduled_time) && (
-                                    <div className="flex items-center gap-1 text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">
+                                    <div className="flex items-center gap-1 text-blue-600  px-1.5 py-0.5 rounded">
                                       <Calendar size={10} />
                                       <span className="text-xs ">
                                         Scheduled: {item.scheduled_date ? new Date(item.scheduled_date).toLocaleDateString() : ''} {item.scheduled_time || ''}

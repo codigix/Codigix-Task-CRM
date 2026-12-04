@@ -39,7 +39,7 @@ const StatusBadge = ({ status }) => {
   let colors = '';
   switch (status) {
     case 'Open': colors = 'text-red-500 font-medium border border-red-100 bg-red-50 px-2.5 py-0.5 rounded text-xs'; break;
-    case 'In Progress': colors = 'text-blue-500 font-medium border border-blue-100 bg-blue-50 px-2.5 py-0.5 rounded text-xs'; break;
+    case 'In Progress': colors = 'text-blue-500 font-medium border border-blue-100  px-2.5 py-0.5 rounded text-xs'; break;
     case 'Resolved': colors = 'text-green-500 font-medium border border-green-100 bg-green-50 px-2.5 py-0.5 rounded text-xs'; break;
     case 'Closed': colors = 'text-gray-500 font-medium border border-gray-200 bg-gray-50 px-2.5 py-0.5 rounded text-xs'; break;
     default: colors = 'text-gray-500';
@@ -150,7 +150,7 @@ const ITBugTrackingPage = () => {
     const cols = ['Bug ID', 'Title', 'Module', 'Priority', 'Severity', 'Status', 'Assignee', 'Reporter', 'Reported On', 'Updated On'];
     const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const rows = filteredBugs.map(b => [`BUG-${b.id}`, b.title, b.module, b.priority, b.severity, b.status, b.assignee, b.reporter,
-      b.created_at ? new Date(b.created_at).toLocaleDateString('en-GB') : '', b.updated_at ? new Date(b.updated_at).toLocaleDateString('en-GB') : ''].map(esc).join(','));
+    b.created_at ? new Date(b.created_at).toLocaleDateString('en-GB') : '', b.updated_at ? new Date(b.updated_at).toLocaleDateString('en-GB') : ''].map(esc).join(','));
     const blob = new Blob([[cols.map(esc).join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -310,7 +310,7 @@ const ITBugTrackingPage = () => {
             </div>
 
             <div className="flex items-end gap-2 ml-auto mt-4">
-              <button className="flex items-center gap-2 px-4 py-1.5 border border-blue-200 text-blue-600 bg-blue-50 rounded font-medium text-xs">
+              <button className="flex items-center gap-2 px-4 py-1.5 border border-blue-200 text-blue-600  rounded font-medium text-xs">
                 <Filter size={14} /> Filters
               </button>
               <button className="p-1.5 border border-gray-200 text-gray-500 rounded hover:bg-gray-50 ">
@@ -380,7 +380,7 @@ const ITBugTrackingPage = () => {
                   {pageBugs.map((bug) => (
                     <tr
                       key={bug.id}
-                      className={`hover:bg-gray-50 cursor-pointer transition-colors ${selectedBug?.id === bug.id && isDrawerOpen ? 'bg-blue-50/50' : ''}`}
+                      className={`hover:bg-gray-50 cursor-pointer transition-colors ${selectedBug?.id === bug.id && isDrawerOpen ? '/50' : ''}`}
                       onClick={() => {
                         setSelectedBug(bug);
                         setIsDrawerOpen(true);
@@ -428,7 +428,7 @@ const ITBugTrackingPage = () => {
                   .map((n, i, arr) => (
                     <React.Fragment key={n}>
                       {i > 0 && n - arr[i - 1] > 1 && <span className="mx-1 text-gray-400">…</span>}
-                      <button onClick={() => setPage(n)} className={`w-8 h-8 flex items-center justify-center rounded ${n === safePage ? 'border border-blue-600 bg-blue-50 text-blue-600 font-medium' : 'hover:bg-gray-100'}`}>{n}</button>
+                      <button onClick={() => setPage(n)} className={`w-8 h-8 flex items-center justify-center rounded ${n === safePage ? 'border border-blue-600  text-blue-600 font-medium' : 'hover:bg-gray-100'}`}>{n}</button>
                     </React.Fragment>
                   ))}
                 <button disabled={safePage >= pageCount} onClick={() => setPage(safePage + 1)} className="w-8 h-8 flex items-center justify-center rounded text-gray-500 hover:bg-gray-100 disabled:opacity-40" aria-label="Next page">&gt;</button>
@@ -464,7 +464,7 @@ const ITBugTrackingPage = () => {
 
             <div className="p-4 flex-1 overflow-y-auto text-sm custom-scrollbar bg-white">
               <div className="flex items-start gap-4 mb-8">
-                <div className="w-10 h-10 rounded bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
+                <div className="w-10 h-10 rounded  flex items-center justify-center text-blue-600 shrink-0">
                   <Bug size={20} />
                 </div>
                 <div>
@@ -492,7 +492,7 @@ const ITBugTrackingPage = () => {
                 <div className="grid grid-cols-3 items-center">
                   <div className="text-gray-500">Module</div>
                   <div className="col-span-2 text-gray-900 font-medium flex items-center gap-2">
-                    <div className="w-5 h-5 bg-blue-50 rounded flex items-center justify-center text-blue-500"><Bug size={10} /></div>
+                    <div className="w-5 h-5  rounded flex items-center justify-center text-blue-500"><Bug size={10} /></div>
                     {selectedBug.module}
                   </div>
                 </div>

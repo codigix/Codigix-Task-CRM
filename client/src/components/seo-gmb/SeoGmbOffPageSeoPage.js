@@ -119,12 +119,12 @@ const TABS = [
 // ── Status Badge ──────────────────────────────────────────────────────────
 const statusBadge = (s) => {
   const map = {
-    Active: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
-    Published: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
-    Approved: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
-    Created: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
-    Converted: 'bg-blue-50 text-blue-700 border border-blue-200',
-    'In Progress': 'bg-blue-50 text-blue-700 border border-blue-200',
+    Active: ' text-emerald-700 border border-emerald-200',
+    Published: ' text-emerald-700 border border-emerald-200',
+    Approved: ' text-emerald-700 border border-emerald-200',
+    Created: ' text-emerald-700 border border-emerald-200',
+    Converted: ' text-blue-700 border border-blue-200',
+    'In Progress': ' text-blue-700 border border-blue-200',
     Sent: 'bg-indigo-50 text-indigo-700 border border-indigo-200',
     Replied: 'bg-purple-50 text-purple-700 border border-purple-200',
     Pending: 'bg-amber-50 text-amber-700 border border-amber-200',
@@ -222,8 +222,8 @@ export default function SeoGmbOffPageSeoPage() {
             {/* Metric Cards */}
             <div className="grid grid-cols-6 gap-4">
               {[
-                { label: 'Total Backlinks', value: totalBacklinks.toLocaleString(), sub: '+11.6% vs last 30 days', pos: true, icon: Link2, color: 'text-blue-500 bg-blue-50' },
-                { label: 'Referring Domains', value: totalDomains.toLocaleString(), sub: '+12.5% vs last 30 days', pos: true, icon: Globe, color: 'text-emerald-500 bg-emerald-50' },
+                { label: 'Total Backlinks', value: totalBacklinks.toLocaleString(), sub: '+11.6% vs last 30 days', pos: true, icon: Link2, color: 'text-blue-500 ' },
+                { label: 'Referring Domains', value: totalDomains.toLocaleString(), sub: '+12.5% vs last 30 days', pos: true, icon: Globe, color: 'text-emerald-500 ' },
                 { label: 'Domain Authority', value: domainAuthority, sub: '+3.2% vs last 30 days', pos: true, icon: Shield, color: 'text-purple-500 bg-purple-50' },
                 { label: 'Spam Score', value: spamScore, sub: '-2.1% vs last 30 days', pos: false, icon: AlertTriangle, color: 'text-amber-500 bg-amber-50' },
                 { label: 'New Backlinks', value: newBacklinks.toLocaleString(), sub: '+7.1% vs last 30 days', pos: true, icon: ArrowUpRight, color: 'text-indigo-500 bg-indigo-50' },
@@ -253,7 +253,7 @@ export default function SeoGmbOffPageSeoPage() {
                   <span className="text-xs text-slate-400  border border-slate-200 rounded px-2 py-1">Last 30 Days</span>
                 </div>
                 <div className="flex gap-4 mb-3 text-xs  text-slate-500">
-                  <span className="flex items-center gap-1"><span className="w-3 h-0.5 bg-blue-500 inline-block" /> New Backlinks</span>
+                  <span className="flex items-center gap-1"><span className="w-3 h-0.5 0 inline-block" /> New Backlinks</span>
                   <span className="flex items-center gap-1"><span className="w-3 h-0.5 bg-rose-400 inline-block" /> Lost Backlinks</span>
                 </div>
                 <ResponsiveContainer width="100%" height={160}>
@@ -343,7 +343,7 @@ export default function SeoGmbOffPageSeoPage() {
             <div className="grid grid-cols-5 gap-4">
               {[
                 {
-                  tab: 'Link Outreach', icon: Mail, color: 'text-blue-500 bg-blue-50', title: 'Link Outreach',
+                  tab: 'Link Outreach', icon: Mail, color: 'text-blue-500 ', title: 'Link Outreach',
                   desc: 'Find link opportunities and reach out to websites.',
                   stats: [{ label: 'Sent', val: outreach.length * 64 }, { label: 'In Progress', val: outreach.filter(i => i.status === 'In Progress').length * 10 }, { label: 'Replied', val: outreach.filter(i => i.status === 'Replied').length * 8 }, { label: 'Converted', val: outreach.filter(i => i.status === 'Converted').length * 6 }],
                 },
@@ -353,7 +353,7 @@ export default function SeoGmbOffPageSeoPage() {
                   stats: [{ label: 'Opportunities', val: guestPosts.length * 7 }, { label: 'In Progress', val: guestPosts.filter(i => i.status === 'In Progress').length }, { label: 'Published', val: guestPosts.filter(i => i.status === 'Published').length }, { label: 'Rejected', val: guestPosts.filter(i => i.status === 'Rejected').length }],
                 },
                 {
-                  tab: 'Digital PR', icon: Globe, color: 'text-emerald-500 bg-emerald-50', title: 'Digital PR',
+                  tab: 'Digital PR', icon: Globe, color: 'text-emerald-500 ', title: 'Digital PR',
                   desc: 'Manage PR campaigns and media outreach.',
                   stats: [{ label: 'Campaigns', val: digitalPr.length * 5 }, { label: 'In Progress', val: digitalPr.filter(i => i.status === 'In Progress').length * 14 }, { label: 'Mentions', val: 42 }, { label: 'Links Earned', val: 23 }],
                 },
@@ -418,7 +418,7 @@ export default function SeoGmbOffPageSeoPage() {
               {/* Profile Creation */}
               <div className="bg-white rounded border border-slate-200 p-2">
                 <div className="flex items-center gap-2 mb-3">
-                  <div className="w-7 h-7 rounded flex items-center justify-center bg-violet-50 text-violet-500">
+                  <div className="w-7 h-7 rounded flex items-center justify-center  text-violet-500">
                     <User size={14} />
                   </div>
                   <div>

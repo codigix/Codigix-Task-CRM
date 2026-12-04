@@ -100,8 +100,8 @@ const MarketingDashboard = () => {
       <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mb-6">
         <KPICard title="Total Leads" value="1,248" change="18.6%" icon={Users} iconBg="bg-indigo-50" iconColor="text-indigo-600" />
         <KPICard title="Qualified Leads" value="842" change="12.4%" icon={Target} iconBg="bg-amber-50" iconColor="text-amber-500" />
-        <KPICard title="Conversions" value="126" change="14.7%" icon={TrendingUp} iconBg="bg-emerald-50" iconColor="text-emerald-500" />
-        <KPICard title="Revenue Influenced" value="$48,920" change="22.8%" icon={DollarSign} iconBg="bg-blue-50" iconColor="text-blue-500" />
+        <KPICard title="Conversions" value="126" change="14.7%" icon={TrendingUp} iconBg="" iconColor="text-emerald-500" />
+        <KPICard title="Revenue Influenced" value="$48,920" change="22.8%" icon={DollarSign} iconBg="" iconColor="text-blue-500" />
         <KPICard title="ROI" value="312%" change="9.3%" icon={Percent} iconBg="bg-pink-50" iconColor="text-pink-500" />
       </div>
 

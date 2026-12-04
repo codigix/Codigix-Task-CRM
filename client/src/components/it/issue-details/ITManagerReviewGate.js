@@ -137,7 +137,7 @@ const ITManagerReviewGate = ({ isOpen, onClose, issue, onReviewComplete }) => {
 
         {/* Body */}
         <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-white">
-          <div className="bg-blue-50 border border-blue-200 p-4 rounded flex gap-3 text-sm text-blue-800">
+          <div className=" border border-blue-200 p-4 rounded flex gap-3 text-sm text-blue-800">
             <Calculator size={18} className="shrink-0 mt-0.5 text-blue-600" />
             <div>
               <p className="">Proposed point distribution</p>
@@ -149,7 +149,7 @@ const ITManagerReviewGate = ({ isOpen, onClose, issue, onReviewComplete }) => {
           </div>
 
           {alreadyApproved && (
-            <div className="bg-emerald-50 border border-emerald-200 p-3 rounded flex gap-2 text-sm text-emerald-800">
+            <div className=" border border-emerald-200 p-3 rounded flex gap-2 text-sm text-emerald-800">
               <CheckCircle size={16} className="shrink-0 mt-0.5" />
               <span>Points for this ticket were already approved. Approving again replaces the earlier distribution.</span>
             </div>
@@ -281,7 +281,7 @@ const ITManagerReviewGate = ({ isOpen, onClose, issue, onReviewComplete }) => {
             <button
               onClick={handleApprove}
               disabled={loading || approving || !!blockReason}
-              className="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-medium px-3 py-2 rounded shadow-sm transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              className="flex items-center gap-2 0 hover:bg-emerald-600 text-white text-sm font-medium px-3 py-2 rounded shadow-sm transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               title={blockReason || 'Approve and record points'}
             >
               <CheckCircle size={16} />

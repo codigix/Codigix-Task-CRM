@@ -213,7 +213,7 @@ export default function AudioCallPage() {
                 </div>
               </div>
 
-              <p className="text-xs text-gray-500 bg-blue-50 p-3 rounded ">
+              <p className="text-xs text-gray-500  p-3 rounded ">
                 Enter the mobile number of the contact you want to call. The call will be recorded in your call history.
               </p>
 

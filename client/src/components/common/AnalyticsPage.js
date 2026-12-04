@@ -72,7 +72,7 @@ const AnalyticsPage = () => {
   };
 
   const getAvatarColor = (index) => {
-    const colors = ['bg-red-500', 'bg-amber-500', 'bg-yellow-500', 'bg-blue-500', 'bg-green-500', 'bg-purple-500', 'bg-pink-500', 'bg-indigo-500'];
+    const colors = ['bg-red-500', 'bg-amber-500', 'bg-yellow-500', '0', 'bg-green-500', 'bg-purple-500', 'bg-pink-500', 'bg-indigo-500'];
     return colors[index % colors.length];
   };
 
@@ -240,7 +240,7 @@ const AnalyticsPage = () => {
         <div className="flex items-center justify-between mb-4">
           <h1 className="text-2xl text-gray-900">Analytics</h1>
           <div className="flex items-center gap-2">
-            <span className="flex items-center gap-1.5 p-2 bg-blue-50 text-blue-700 rounded text-xs font-medium border border-blue-100">
+            <span className="flex items-center gap-1.5 p-2  text-blue-700 rounded text-xs font-medium border border-blue-100">
               <Zap size={14} className="animate-pulse" /> AI Analysis Enabled
             </span>
           </div>
@@ -249,7 +249,7 @@ const AnalyticsPage = () => {
         {/* AI Meeting Insights Summary Section */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           <div className="bg-white p-2 rounded border border-gray-200  flex items-center gap-4">
-            <div className="w-12 h-12 bg-blue-50 rounded flex items-center justify-center text-blue-600">
+            <div className="w-12 h-12  rounded flex items-center justify-center text-blue-600">
               <TrendingUp size={24} />
             </div>
             <div>
@@ -339,7 +339,7 @@ const AnalyticsPage = () => {
                     label: 'Deal Conversions',
                     sortable: true,
                     render: (val) => (
-                      <span className="px-2 py-0.5 bg-blue-50 text-blue-700 rounded text-xs ">
+                      <span className="px-2 py-0.5  text-blue-700 rounded text-xs ">
                         {val} Deals
                       </span>
                     )

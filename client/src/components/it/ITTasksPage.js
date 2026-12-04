@@ -655,16 +655,16 @@ const ITTasksPage = () => {
                     </div>
 
                     <div className="relative interactive-dropdown">
-                      <button onClick={() => toggleDropdown('project')} className="flex items-center gap-1.5 p-2 rounded text-xs font-medium border bg-blue-50 border-blue-100 text-blue-700 hover:bg-blue-100 transition-colors">
+                      <button onClick={() => toggleDropdown('project')} className="flex items-center gap-1.5 p-2 rounded text-xs font-medium border  border-blue-100 text-blue-700 hover:bg-blue-100 transition-colors">
                         Project: {selectedProjectId === 'ALL' ? 'All Projects' : (projectsList.find(p => Number(p.id) === Number(selectedProjectId))?.name || 'Selected Project')} <ChevronDown size={14} />
                       </button>
                       {openFilterDropdown === 'project' && (
                         <div className="absolute left-0 top-full mt-1 w-52 bg-white border border-gray-200 rounded shadow-lg py-1 z-30 text-xs max-h-60 overflow-y-auto">
-                          <div onClick={() => { setSelectedProjectId('ALL'); setOpenFilterDropdown(null); }} className={`p-2 hover:bg-gray-50 cursor-pointer ${selectedProjectId === 'ALL' ? ' text-blue-600 bg-blue-50' : 'text-gray-700'}`}>
+                          <div onClick={() => { setSelectedProjectId('ALL'); setOpenFilterDropdown(null); }} className={`p-2 hover:bg-gray-50 cursor-pointer ${selectedProjectId === 'ALL' ? ' text-blue-600 ' : 'text-gray-700'}`}>
                             All Projects
                           </div>
                           {projectsList.map(p => (
-                            <div key={p.id} onClick={() => { setSelectedProjectId(p.id); setOpenFilterDropdown(null); }} className={`p-2 hover:bg-gray-50 cursor-pointer ${Number(selectedProjectId) === Number(p.id) ? ' text-blue-600 bg-blue-50' : 'text-gray-700'}`}>
+                            <div key={p.id} onClick={() => { setSelectedProjectId(p.id); setOpenFilterDropdown(null); }} className={`p-2 hover:bg-gray-50 cursor-pointer ${Number(selectedProjectId) === Number(p.id) ? ' text-blue-600 ' : 'text-gray-700'}`}>
                               {p.name || p.title}
                             </div>
                           ))}
@@ -679,7 +679,7 @@ const ITTasksPage = () => {
                       {openFilterDropdown === 'type' && (
                         <div className="absolute left-0 top-full mt-1 w-36 bg-white border border-gray-200 rounded shadow-lg py-1 z-30 text-xs">
                           {['ALL', 'Task', 'Bug', 'Story', 'Test'].map(t => (
-                            <div key={t} onClick={() => { setSelectedType(t); setOpenFilterDropdown(null); }} className={`p-2 hover:bg-gray-50 cursor-pointer ${selectedType === t ? ' text-blue-600 bg-blue-50' : 'text-gray-700'}`}>
+                            <div key={t} onClick={() => { setSelectedType(t); setOpenFilterDropdown(null); }} className={`p-2 hover:bg-gray-50 cursor-pointer ${selectedType === t ? ' text-blue-600 ' : 'text-gray-700'}`}>
                               {t === 'ALL' ? 'All Types' : t}
                             </div>
                           ))}
@@ -694,7 +694,7 @@ const ITTasksPage = () => {
                       {openFilterDropdown === 'status' && (
                         <div className="absolute left-0 top-full mt-1 w-40 bg-white border border-gray-200 rounded shadow-lg py-1 z-30 text-xs">
                           {['ALL', 'TO DO', 'IN PROGRESS', 'IN REVIEW', 'TESTING', 'DONE'].map(st => (
-                            <div key={st} onClick={() => { setSelectedStatus(st); setOpenFilterDropdown(null); }} className={`p-2 hover:bg-gray-50 cursor-pointer ${selectedStatus === st ? ' text-blue-600 bg-blue-50' : 'text-gray-700'}`}>
+                            <div key={st} onClick={() => { setSelectedStatus(st); setOpenFilterDropdown(null); }} className={`p-2 hover:bg-gray-50 cursor-pointer ${selectedStatus === st ? ' text-blue-600 ' : 'text-gray-700'}`}>
                               {st === 'ALL' ? 'All Statuses' : st}
                             </div>
                           ))}
@@ -709,7 +709,7 @@ const ITTasksPage = () => {
                       {openFilterDropdown === 'priority' && (
                         <div className="absolute left-0 top-full mt-1 w-36 bg-white border border-gray-200 rounded shadow-lg py-1 z-30 text-xs">
                           {['ALL', 'Low', 'Medium', 'High'].map(pr => (
-                            <div key={pr} onClick={() => { setSelectedPriority(pr); setOpenFilterDropdown(null); }} className={`p-2 hover:bg-gray-50 cursor-pointer ${selectedPriority === pr ? ' text-blue-600 bg-blue-50' : 'text-gray-700'}`}>
+                            <div key={pr} onClick={() => { setSelectedPriority(pr); setOpenFilterDropdown(null); }} className={`p-2 hover:bg-gray-50 cursor-pointer ${selectedPriority === pr ? ' text-blue-600 ' : 'text-gray-700'}`}>
                               {pr === 'ALL' ? 'All Priorities' : pr}
                             </div>
                           ))}
@@ -722,13 +722,13 @@ const ITTasksPage = () => {
                         <div className="relative interactive-dropdown">
                           <button
                             onClick={() => setOpenFilterDropdown(openFilterDropdown === 'assignee' ? null : 'assignee')}
-                            className={`flex items-center gap-1.5 p-2 rounded text-xs font-medium border hover:bg-gray-50 transition-colors ${selectedAssignees.length > 0 ? 'bg-blue-50 border-blue-200 text-blue-700 ' : 'bg-white border-gray-300 text-gray-700'}`}
+                            className={`flex items-center gap-1.5 p-2 rounded text-xs font-medium border hover:bg-gray-50 transition-colors ${selectedAssignees.length > 0 ? ' border-blue-200 text-blue-700 ' : 'bg-white border-gray-300 text-gray-700'}`}
                           >
                             Assignee: {selectedAssignees.length === 0 ? 'All' : selectedAssignees.length === 1 ? selectedAssignees[0] : `${selectedAssignees.length} Selected`} <ChevronDown size={14} />
                           </button>
                           {openFilterDropdown === 'assignee' && (
                             <div className="absolute left-0 top-full mt-1 w-52 bg-white border border-gray-200 rounded shadow-xl py-1 z-50 text-xs text-gray-700 max-h-60 overflow-y-auto">
-                              <div onClick={() => { setSelectedAssignees([]); setOpenFilterDropdown(null); }} className={`p-2 hover:bg-gray-50 cursor-pointer ${selectedAssignees.length === 0 ? ' text-blue-600 bg-blue-50' : 'text-gray-700'}`}>
+                              <div onClick={() => { setSelectedAssignees([]); setOpenFilterDropdown(null); }} className={`p-2 hover:bg-gray-50 cursor-pointer ${selectedAssignees.length === 0 ? ' text-blue-600 ' : 'text-gray-700'}`}>
                                 All Assignees
                               </div>
                               <div onClick={() => {
@@ -738,7 +738,7 @@ const ITTasksPage = () => {
                                   setSelectedAssignees(prev => [...prev, 'UNASSIGNED']);
                                   setOnlyMyIssues(false);
                                 }
-                              }} className={`p-2 hover:bg-gray-50 cursor-pointer ${selectedAssignees.includes('UNASSIGNED') ? ' text-blue-600 bg-blue-50' : 'text-gray-700'}`}>
+                              }} className={`p-2 hover:bg-gray-50 cursor-pointer ${selectedAssignees.includes('UNASSIGNED') ? ' text-blue-600 ' : 'text-gray-700'}`}>
                                 Unassigned
                               </div>
                               {usersList.map(u => {
@@ -753,7 +753,7 @@ const ITTasksPage = () => {
                                       setSelectedAssignees(prev => [...prev, uName]);
                                       setOnlyMyIssues(false);
                                     }
-                                  }} className={`p-2 hover:bg-gray-50 cursor-pointer ${isSelected ? ' text-blue-600 bg-blue-50' : 'text-gray-700'}`}>
+                                  }} className={`p-2 hover:bg-gray-50 cursor-pointer ${isSelected ? ' text-blue-600 ' : 'text-gray-700'}`}>
                                     {uName}
                                   </div>
                                 );
@@ -828,7 +828,7 @@ const ITTasksPage = () => {
                           >
                             My defaults
                             {activeColumnsTab === 'My defaults' && (
-                              <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-blue-500" />
+                              <div className="absolute bottom-0 left-0 right-0 h-[2px] 0" />
                             )}
                           </button>
                           <button
@@ -838,7 +838,7 @@ const ITTasksPage = () => {
                           >
                             System
                             {activeColumnsTab === 'System' && (
-                              <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-blue-500" />
+                              <div className="absolute bottom-0 left-0 right-0 h-[2px] 0" />
                             )}
                           </button>
                         </div>

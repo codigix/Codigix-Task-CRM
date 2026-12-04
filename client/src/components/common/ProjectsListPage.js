@@ -90,7 +90,7 @@ const ProjectsListPage = ({ onProjectSelect }) => {
 
   const getStatusBadge = (status) => {
     const badges = {
-      'Planning': 'bg-blue-50 text-blue-700 border-blue-200',
+      'Planning': ' text-blue-700 border-blue-200',
       'In Progress': 'bg-yellow-50 text-yellow-700 border-yellow-200',
       'On Hold': 'bg-orange-50 text-orange-700 border-orange-200',
       'Completed': 'bg-green-50 text-green-700 border-green-200',
@@ -222,7 +222,7 @@ const ProjectsListPage = ({ onProjectSelect }) => {
                     <div className="flex gap-2 ml-4">
                       <button
                         onClick={() => onProjectSelect?.(project.id)}
-                        className="p-2 text-white  hover:bg-blue-50 rounded  transition"
+                        className="p-2 text-white  hover: rounded  transition"
                         title="View Details"
                       >
                         <Eye size={18} />

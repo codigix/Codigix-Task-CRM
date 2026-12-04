@@ -7,12 +7,15 @@ import { api, useSalesBase, useSalesMeta, fmtDate, money, addDays, Badge, btn, C
 /** Follow-ups and meetings across all enquiries and deals: overdue, today, upcoming, done. */
 const GROUPS = [
   { key: 'overdue', label: 'Overdue', tone: 'text-red-700', tile: 'border-red-200 bg-red-50/60', num: 'text-red-700', icon: AlertTriangle },
-  { key: 'today', label: 'Today', tone: 'text-blue-700', tile: 'border-blue-200 bg-blue-50/60', num: 'text-blue-700', icon: CalendarDays },
+  { key: 'today', label: 'Today', tone: 'text-blue-700', tile: 'border-blue-200 /60', num: 'text-blue-700', icon: CalendarDays },
   { key: 'upcoming', label: 'Upcoming', tone: 'text-gray-800', tile: 'border-gray-200 bg-white', num: 'text-gray-900', icon: CalendarClock },
-  { key: 'done', label: 'Done (last 7 days)', tone: 'text-emerald-700', tile: 'border-emerald-200 bg-emerald-50/60', num: 'text-emerald-700', icon: CheckCircle2 }
+  { key: 'done', label: 'Done (last 7 days)', tone: 'text-emerald-700', tile: 'border-emerald-200 /60', num: 'text-emerald-700', icon: CheckCircle2 }
 ];
 const isMeeting = (t) => /meet|visit|demo/i.test(t || '');
 const iconFor = (t) => (/meet/i.test(t) ? Video : /visit|demo/i.test(t) ? MapPin : /mail/i.test(t) ? Mail : /whats/i.test(t) ? MessageCircle : Phone);
+const TYPE_TONE = (t) => (/meet/i.test(t) ? ' text-violet-700 ring-violet-200' : /visit|demo/i.test(t) ? 'bg-orange-50 text-orange-700 ring-orange-200' : /mail/i.test(t) ? 'bg-sky-50 text-sky-700 ring-sky-200' : /whats/i.test(t) ? 'bg-green-50 text-green-700 ring-green-200' : ' text-blue-700 ring-blue-200');
+const STAGE_TONE = (n) => (/won/i.test(n) ? ' text-emerald-800 ring-emerald-200' : /lost/i.test(n) ? 'bg-red-50 text-red-700 ring-red-200' : /hold/i.test(n) ? 'bg-amber-50 text-amber-800 ring-amber-200' : /negot/i.test(n) ? 'bg-orange-50 text-orange-800 ring-orange-200' : /propos|quot/i.test(n) ? ' text-violet-800 ring-violet-200' : /qualif/i.test(n) ? 'bg-teal-50 text-teal-800 ring-teal-200' : /new|enquiry/i.test(n) ? 'bg-sky-50 text-sky-800 ring-sky-200' : 'bg-indigo-50 text-indigo-800 ring-indigo-200');
+const OUTCOME_TONE = (o) => (/not|no |declin|lost|cancel|unreach|busy/i.test(o) ? 'bg-red-50 text-red-700 ring-red-200' : /resched|callback|later|pending|think/i.test(o) ? 'bg-amber-50 text-amber-800 ring-amber-200' : ' text-emerald-700 ring-emerald-200');
 const dayDiff = (ymd) => { const t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((new Date(`${String(ymd).slice(0, 10)}T00:00:00`) - t) / 86400000); };
 const dayLabel = (ymd) => {
   const n = dayDiff(ymd);
@@ -92,8 +95,8 @@ export default function SalesAgendaPage() {
 
   const short = (ymd) => (ymd ? new Date(String(ymd).slice(0, 10) + 'T12:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }) : '—');
   const RANK = { overdue: 0, today: 1, upcoming: 2, done: 3 };
-  const PILL = { overdue: 'bg-red-50 text-red-700 ring-red-200', today: 'bg-blue-50 text-blue-700 ring-blue-200', upcoming: 'bg-gray-100 text-gray-700 ring-gray-200', done: 'bg-emerald-50 text-emerald-700 ring-emerald-200' };
-  const DOT = { overdue: 'bg-red-500', today: 'bg-blue-500', upcoming: 'bg-gray-400', done: 'bg-emerald-500' };
+  const PILL = { overdue: 'bg-red-50 text-red-700 ring-red-200', today: ' text-blue-700 ring-blue-200', upcoming: 'bg-gray-100 text-gray-700 ring-gray-200', done: ' text-emerald-700 ring-emerald-200' };
+  const DOT = { overdue: 'bg-red-500', today: '0', upcoming: 'bg-gray-400', done: '0' };
   const ACCENT = { overdue: 'border-l-red-500', today: 'border-l-blue-500', upcoming: 'border-l-gray-300', done: 'border-l-emerald-400' };
   const pill = (k, text) => <span className={'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium ring-1 ring-inset whitespace-nowrap ' + PILL[k]}><span className={'w-1.5 h-1.5 rounded-full ' + DOT[k]} />{text}</span>;
   const IconBtn = ({ title, onClick, href, children, tone = 'text-gray-500 hover:text-gray-900 hover:bg-gray-100', ...rest }) => {
@@ -188,7 +191,7 @@ export default function SalesAgendaPage() {
           <div className="mt-0.5">{i.previous ? chainLink(g, i.previous, '← after') : <span className="text-[11px] text-gray-400">First contact</span>}</div>
         </td>
         <td className="px-3 py-2.5">
-          <div className="inline-flex items-center gap-1.5 text-[13px] text-gray-900"><TypeIcon size={13} className="text-gray-400 shrink-0" /> {i.type}</div>
+          <span className={'inline-flex items-center gap-1.5 text-[12px] font-medium  ' + TYPE_TONE(i.type)}><TypeIcon size={12} className="shrink-0" /> {i.type}</span>
           {i.assignedName && <div className="text-[11.5px] text-gray-500 mt-0.5">By {i.assignedName}</div>}
         </td>
         <td className="px-3 py-2.5">
@@ -198,7 +201,7 @@ export default function SalesAgendaPage() {
         <td className="px-3 py-2.5">
           {done ? (
             <>
-              {i.outcome ? <span className="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[12px] font-medium">{i.outcome}</span> : <span className="text-[12.5px] text-gray-400">No outcome noted</span>}
+              {i.outcome ? <span className={'inline-block text-[12px] font-medium ' + OUTCOME_TONE(i.outcome)}>{i.outcome}</span> : <span className="text-[12.5px] text-gray-400">No outcome noted</span>}
               {i.remarks && <div className="text-[12px] text-gray-600 mt-1 line-clamp-3" title={i.remarks}>{i.remarks}</div>}
             </>
           ) : <div className="text-[12.5px] text-gray-700 line-clamp-2">{i.subject || <span className="text-gray-400">Pending</span>}</div>}
@@ -221,7 +224,7 @@ export default function SalesAgendaPage() {
           {done ? <span className="inline-flex items-center gap-1 text-[12px] text-emerald-700"><CheckCircle2 size={14} /> Completed</span> : (
             <div className="flex flex-wrap items-center justify-end gap-0.5">
               <IconBtn title="Mark done" onClick={() => setCompleting(i)} tone="text-white bg-emerald-600 hover:bg-emerald-700"><CheckCircle2 size={15} /></IconBtn>
-              {i.meetingLink && <IconBtn title="Join meeting" href={i.meetingLink} target="_blank" rel="noopener noreferrer" tone="text-violet-700 bg-violet-50 hover:bg-violet-100"><ExternalLink size={14} /></IconBtn>}
+              {i.meetingLink && <IconBtn title="Join meeting" href={i.meetingLink} target="_blank" rel="noopener noreferrer" tone="text-violet-700  hover:bg-violet-100"><ExternalLink size={14} /></IconBtn>}
               {i.phone && <IconBtn title={'Call ' + i.phone} href={'tel:' + i.phone}><Phone size={15} /></IconBtn>}
               <IconBtn title="Reschedule" onClick={() => setMoving(i)}><CalendarClock size={15} /></IconBtn>
               <IconBtn title="Cancel" onClick={() => cancel(i)} tone="text-gray-400 hover:text-red-600 hover:bg-red-50"><XCircle size={15} /></IconBtn>
@@ -279,7 +282,7 @@ export default function SalesAgendaPage() {
                   <div className="text-[13.5px] font-semibold text-gray-900 break-words">{i.name || '—'}</div>
                   <div className="text-[12px] text-gray-600 break-words">{i.company || i.project || <span className="text-gray-400">No project name</span>}</div>
                 </td>
-                <td className="px-3 py-3"><Badge text={stageOf(i)} /></td>
+                <td className="px-3 py-3"><Badge text={stageOf(i)} tone={STAGE_TONE(stageOf(i))} /></td>
                 <td className="px-3 py-3 text-[12.5px]">
                   <div className="font-medium text-gray-900 tabular-nums">{i.value > 0 ? money(i.value) : '—'}</div>
                   <div className={dl != null && dl < 0 ? 'text-red-600' : 'text-gray-500'}>{i.deadline ? 'Due ' + short(i.deadline) : 'No deadline'}</div>
@@ -291,7 +294,7 @@ export default function SalesAgendaPage() {
                   </div>
                 </td>
                 <td className="px-3 py-3 text-[12.5px]">
-                  {g.nextDue ? <><div className="font-medium text-gray-900 tabular-nums whitespace-nowrap">{short(g.nextDue.date)}</div><div className="text-gray-500">{g.nextDue.type}</div></> : <span className="text-gray-400">Nothing pending</span>}
+                  {g.nextDue ? <><div className={'font-semibold tabular-nums whitespace-nowrap ' + (g.nextDue.bucket === 'overdue' ? 'text-red-700' : g.nextDue.bucket === 'today' ? 'text-blue-700' : 'text-gray-900')}>{short(g.nextDue.date)}</div><span className={'inline-block mt-0.5 text-[11px] px-1.5 rounded ring-1 ring-inset ' + TYPE_TONE(g.nextDue.type)}>{g.nextDue.type}</span></> : <span className="text-gray-400">Nothing pending</span>}
                 </td>
                 <td className="px-3 py-3 text-right" onClick={e => e.stopPropagation()}>
                   <button onClick={() => open(i)} className="inline-flex items-center gap-1 text-[12px] text-red-700 hover:underline cursor-pointer"><ExternalLink size={12} /> Open</button>

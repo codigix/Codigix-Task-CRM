@@ -1243,7 +1243,7 @@ const ITIssueDetailsPanel = ({ issue, updateIssue, deleteIssue, onClose, onIssue
               </div>
             )}
             {activeProof && (
-              <div className={`rounded border-2 p-4 ${activeProof.kind === 'evidence' ? 'border-purple-300 bg-purple-50/40' : 'border-emerald-300 bg-emerald-50/40'}`}>
+              <div className={`rounded border-2 p-4 ${activeProof.kind === 'evidence' ? 'border-purple-300 bg-purple-50/40' : 'border-emerald-300 /40'}`}>
                 <div className="mb-3"><ProofHeading info={activeProof} /></div>
                 <ProofForm key={`${activeProof.issueKey}-${activeProof.kind}`} info={activeProof} onSubmit={submitProof} onCancel={closeProof} />
               </div>

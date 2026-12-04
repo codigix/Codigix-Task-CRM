@@ -99,11 +99,11 @@ const INIT = {
 // ── Status Badge ──────────────────────────────────────────────────────────
 const badge = (s) => {
   const m = {
-    Active: 'bg-emerald-50 text-emerald-700 border border-emerald-200', Primary: 'bg-blue-50 text-blue-700 border border-blue-200',
-    Published: 'bg-emerald-50 text-emerald-700 border border-emerald-200', Confirmed: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
-    Consistent: 'bg-emerald-50 text-emerald-700 border border-emerald-200', Open: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
-    Yes: 'bg-emerald-50 text-emerald-700 border border-emerald-200', Answered: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
-    Upcoming: 'bg-blue-50 text-blue-700 border border-blue-200', Unread: 'bg-blue-50 text-blue-700 border border-blue-200',
+    Active: ' text-emerald-700 border border-emerald-200', Primary: ' text-blue-700 border border-blue-200',
+    Published: ' text-emerald-700 border border-emerald-200', Confirmed: ' text-emerald-700 border border-emerald-200',
+    Consistent: ' text-emerald-700 border border-emerald-200', Open: ' text-emerald-700 border border-emerald-200',
+    Yes: ' text-emerald-700 border border-emerald-200', Answered: ' text-emerald-700 border border-emerald-200',
+    Upcoming: ' text-blue-700 border border-blue-200', Unread: ' text-blue-700 border border-blue-200',
     Pending: 'bg-amber-50 text-amber-700 border border-amber-200', Planned: 'bg-amber-50 text-amber-700 border border-amber-200',
     Inconsistent: 'bg-amber-50 text-amber-700 border border-amber-200', No: 'bg-amber-50 text-amber-700 border border-amber-200',
     Missing: 'bg-rose-50 text-rose-600 border border-rose-200', Closed: 'bg-slate-100 text-slate-500',
@@ -145,7 +145,7 @@ export default function SeoGmbGmbProfilePage() {
       {/* ── Header ── */}
       <div className="bg-white border-b border-slate-200 py-3.5 px-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-blue-500 rounded flex items-center justify-center">
+          <div className="w-8 h-8 0 rounded flex items-center justify-center">
             <MapPin size={16} className="text-white" />
           </div>
           <div>
@@ -163,7 +163,7 @@ export default function SeoGmbGmbProfilePage() {
           </button>
           <button
             onClick={() => handleMainTab('Business Management')}
-            className="bg-blue-500 hover:bg-red-600 border-none text-white rounded p-2 text-xs  flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="0 hover:bg-red-600 border-none text-white rounded p-2 text-xs  flex items-center gap-1.5 cursor-pointer transition-colors"
           >
             <Plus size={14} /> Add Location
           </button>
@@ -178,7 +178,7 @@ export default function SeoGmbGmbProfilePage() {
             <button
               key={id}
               onClick={() => handleMainTab(id)}
-              className={`flex items-center gap-1.5 py-2.5 px-4 rounded text-xs  cursor-pointer border-none outline-none transition-all shrink-0 ${mainTab === id ? 'bg-blue-50 text-blue-600 ' : 'text-slate-500 hover:bg-slate-50'
+              className={`flex items-center gap-1.5 py-2.5 px-4 rounded text-xs  cursor-pointer border-none outline-none transition-all shrink-0 ${mainTab === id ? ' text-blue-600 ' : 'text-slate-500 hover:bg-slate-50'
                 }`}
             >
               <Icon size={13} /> {id}
@@ -208,11 +208,11 @@ export default function SeoGmbGmbProfilePage() {
             {/* Metric Cards */}
             <div className="grid grid-cols-7 gap-3">
               {[
-                { label: 'Total Views', val: '24,562', sub: '+18.6%', icon: Eye, color: 'text-blue-500 bg-blue-50' },
+                { label: 'Total Views', val: '24,562', sub: '+18.6%', icon: Eye, color: 'text-blue-500 ' },
                 { label: 'Search Views', val: '15,263', sub: '+21.4%', icon: Search, color: 'text-indigo-500 bg-indigo-50' },
                 { label: 'Map Views', val: '9,299', sub: '+16.2%', icon: Map, color: 'text-purple-500 bg-purple-50' },
                 { label: 'Total Actions', val: '4,582', sub: '+10.8%', icon: MousePointerClick, color: 'text-amber-500 bg-amber-50' },
-                { label: 'Calls', val: '1,253', sub: '+15.7%', icon: Phone, color: 'text-emerald-500 bg-emerald-50' },
+                { label: 'Calls', val: '1,253', sub: '+15.7%', icon: Phone, color: 'text-emerald-500 ' },
                 { label: 'Direction Requests', val: '933', sub: '+16.3%', icon: Navigation, color: 'text-sky-500 bg-sky-50' },
                 { label: 'Website Clicks', val: '2,396', sub: '+22.8%', icon: Globe, color: 'text-rose-500 bg-rose-50' },
               ].map((c, i) => (
@@ -237,8 +237,8 @@ export default function SeoGmbGmbProfilePage() {
                   <span className="text-xs border border-slate-200 rounded px-2 py-0.5 text-slate-400 ">Last 30 Days</span>
                 </div>
                 <div className="flex gap-4 mb-2 text-xs  text-slate-500">
-                  <span className="flex items-center gap-1"><span className="w-3 h-0.5 bg-blue-500 inline-block" /> Views</span>
-                  <span className="flex items-center gap-1"><span className="w-3 h-0.5 bg-emerald-500 inline-block" /> Actions</span>
+                  <span className="flex items-center gap-1"><span className="w-3 h-0.5 0 inline-block" /> Views</span>
+                  <span className="flex items-center gap-1"><span className="w-3 h-0.5 0 inline-block" /> Actions</span>
                 </div>
                 <ResponsiveContainer width="100%" height={160}>
                   <AreaChart data={PROFILE_TREND}>
@@ -301,7 +301,7 @@ export default function SeoGmbGmbProfilePage() {
                     ))}
                   </div>
                 </div>
-                <div className="bg-emerald-50 border border-emerald-100 rounded p-2 text-center">
+                <div className=" border border-emerald-100 rounded p-2 text-center">
                   <span className="text-xs  text-emerald-600">✓ Excellent</span>
                   <p className="text-[9px] text-emerald-500 m-0 mt-0.5">Keep posting updates and engaging with customers.</p>
                 </div>
@@ -363,8 +363,8 @@ export default function SeoGmbGmbProfilePage() {
                   <button onClick={() => handleMainTab('Customer Engagement')} className="text-blue-500 text-xs  border-none bg-transparent cursor-pointer hover:underline">View All →</button>
                 </div>
                 {[
-                  { label: 'Messages', val: tableData['Messages'].length + 42, change: '+12%', icon: MessageSquare, color: 'text-blue-500 bg-blue-50' },
-                  { label: 'Calls', val: '1,253', change: '+15.7%', icon: Phone, color: 'text-emerald-500 bg-emerald-50' },
+                  { label: 'Messages', val: tableData['Messages'].length + 42, change: '+12%', icon: MessageSquare, color: 'text-blue-500 ' },
+                  { label: 'Calls', val: '1,253', change: '+15.7%', icon: Phone, color: 'text-emerald-500 ' },
                   { label: 'Bookings', val: tableData['Bookings'].length + 65, change: '+5.9%', icon: Bookmark, color: 'text-purple-500 bg-purple-50' },
                   { label: 'Direction Requests', val: '933', change: '+16.1%', icon: Navigation, color: 'text-amber-500 bg-amber-50' },
                 ].map((e) => (
@@ -458,7 +458,7 @@ export default function SeoGmbGmbProfilePage() {
                 <button onClick={() => handleMainTab('Media Management')} className="text-blue-500 text-xs  border-none bg-transparent cursor-pointer hover:underline">View All Media →</button>
               </div>
               <div className="flex items-center gap-8">
-                {[{ label: 'Photos', val: tableData['Photos'].length + 149, sub: '+3 this month', icon: Camera, color: 'text-blue-500 bg-blue-50' }, { label: 'Videos', val: tableData['Videos'].length + 26, sub: '+5 this month', icon: Video, color: 'text-purple-500 bg-purple-50' }, { label: 'Logo & Cover', val: tableData['Logo & Cover Images'].length, sub: 'No change', icon: Image, color: 'text-emerald-500 bg-emerald-50' }].map(m => (
+                {[{ label: 'Photos', val: tableData['Photos'].length + 149, sub: '+3 this month', icon: Camera, color: 'text-blue-500 ' }, { label: 'Videos', val: tableData['Videos'].length + 26, sub: '+5 this month', icon: Video, color: 'text-purple-500 bg-purple-50' }, { label: 'Logo & Cover', val: tableData['Logo & Cover Images'].length, sub: 'No change', icon: Image, color: 'text-emerald-500 ' }].map(m => (
                   <div key={m.label} className="flex items-center gap-3">
                     <div className={`w-10 h-10 rounded flex items-center justify-center ${m.color}`}><m.icon size={18} /></div>
                     <div><strong className="text-xl font-black text-slate-900">{m.val}</strong><p className="text-xs  text-slate-400 m-0">{m.label}</p><p className="text-[9px] text-emerald-500  m-0">{m.sub}</p></div>
@@ -466,7 +466,7 @@ export default function SeoGmbGmbProfilePage() {
                 ))}
                 <div className="flex gap-2 ml-auto">
                   {[1, 2, 3].map(i => <div key={i} className="w-16 h-16 bg-slate-100 rounded border border-slate-200 flex items-center justify-center"><Camera size={20} className="text-slate-300" /></div>)}
-                  <div className="w-16 h-16 bg-blue-500 rounded flex items-center justify-center"><span className="text-white font-black text-sm">+12</span></div>
+                  <div className="w-16 h-16 0 rounded flex items-center justify-center"><span className="text-white font-black text-sm">+12</span></div>
                 </div>
               </div>
             </div>

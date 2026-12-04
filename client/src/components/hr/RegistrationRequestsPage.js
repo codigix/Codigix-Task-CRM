@@ -52,7 +52,7 @@ const getRoleName = (department, roleType) => {
 const StatusBadge = ({ status }) => {
   if (status === 'Approved') {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs  bg-emerald-50 text-emerald-700 border border-emerald-200">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs   text-emerald-700 border border-emerald-200">
         <CheckCircle2 size={13} />
         Approved
       </span>
@@ -246,7 +246,7 @@ const RegistrationRequestsPage = () => {
       {toastMessage && (
         <div
           className={`fixed top-5 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded shadow-lg border text-sm animate-fade-in ${toastMessage.type === 'success'
-            ? 'bg-emerald-50 text-emerald-900 border-emerald-200'
+            ? ' text-emerald-900 border-emerald-200'
             : 'bg-rose-50 text-rose-900 border-rose-200'
             }`}
         >
@@ -326,7 +326,7 @@ const RegistrationRequestsPage = () => {
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-emerald-700 uppercase tracking-wider">Approved Users</span>
-            <div className="p-2 bg-emerald-50 text-emerald-600 rounded">
+            <div className="p-2  text-emerald-600 rounded">
               <UserCheck size={18} />
             </div>
           </div>
@@ -616,7 +616,7 @@ const RegistrationRequestsPage = () => {
             <div className="p-6 space-y-6 max-h-[75vh] overflow-y-auto">
               {/* Informational Banner */}
               {selectedRequest.status === 'Approved' && (
-                <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded text-xs text-emerald-800 flex items-start gap-2.5">
+                <div className="p-3.5  border border-emerald-200 rounded text-xs text-emerald-800 flex items-start gap-2.5">
                   <CheckCircle2 size={18} className="text-emerald-600 flex-shrink-0 mt-0.5" />
                   <div>
                     <div className="">User Account Approved & Registered</div>
@@ -682,7 +682,7 @@ const RegistrationRequestsPage = () => {
 
                   <div>
                     <span className="text-xs text-gray-500 block">Password Security</span>
-                    <span className="text-xs font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded inline-block">
+                    <span className="text-xs font-medium text-emerald-700  px-2 py-0.5 rounded inline-block">
                       Securely Hashed & Ready for Activation
                     </span>
                   </div>

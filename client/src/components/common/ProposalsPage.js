@@ -304,7 +304,7 @@ const ProposalsPage = ({ onViewDetails }) => {
     };
 
     const getCompanyColor = (companyId) => {
-      const colors = ['bg-red-500', 'bg-blue-500', 'bg-green-500', 'bg-amber-500', 'bg-purple-500', 'bg-pink-500', 'bg-indigo-500'];
+      const colors = ['bg-red-500', '0', 'bg-green-500', 'bg-amber-500', 'bg-purple-500', 'bg-pink-500', 'bg-indigo-500'];
       return colors[(companyId || 0) % colors.length];
     };
 
@@ -414,7 +414,7 @@ const ProposalsPage = ({ onViewDetails }) => {
                   .map(s => s.trim())
                   .filter(Boolean)
                   .map((srv, idx) => (
-                    <span key={idx} className="inline-flex items-center gap-1 px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded text-[10px] font-medium truncate w-fit">
+                    <span key={idx} className="inline-flex items-center gap-1 px-2 py-0.5  text-emerald-700 border border-emerald-200 rounded text-[10px] font-medium truncate w-fit">
                       <span>🎯</span>
                       <span className="truncate">{srv}</span>
                     </span>
@@ -426,7 +426,7 @@ const ProposalsPage = ({ onViewDetails }) => {
                 </span>
               )}
               {proposal.project_scope && (
-                <span className="px-2 py-0.5 bg-blue-50 text-blue-700 border border-blue-200 rounded text-[10px] font-medium truncate w-fit">
+                <span className="px-2 py-0.5  text-blue-700 border border-blue-200 rounded text-[10px] font-medium truncate w-fit">
                   📁 {proposal.project_scope}
                 </span>
               )}
@@ -502,7 +502,7 @@ const ProposalsPage = ({ onViewDetails }) => {
         <td className="p-3 text-xs text-gray-700 font-medium">{clientName}</td>
         <td className="p-3 text-xs">
           {proposal.service_needed ? (
-            <span className="inline-flex items-center px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded text-[10px] font-medium truncate max-w-[160px]">
+            <span className="inline-flex items-center px-2 py-0.5  text-emerald-700 border border-emerald-200 rounded text-[10px] font-medium truncate max-w-[160px]">
               🎯 {proposal.service_needed}
             </span>
           ) : (
@@ -704,7 +704,7 @@ const ProposalsPage = ({ onViewDetails }) => {
               <h3 className="text-xl  text-gray-900 mt-1">{proposals.length}</h3>
               <p className="text-xs text-gray-400 mt-1">Active Pipeline</p>
             </div>
-            <div className="w-10 h-10 rounded bg-blue-50 text-blue-600 flex items-center justify-center  text-lg">
+            <div className="w-10 h-10 rounded  text-blue-600 flex items-center justify-center  text-lg">
               📄
             </div>
           </div>
@@ -730,7 +730,7 @@ const ProposalsPage = ({ onViewDetails }) => {
               </h3>
               <p className="text-xs text-emerald-600 font-medium mt-1">Won Proposals</p>
             </div>
-            <div className="w-10 h-10 rounded bg-emerald-50 text-emerald-600 flex items-center justify-center  text-lg">
+            <div className="w-10 h-10 rounded  text-emerald-600 flex items-center justify-center  text-lg">
               🏆
             </div>
           </div>

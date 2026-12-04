@@ -11,11 +11,11 @@ import { showSuccessToast, showErrorToast } from '../../utils/toast';
 /* ───────────────────────── constants & date helpers ───────────────────────── */
 
 const CATEGORY_STYLE = {
-  'Meeting': { dot: '#2563eb', chip: 'bg-blue-50 text-blue-800 border-blue-200' },
+  'Meeting': { dot: '#2563eb', chip: ' text-blue-800 border-blue-200' },
   'Online meeting': { dot: '#0891b2', chip: 'bg-cyan-50 text-cyan-800 border-cyan-200' },
-  'Client call': { dot: '#7c3aed', chip: 'bg-violet-50 text-violet-800 border-violet-200' },
+  'Client call': { dot: '#7c3aed', chip: ' text-violet-800 border-violet-200' },
   'Review': { dot: '#db2777', chip: 'bg-pink-50 text-pink-800 border-pink-200' },
-  'Training': { dot: '#059669', chip: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+  'Training': { dot: '#059669', chip: ' text-emerald-800 border-emerald-200' },
   'Deadline': { dot: '#dc2626', chip: 'bg-red-50 text-red-800 border-red-200' },
   'Reminder': { dot: '#d97706', chip: 'bg-amber-50 text-amber-800 border-amber-200' },
   'Holiday': { dot: '#65a30d', chip: 'bg-lime-50 text-lime-800 border-lime-200' },
@@ -105,7 +105,7 @@ function AttendeePicker({ users, selected, onChange, meId }) {
     <div>
       <div className="flex flex-wrap gap-1.5 mb-1.5">
         {chosen.map(u => (
-          <span key={u.id} className="inline-flex items-center gap-1 text-xs bg-blue-50 text-blue-800 border border-blue-200 rounded pl-2 pr-1 py-0.5">
+          <span key={u.id} className="inline-flex items-center gap-1 text-xs  text-blue-800 border border-blue-200 rounded pl-2 pr-1 py-0.5">
             {u.name}
             <button type="button" onClick={() => onChange(selected.filter(id => id !== u.id))} className="hover:bg-blue-100 rounded p-0.5 cursor-pointer" aria-label={`Remove ${u.name}`}><X size={11} /></button>
           </span>
@@ -120,7 +120,7 @@ function AttendeePicker({ users, selected, onChange, meId }) {
         <div className="border border-gray-200 rounded mt-1 max-h-40 overflow-y-auto bg-white shadow-sm">
           {options.length === 0 ? <div className="px-3 py-2 text-xs text-gray-500">No matching staff</div> : options.map(u => (
             <button type="button" key={u.id} onClick={() => { onChange([...selected, u.id]); setQ(''); }}
-              className="w-full text-left px-3 py-1.5 text-sm hover:bg-blue-50 flex justify-between cursor-pointer">
+              className="w-full text-left px-3 py-1.5 text-sm hover: flex justify-between cursor-pointer">
               <span>{u.name}</span><span className="text-xs text-gray-500">{u.department}</span>
             </button>
           ))}
@@ -363,7 +363,7 @@ function EventDetails({ ev, users, onClose, onEdit, onChanged }) {
                 <div className="flex gap-2">
                   <Users size={15} className="text-gray-400 shrink-0 mt-0.5" />
                   <div className="flex flex-wrap gap-1">
-                    {ev.attendeeIds.map(id => <span key={id} className="text-xs bg-blue-50 text-blue-800 rounded px-2 py-0.5">{nameOf(id)}</span>)}
+                    {ev.attendeeIds.map(id => <span key={id} className="text-xs  text-blue-800 rounded px-2 py-0.5">{nameOf(id)}</span>)}
                     {ev.guestEmails.map(e => <span key={e} className="text-xs bg-gray-100 rounded px-2 py-0.5">{e}</span>)}
                   </div>
                 </div>

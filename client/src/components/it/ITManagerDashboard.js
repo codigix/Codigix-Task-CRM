@@ -144,10 +144,10 @@ const ITManagerDashboard = () => {
 
   const kpiData = [
     { title: 'Total Projects', value: projects.length.toString(), trend: 'Live Data', icon: Folder, color: 'text-indigo-600', bg: 'bg-indigo-50', trendColor: 'text-gray-500' },
-    { title: 'Earned Points', value: performanceMetrics?.earnedEffortPoints?.toString() || '0', trend: 'Approved', icon: Sparkles, color: 'text-emerald-600', bg: 'bg-emerald-50', trendColor: 'text-emerald-600' },
+    { title: 'Earned Points', value: performanceMetrics?.earnedEffortPoints?.toString() || '0', trend: 'Approved', icon: Sparkles, color: 'text-emerald-600', bg: '', trendColor: 'text-emerald-600' },
     { title: 'Total Tickets', value: totalTicketsCount.toString(), trend: 'All IT Issues', icon: FileText, color: 'text-amber-500', bg: 'bg-amber-50', trendColor: 'text-gray-500' },
     { title: 'Total Bugs', value: totalBugsCount.toString(), trend: 'All Time', icon: Bug, color: 'text-rose-500', bg: 'bg-rose-50', trendColor: 'text-gray-500' },
-    { title: 'Validated Work', value: performanceMetrics?.approvedContributions?.toString() || '0', trend: 'Subtasks & Logs', icon: CheckCircle, color: 'text-blue-600', bg: 'bg-blue-50', trendColor: 'text-gray-500' },
+    { title: 'Validated Work', value: performanceMetrics?.approvedContributions?.toString() || '0', trend: 'Subtasks & Logs', icon: CheckCircle, color: 'text-blue-600', bg: '', trendColor: 'text-gray-500' },
     { title: 'Logged Hours', value: loggedHoursDisplay, trend: 'All Tickets', icon: Clock, color: 'text-purple-600', bg: 'bg-purple-50', trendColor: 'text-gray-400' },
   ];
 
@@ -191,7 +191,7 @@ const ITManagerDashboard = () => {
       { color: 'bg-indigo-500', phaseBg: 'bg-indigo-50 text-indigo-600' },
       { color: 'bg-amber-500', phaseBg: 'bg-amber-50 text-amber-600' },
       { color: 'bg-green-500', phaseBg: 'bg-green-50 text-green-600' },
-      { color: 'bg-red-600', phaseBg: 'bg-blue-50 text-blue-600' },
+      { color: 'bg-red-600', phaseBg: ' text-blue-600' },
       { color: 'bg-teal-500', phaseBg: 'bg-teal-50 text-teal-600' },
       { color: 'bg-rose-500', phaseBg: 'bg-rose-50 text-rose-600' }
     ];
@@ -245,7 +245,7 @@ const ITManagerDashboard = () => {
   const teamWorkload = Object.keys(taskAssignees).slice(0, 5).map((name, idx) => {
     const data = taskAssignees[name];
     const progress = data.total > 0 ? Math.round((data.completed / data.total) * 100) : 0;
-    const colors = ['bg-red-600', 'bg-rose-500', 'bg-emerald-500', 'bg-amber-500', 'bg-blue-500'];
+    const colors = ['bg-red-600', 'bg-rose-500', '0', 'bg-amber-500', '0'];
     return {
       name: name,
       role: 'IT Staff',
@@ -473,14 +473,14 @@ const ITManagerDashboard = () => {
                 <div className="space-y-5">
                   {[
                     { label: 'To Do', count: todoCount, color: 'bg-red-600', icon: Folder, iconBg: 'bg-indigo-50' },
-                    { label: 'In Progress', count: inProgressTasksCount, color: 'bg-red-600', icon: ClipboardCheck, iconBg: 'bg-blue-50' },
+                    { label: 'In Progress', count: inProgressTasksCount, color: 'bg-red-600', icon: ClipboardCheck, iconBg: '' },
                     { label: 'In Review', count: inReviewCount, color: 'bg-amber-500', icon: FileText, iconBg: 'bg-amber-50' },
-                    { label: 'Completed', count: completedCount, color: 'bg-emerald-500', icon: CheckCircle, iconBg: 'bg-emerald-50' },
+                    { label: 'Completed', count: completedCount, color: '0', icon: CheckCircle, iconBg: '' },
                   ].map((stat, idx) => (
                     <div key={idx} className="flex items-center justify-between group cursor-pointer">
                       <div className="flex items-center gap-2 w-28">
                         <div className={`p-1.5 rounded ${stat.iconBg} text-gray-500 group-hover:text-indigo-600 transition-colors`}>
-                          <stat.icon size={12} className={stat.iconBg === 'bg-indigo-50' ? 'text-indigo-600' : stat.iconBg === 'bg-blue-50' ? 'text-blue-600' : stat.iconBg === 'bg-amber-50' ? 'text-amber-600' : 'text-emerald-600'} />
+                          <stat.icon size={12} className={stat.iconBg === 'bg-indigo-50' ? 'text-indigo-600' : stat.iconBg === '' ? 'text-blue-600' : stat.iconBg === 'bg-amber-50' ? 'text-amber-600' : 'text-emerald-600'} />
                         </div>
                         <span className="text-xs font-medium text-gray-600 group-hover:text-gray-900">{stat.label}</span>
                       </div>
@@ -632,8 +632,8 @@ const ITManagerDashboard = () => {
                       else if (task.priority === 'Low') priorityColor = 'text-green-600 bg-green-50';
 
                       let statusColor = 'text-gray-600 bg-gray-50';
-                      if (task.status === 'IN PROGRESS') statusColor = 'text-blue-600 bg-blue-50';
-                      else if (task.status === 'DONE') statusColor = 'text-emerald-600 bg-emerald-50';
+                      if (task.status === 'IN PROGRESS') statusColor = 'text-blue-600 ';
+                      else if (task.status === 'DONE') statusColor = 'text-emerald-600 ';
 
                       return (
                         <tr key={idx} className="hover:bg-gray-50/50">
@@ -672,7 +672,7 @@ const ITManagerDashboard = () => {
             </div>
 
             <div className="flex items-center gap-3 min-w-[140px]">
-              <div className="p-1.5 rounded bg-blue-50 text-blue-600"><Flag size={16} /></div>
+              <div className="p-1.5 rounded  text-blue-600"><Flag size={16} /></div>
               <div>
                 <div className="text-xs text-gray-500 font-medium">Upcoming Milestones</div>
                 <div className="text-sm  text-gray-900">7</div>

@@ -19,7 +19,7 @@ const DealsKanbanBoard = ({ onDealClick, onDealUpdate }) => {
   const PIPELINE_STAGES = ['Converted Lead', 'Quotation', 'Won', 'Lost'];
 
   const STAGE_COLORS = {
-    'Converted Lead': { bg: 'bg-blue-50', border: 'border-blue-200', header: 'bg-blue-100', text: 'text-blue-700' },
+    'Converted Lead': { bg: '', border: 'border-blue-200', header: 'bg-blue-100', text: 'text-blue-700' },
     'Quotation': { bg: 'bg-indigo-50', border: 'border-indigo-200', header: 'bg-indigo-100', text: 'text-indigo-700' },
     'Won': { bg: 'bg-green-50', border: 'border-green-200', header: 'bg-green-100', text: 'text-green-700' },
     'Lost': { bg: 'bg-red-50', border: 'border-red-200', header: 'bg-red-100', text: 'text-red-700' }
@@ -353,7 +353,7 @@ const DealsKanbanBoard = ({ onDealClick, onDealUpdate }) => {
                             <span className="text-gray-500">Probability:</span>
                             <div className="w-16 h-1.5 bg-gray-200 rounded overflow-hidden">
                               <div
-                                className="h-full bg-blue-500"
+                                className="h-full 0"
                                 style={{ width: `${deal.probability}%` }}
                               ></div>
                             </div>

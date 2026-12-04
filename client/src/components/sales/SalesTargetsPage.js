@@ -58,7 +58,7 @@ const SalesTargetsPage = () => {
             title: 'Monthly Revenue',
             current: response.revenue.current,
             target: response.revenue.target,
-            color: 'bg-blue-500',
+            color: '0',
             icon: <DollarSign size={20} className="text-blue-500" />,
             percentChange: response.revenue.percentChange || 0
           },

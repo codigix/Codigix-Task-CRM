@@ -114,7 +114,7 @@ const DealConversionModal = ({ isOpen, onClose, deal, onSuccess }) => {
         <div className="p-6">
           {!conversionType ? (
             <div className="space-y-4">
-              <div className="bg-blue-50 border border-blue-200 rounded  p-2 mb-6">
+              <div className=" border border-blue-200 rounded  p-2 mb-6">
                 <p className="text-xs  text-blue-800">
                   Convert <span className="">{deal?.deal_name}</span> to a new {conversionType} in your system.
                 </p>

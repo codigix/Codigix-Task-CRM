@@ -353,7 +353,7 @@ const SeoGmbGeoOptimizationPage = () => {
             {data.aiEngineInsights.map((card, i) => {
               const icons = { 'ChatGPT': MessageSquare, 'Google AI Overview': Search, 'Gemini': Zap, 'Perplexity': Target };
               const colors = { 'ChatGPT': 'text-green-500', 'Google AI Overview': 'text-blue-500', 'Gemini': 'text-indigo-500', 'Perplexity': 'text-cyan-500' };
-              const bgs = { 'ChatGPT': 'bg-green-50', 'Google AI Overview': 'bg-blue-50', 'Gemini': 'bg-indigo-50', 'Perplexity': 'bg-cyan-50' };
+              const bgs = { 'ChatGPT': 'bg-green-50', 'Google AI Overview': '', 'Gemini': 'bg-indigo-50', 'Perplexity': 'bg-cyan-50' };
               const Icon = icons[card.p] || Zap;
               return (
                 <div key={i} className="border border-gray-100 rounded p-4 bg-gray-50/30 hover:bg-gray-50 transition">

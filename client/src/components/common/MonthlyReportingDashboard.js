@@ -341,7 +341,7 @@ const MonthlyReportingDashboard = () => {
 
           {/* Key Insights */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-blue-50 rounded p-2   border border-blue-200">
+            <div className=" rounded p-2   border border-blue-200">
               <h3 className=" text-blue-900 mb-3 flex items-center gap-2">
                 <AlertCircle size={18} />
                 Key Insights

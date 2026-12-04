@@ -151,7 +151,7 @@ export const SubtaskAssigneePicker = ({
           ref={triggerRef}
           type="button"
           onClick={handleOpen}
-          className={`inline-flex items-center justify-center gap-1.5 px-2 py-1 rounded hover:bg-blue-50/60 transition cursor-pointer max-w-[140px] text-xs font-medium text-gray-700 group/btn border border-transparent hover:border-blue-200 ${isOpen ? 'bg-blue-50 ring-1 ring-blue-300 border-blue-300' : ''}`}
+          className={`inline-flex items-center justify-center gap-1.5 px-2 py-1 rounded hover:/60 transition cursor-pointer max-w-[140px] text-xs font-medium text-gray-700 group/btn border border-transparent hover:border-blue-200 ${isOpen ? ' ring-1 ring-blue-300 border-blue-300' : ''}`}
           title={`Assignee: ${currentName}. Click to change.`}
         >
           {isUnassigned ? (
@@ -216,7 +216,7 @@ export const SubtaskAssigneePicker = ({
               {(!q || 'unassigned'.includes(q)) && (
                 <div
                   onClick={() => handlePick('Unassigned')}
-                  className={`px-3 py-1.5 hover:bg-blue-50 cursor-pointer flex items-center gap-2.5 transition text-xs ${isUnassigned ? 'bg-[#deebff]  text-blue-900' : 'text-gray-700'}`}
+                  className={`px-3 py-1.5 hover: cursor-pointer flex items-center gap-2.5 transition text-xs ${isUnassigned ? 'bg-[#deebff]  text-blue-900' : 'text-gray-700'}`}
                 >
                   <div className="w-5 h-5 rounded bg-gray-200 text-gray-500 flex items-center justify-center text-[10px] shrink-0">
                     <User size={12} className="text-gray-500" />
@@ -233,7 +233,7 @@ export const SubtaskAssigneePicker = ({
                   <div
                     key={u.id || uName}
                     onClick={() => handlePick(uName)}
-                    className={`px-3 py-1.5 hover:bg-blue-50 cursor-pointer flex items-center gap-2.5 transition text-xs ${isSelected ? 'bg-[#deebff]  text-blue-900' : 'text-gray-700'}`}
+                    className={`px-3 py-1.5 hover: cursor-pointer flex items-center gap-2.5 transition text-xs ${isSelected ? 'bg-[#deebff]  text-blue-900' : 'text-gray-700'}`}
                   >
                     <div className={`w-5 h-5 rounded flex items-center justify-center text-[9px]  shrink-0 ${getSubtaskAvatarColor(uName)}`}>
                       {getSafeInitials(uName, getInitials)}
@@ -384,7 +384,7 @@ const ITSubtasksTable = ({
             Subtasks ({subtasks.filter(s => s.completed || s.status === 'Done').length} of {subtasks.length} completed)
           </label>
           {subtasks.length > 0 && (
-            <span className="text-[10px] text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded font-medium">
+            <span className="text-[10px] text-emerald-600  px-1.5 py-0.5 rounded font-medium">
               {Math.round((subtasks.filter(s => s.completed || s.status === 'Done').length / subtasks.length) * 100)}%
             </span>
           )}
@@ -407,7 +407,7 @@ const ITSubtasksTable = ({
       {subtasks.length > 0 && (
         <div className="w-full bg-gray-100 rounded h-1.5 overflow-hidden">
           <div
-            className="bg-emerald-500 h-1.5 rounded transition-all duration-300"
+            className="0 h-1.5 rounded transition-all duration-300"
             style={{ width: `${(subtasks.filter(s => s.completed || s.status === 'Done').length / subtasks.length) * 100}%` }}
           />
         </div>
@@ -424,7 +424,7 @@ const ITSubtasksTable = ({
               <span>{time.budget.left >= 0 ? <>left <b>{fmtDuration(time.budget.left)}</b></> : <>over by <b>{fmtDuration(-time.budget.left)}</b></>}</span>
               {time.data?.mainTimer && (
                 <span className="inline-flex items-center gap-1 text-emerald-700 font-medium" title="The main task's own clock">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />main task {fmtClock(time.runningSeconds(time.data.mainTimer.startedAt))} · {time.data.mainTimer.owner}
+                  <span className="w-1.5 h-1.5 rounded-full 0 animate-pulse" />main task {fmtClock(time.runningSeconds(time.data.mainTimer.startedAt))} · {time.data.mainTimer.owner}
                 </span>
               )}
               <span className="text-gray-400">Subtasks need no planned time; their clocks take time from this plan.</span>
@@ -441,7 +441,7 @@ const ITSubtasksTable = ({
         const isMultiline = (newSubtaskTitle || '').includes('\n') || parsedItems.length > 1;
 
         return (
-          <div className="p-3 bg-blue-50/40 border border-blue-200 rounded space-y-2.5 my-2 animate-in fade-in duration-150 shadow-xs">
+          <div className="p-3 /40 border border-blue-200 rounded space-y-2.5 my-2 animate-in fade-in duration-150 shadow-xs">
             <div className="flex flex-col gap-1.5">
               <textarea
                 id="subtask-inline-input"
@@ -464,7 +464,7 @@ const ITSubtasksTable = ({
               />
               {isMultiline && (
                 <div className="flex items-center justify-between text-[11px] px-1 animate-in fade-in">
-                  <span className="text-emerald-700 font-medium bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 flex items-center gap-1">
+                  <span className="text-emerald-700 font-medium  px-2 py-0.5 rounded border border-emerald-200 flex items-center gap-1">
                     ✓ {parsedItems.length} subtasks detected from your list
                   </span>
                   <span className="text-gray-400 text-[10px]">
@@ -529,7 +529,7 @@ const ITSubtasksTable = ({
             const used = time.usedBy(st.id);
 
             return (
-              <li key={st.id || idx} className={`px-3 py-2.5 hover:bg-blue-50/30 transition ${run ? 'bg-emerald-50/30' : ''}`}>
+              <li key={st.id || idx} className={`px-3 py-2.5 hover:/30 transition ${run ? '/30' : ''}`}>
                 {/* Line 1: what it is */}
                 <div className="flex items-start gap-2 min-w-0">
                   <svg className="w-3.5 h-3.5 mt-0.5 text-blue-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -542,7 +542,7 @@ const ITSubtasksTable = ({
                     <div className="flex items-center gap-2 text-[11px] leading-4">
                       <button type="button" onClick={openIt} className="text-blue-600 hover:underline cursor-pointer whitespace-nowrap" title="Open subtask details">{subtaskKey}</button>
                       {run
-                        ? <span className="inline-flex items-center gap-1 text-emerald-700 font-medium tabular-nums whitespace-nowrap" title={`Clock running for ${run.owner}`}><span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />{fmtClock(used)}</span>
+                        ? <span className="inline-flex items-center gap-1 text-emerald-700 font-medium tabular-nums whitespace-nowrap" title={`Clock running for ${run.owner}`}><span className="w-1.5 h-1.5 rounded-full 0 animate-pulse" />{fmtClock(used)}</span>
                         : used > 0 && <span className="text-gray-500 tabular-nums whitespace-nowrap" title="Time logged on this subtask">{used < 60 ? '<1m' : fmtDuration(used)} logged</span>}
                     </div>
                     <button
@@ -585,9 +585,9 @@ const ITSubtasksTable = ({
                         handleUpdate({ subtasks: updatedSubtasks });
                       }}
                       className={`text-xs pl-2 pr-6 py-1 rounded border appearance-none cursor-pointer focus:outline-none transition ${currentSubtaskStatus === 'Done'
-                        ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
+                        ? ' text-emerald-700 border-emerald-300'
                         : currentSubtaskStatus === 'In Progress'
-                          ? 'bg-blue-50 text-blue-700 border-blue-300'
+                          ? ' text-blue-700 border-blue-300'
                           : 'bg-gray-100 text-gray-700 border-gray-300 hover:bg-gray-200'
                         }`}
                     >
@@ -604,7 +604,7 @@ const ITSubtasksTable = ({
                         type="button"
                         disabled={clockBusy === st.id}
                         onClick={() => toggleClock(st)}
-                        className={`p-1.5 rounded transition cursor-pointer disabled:opacity-50 ${run ? 'text-amber-600 hover:bg-amber-50' : 'text-emerald-600 hover:bg-emerald-50'}`}
+                        className={`p-1.5 rounded transition cursor-pointer disabled:opacity-50 ${run ? 'text-amber-600 hover:bg-amber-50' : 'text-emerald-600 hover:'}`}
                         title={run ? `Pause the clock (running for ${run.owner})` : 'Start the clock on this subtask'}
                         aria-label={run ? `Pause clock on ${st.title}` : `Start clock on ${st.title}`}
                       >
@@ -614,7 +614,7 @@ const ITSubtasksTable = ({
                     <button
                       type="button"
                       onClick={openIt}
-                      className="p-1.5 rounded text-gray-500 hover:text-blue-600 hover:bg-blue-50 transition cursor-pointer"
+                      className="p-1.5 rounded text-gray-500 hover:text-blue-600 hover: transition cursor-pointer"
                       title="Edit subtask"
                       aria-label={`Edit subtask ${st.title}`}
                     >
@@ -739,7 +739,7 @@ const ITSubtasksTable = ({
               </div>
 
               {/* Parent Task Context */}
-              <div className="bg-blue-50/50 border border-blue-100 rounded p-2.5 text-xs">
+              <div className="/50 border border-blue-100 rounded p-2.5 text-xs">
                 <span className="text-gray-500 font-medium block text-xs">Parent Ticket</span>
                 <span className=" text-blue-600">{issue?.key || 'WR-101'}: {issue?.title}</span>
               </div>

@@ -211,7 +211,7 @@ const TestingQueue = ({ department = 'IT', onOpenTicket }) => {
                 </div>
                 <Droppable droppableId={col.id} isDropDisabled={col.id === 'toTest' || !canAct}>
                   {(p, snap) => (
-                    <div ref={p.innerRef} {...p.droppableProps} className={`flex-1 p-2 space-y-2 ${snap.isDraggingOver ? 'bg-blue-50/60' : ''}`}>
+                    <div ref={p.innerRef} {...p.droppableProps} className={`flex-1 p-2 space-y-2 ${snap.isDraggingOver ? '/60' : ''}`}>
                       {items.length === 0 && (
                         <p className="text-[11px] text-gray-400 text-center py-6">
                           {col.id === 'toTest' ? 'Nothing waiting. Tickets appear here when moved to Testing.' : col.id === 'testing' ? 'Start a ticket from To test.' : 'No results in the last 14 days.'}

@@ -147,12 +147,12 @@ const AddProjectModal = ({ isOpen, onClose, onSubmit, initialData, department })
     id: u.id,
     name: u.first_name ? `${u.first_name} ${u.last_name || ''}`.trim() : u.username,
     role_name: u.role_name || u.role || '',
-    color: ['bg-purple-500', 'bg-cyan-500', 'bg-pink-500', 'bg-blue-500', 'bg-green-500'][i % 5]
+    color: ['bg-purple-500', 'bg-cyan-500', 'bg-pink-500', '0', 'bg-green-500'][i % 5]
   })) : [
     { id: 1, name: 'Robert Johnson', color: 'bg-purple-500' },
     { id: 2, name: 'Darlee Robertson', color: 'bg-cyan-500' },
     { id: 3, name: 'Sarah Johnson', color: 'bg-pink-500' },
-    { id: 4, name: 'Michael Chen', color: 'bg-blue-500' },
+    { id: 4, name: 'Michael Chen', color: '0' },
     { id: 5, name: 'Emily Rodriguez', color: 'bg-green-500' },
   ];
 

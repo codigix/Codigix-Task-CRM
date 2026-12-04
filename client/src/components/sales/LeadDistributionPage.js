@@ -58,7 +58,7 @@ const LeadDistributionPage = () => {
 
   const stats = [
     { label: 'Unassigned Leads', value: unassignedLeads.length, icon: Users, color: 'text-orange-600', bg: 'bg-orange-50' },
-    { label: 'Active Team', value: teamMembers.length, icon: Shield, color: 'text-blue-600', bg: 'bg-blue-50' },
+    { label: 'Active Team', value: teamMembers.length, icon: Shield, color: 'text-blue-600', bg: '' },
     { label: 'Avg. Response Time', value: '14m', icon: Clock, color: 'text-green-600', bg: 'bg-green-50' },
     { label: 'Auto-Rules Active', value: '5', icon: Zap, color: 'text-purple-600', bg: 'bg-purple-50' },
   ];
@@ -173,7 +173,7 @@ const LeadDistributionPage = () => {
                             <div className="text-xs text-gray-500">{lead.email}</div>
                           </td>
                           <td className="p-2">
-                            <span className="px-2 py-0.5 rounded text-xs  bg-blue-50 text-blue-700 border border-blue-100">
+                            <span className="px-2 py-0.5 rounded text-xs   text-blue-700 border border-blue-100">
                               {lead.lead_source || 'Website'}
                             </span>
                           </td>
@@ -220,7 +220,7 @@ const LeadDistributionPage = () => {
                     </div>
                     <div className="h-1.5 w-full bg-gray-100 rounded overflow-hidden">
                       <div
-                        className="h-full bg-blue-500 rounded"
+                        className="h-full 0 rounded"
                         style={{ width: `${Math.random() * 80 + 10}%` }}
                       />
                     </div>
@@ -270,7 +270,7 @@ const LeadDistributionPage = () => {
       {activeTab === 'performance' && (
         <div className="bg-white rounded border border-gray-200  p-8 text-center">
           <div className="max-w-md mx-auto space-y-4">
-            <div className="w-16 h-16 bg-blue-50 rounded flex items-center justify-center mx-auto text-blue-600">
+            <div className="w-16 h-16  rounded flex items-center justify-center mx-auto text-blue-600">
               <BarChart3 size={32} />
             </div>
             <h3 className="text-lg  text-gray-900">Performance Analytics</h3>

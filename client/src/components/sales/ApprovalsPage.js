@@ -154,7 +154,7 @@ const ApprovalsPage = () => {
         </div>
       </div>
 
-      <div className="mt-8 bg-blue-50 border border-blue-100 rounded  p-3 flex items-start gap-3">
+      <div className="mt-8  border border-blue-100 rounded  p-3 flex items-start gap-3">
         <Info size={20} className="text-blue-500 mt-0.5" />
         <div>
           <h4 className="text-[14px]  text-blue-900">Approval Workflow</h4>

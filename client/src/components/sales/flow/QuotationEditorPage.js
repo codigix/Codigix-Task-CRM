@@ -270,7 +270,7 @@ export default function QuotationEditorPage() {
             <div className="grid md:grid-cols-3 gap-2">
               {TYPES.map(([v, l, d]) => (
                 <button key={v} type="button" onClick={() => form.quoteType !== v && (!dirty || isNew || window.confirm('Switching the type replaces the notes and rules below with that type\'s standard ones. Continue?')) && changeType(v)}
-                  className={`text-left border rounded p-3 cursor-pointer ${form.quoteType === v ? 'border-blue-500 bg-blue-50/50 ring-1 ring-blue-200' : 'border-gray-200 bg-white hover:bg-gray-50'}`}>
+                  className={`text-left border rounded p-3 cursor-pointer ${form.quoteType === v ? 'border-blue-500 /50 ring-1 ring-blue-200' : 'border-gray-200 bg-white hover:bg-gray-50'}`}>
                   <div className="text-[13px] font-semibold text-gray-900">{l}</div><div className="text-[11.5px] text-gray-600 mt-0.5 leading-snug">{d}</div>
                 </button>
               ))}
@@ -316,7 +316,7 @@ export default function QuotationEditorPage() {
               <div className="text-xs font-semibold text-gray-700 mb-2 flex items-center gap-1"><History size={12} /> Versions</div>
               <div className="space-y-1.5">
                 {[...quote.versions].reverse().map(v => (
-                  <button key={v.id} onClick={() => navigate(`${base}/quotation/${v.id}`)} className={`w-full text-left px-2.5 py-2 rounded border cursor-pointer ${v.id === quote.id ? 'border-blue-300 bg-blue-50/50' : 'border-gray-200 hover:bg-gray-50'}`}>
+                  <button key={v.id} onClick={() => navigate(`${base}/quotation/${v.id}`)} className={`w-full text-left px-2.5 py-2 rounded border cursor-pointer ${v.id === quote.id ? 'border-blue-300 /50' : 'border-gray-200 hover:bg-gray-50'}`}>
                     <div className="flex items-center justify-between gap-2"><span className="text-[12px] font-medium">v{v.version}</span><Badge text={v.status} tone={QUOTE_STATUS_STYLE[v.status]} /></div>
                     <div className="text-[11px] text-gray-500 flex justify-between"><span>{fmtDate(v.createdAt)}</span><span className="tabular-nums">{money2(v.total)}</span></div>
                     {v.revisionNote && <div className="text-[11px] text-gray-600 mt-0.5 line-clamp-2">{v.revisionNote}</div>}

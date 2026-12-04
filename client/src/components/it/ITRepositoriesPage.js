@@ -350,7 +350,7 @@ export default function ITRepositoriesPage() {
           </div>
 
           <div className="bg-white p-2 rounded border border-gray-200  flex items-center gap-4">
-            <div className="w-5 h-5 rounded bg-emerald-50 flex items-center justify-center flex-shrink-0">
+            <div className="w-5 h-5 rounded  flex items-center justify-center flex-shrink-0">
               <Globe size={24} className="text-emerald-600" />
             </div>
             <div>
@@ -363,7 +363,7 @@ export default function ITRepositoriesPage() {
           </div>
 
           <div className="bg-white p-2 rounded border border-gray-200  flex items-center gap-4">
-            <div className="w-5 h-5 rounded bg-blue-50 flex items-center justify-center flex-shrink-0">
+            <div className="w-5 h-5 rounded  flex items-center justify-center flex-shrink-0">
               <ActivitySquare size={24} className="text-blue-600" />
             </div>
             <div>
@@ -489,7 +489,7 @@ export default function ITRepositoriesPage() {
                       <tr
                         key={repo.id}
                         onClick={() => setSelectedRepo(repo)}
-                        className={`hover:bg-blue-50/50 transition-colors cursor-pointer ${selectedRepo?.id === repo.id ? 'bg-blue-50/50' : 'bg-white'}`}
+                        className={`hover:/50 transition-colors cursor-pointer ${selectedRepo?.id === repo.id ? '/50' : 'bg-white'}`}
                       >
                         <td className="p-2">
                           <div className="flex items-start gap-3">
@@ -524,7 +524,7 @@ export default function ITRepositoriesPage() {
                         </td>
                         <td className="p-2 text-xs text-gray-500">{repo.github_updated_at ? new Date(repo.github_updated_at).toLocaleDateString() : 'Unknown'}</td>
                         <td className="p-2 text-center">
-                          <span className={`p-2 text-[10px] font-medium rounded ${repo.status === 'Active' ? 'text-emerald-700 bg-emerald-50 border border-emerald-200' : 'text-gray-700 bg-gray-50 border border-gray-200'}`}>
+                          <span className={`p-2 text-[10px] font-medium rounded ${repo.status === 'Active' ? 'text-emerald-700  border border-emerald-200' : 'text-gray-700 bg-gray-50 border border-gray-200'}`}>
                             {repo.status}
                           </span>
                         </td>
@@ -804,7 +804,7 @@ export default function ITRepositoriesPage() {
                   <p className="text-xs text-gray-900  mb-2">Topics</p>
                   <div className="flex flex-wrap gap-1.5">
                     {Array.isArray(selectedRepo.topics) && selectedRepo.topics.map(topic => (
-                      <span key={topic} className="px-2 py-1 bg-blue-50 text-blue-600 border border-blue-100 text-[10px] rounded font-medium">
+                      <span key={topic} className="px-2 py-1  text-blue-600 border border-blue-100 text-[10px] rounded font-medium">
                         {topic}
                       </span>
                     ))}
@@ -968,7 +968,7 @@ export default function ITRepositoriesPage() {
             </div>
 
             <div className="p-6 overflow-y-auto space-y-5">
-              <div className="bg-blue-50 border border-blue-100 p-3 rounded flex items-start gap-3 text-blue-800 text-sm">
+              <div className=" border border-blue-100 p-3 rounded flex items-start gap-3 text-blue-800 text-sm">
                 <AlertCircle size={16} className="mt-0.5 flex-shrink-0" />
                 <p>Importing will create a local reference to an existing GitHub repository, allowing you to sync commits, PRs, and issues directly to this dashboard.</p>
               </div>

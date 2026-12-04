@@ -43,7 +43,7 @@ export default function SalesSettingsPage() {
         </div>
         {canEdit && <button onClick={save} disabled={saving} className={btn.primary}>{saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />} Save settings</button>}
       </div>
-      {msg && <div className="mb-3 text-[13px] text-emerald-800 bg-emerald-50 border border-emerald-200 rounded px-3 py-2">{msg}</div>}
+      {msg && <div className="mb-3 text-[13px] text-emerald-800  border border-emerald-200 rounded px-3 py-2">{msg}</div>}
       <ErrorNote text={error} />
       <div className="space-y-4 mt-2">
         <Card title="Company (letterhead)">

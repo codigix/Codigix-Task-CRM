@@ -446,7 +446,7 @@ const FollowUpReminders = () => {
       </div>
 
       {/* Tips */}
-      <div className="bg-blue-50 rounded p-2   border border-blue-200">
+      <div className=" rounded p-2   border border-blue-200">
         <h3 className=" text-blue-900 mb-2">💡 Reminder Best Practices</h3>
         <ul className="text-sm text-blue-800 space-y-1">
           <li>✓ Set reminders 1-2 days before follow-up actions</li>

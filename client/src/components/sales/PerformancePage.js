@@ -60,7 +60,7 @@ const PerformancePage = () => {
                     }`}>
                     {user.rank}
                   </span>
-                  <div className="w-8 h-8 rounded bg-blue-50 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded  flex items-center justify-center">
                     <User size={16} className="text-blue-500" />
                   </div>
                   <div>
@@ -81,7 +81,7 @@ const PerformancePage = () => {
             <p className="text-xs  text-[#1F2020]">Interactive performance chart visualization</p>
           </div>
           <div className="mt-6 grid grid-cols-2 gap-4">
-            <div className="p-3 bg-blue-50 rounded border border-blue-100">
+            <div className="p-3  rounded border border-blue-100">
               <div className="text-xs text-white    mb-1">Total Revenue</div>
               <div className="text-lg   text-blue-900">$490,500</div>
             </div>

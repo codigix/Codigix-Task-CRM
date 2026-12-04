@@ -35,8 +35,8 @@ const FilterDropdown = ({ filterOptions, onFilterChange, selectedFilters }) => {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={`flex items-center gap-2 p-2 border rounded  text-xs    transition-colors ${isOpen
-          ? 'bg-blue-500 text-white border-blue-500'
-          : 'bg-white text-gray-700 border border-gray-300 hover:bg-blue-50 hover:border-blue-300'
+          ? '0 text-white border-blue-500'
+          : 'bg-white text-gray-700 border border-gray-300 hover: hover:border-blue-300'
           }`}
       >
         <Filter size={16} />
@@ -51,7 +51,7 @@ const FilterDropdown = ({ filterOptions, onFilterChange, selectedFilters }) => {
 
       {isOpen && (
         <div className="absolute left-0 mt-2 w-64 bg-white border border-gray-200 rounded  shadow-xl z-50">
-          <div className="p-3 border-b border-gray-200 bg-blue-50">
+          <div className="p-3 border-b border-gray-200 ">
             <h4 className="text-xs  text-blue-900">Filter Options</h4>
           </div>
           <div className="max-h-80 overflow-y-auto">
@@ -64,7 +64,7 @@ const FilterDropdown = ({ filterOptions, onFilterChange, selectedFilters }) => {
                   {option.items.map((item) => (
                     <label
                       key={item.value}
-                      className="flex items-center px-2 py-2 hover:bg-blue-50 transition-colors cursor-pointer rounded mb-1 last:mb-0"
+                      className="flex items-center px-2 py-2 hover: transition-colors cursor-pointer rounded mb-1 last:mb-0"
                     >
                       <input
                         type="radio"
@@ -92,7 +92,7 @@ const FilterDropdown = ({ filterOptions, onFilterChange, selectedFilters }) => {
             </button>
             <button
               onClick={() => setIsOpen(false)}
-              className="flex-1 p-2 text-xs   text-white bg-blue-500 rounded hover:bg-red-600 transition-colors"
+              className="flex-1 p-2 text-xs   text-white 0 rounded hover:bg-red-600 transition-colors"
             >
               Apply
             </button>

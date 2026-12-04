@@ -852,7 +852,7 @@ const SeoGmbPage = () => {
                         </div>
                       </div>
                       <div className="w-full bg-gray-100 rounded h-2">
-                        <div className="bg-blue-500 h-2 rounded" style={{ width: `${q.value}%` }}></div>
+                        <div className="0 h-2 rounded" style={{ width: `${q.value}%` }}></div>
                       </div>
                     </div>
                   ))}
@@ -1616,7 +1616,7 @@ const SeoGmbPage = () => {
                     ].map((c, i) => (
                       <div key={i} className="flex items-center justify-between">
                         <div className="flex items-center gap-1.5 text-gray-600">
-                          <div className="w-1.5 h-1.5 rounded bg-blue-500"></div> {c.name}
+                          <div className="w-1.5 h-1.5 rounded 0"></div> {c.name}
                         </div>
                         <span className=" text-gray-900">{c.score}</span>
                       </div>

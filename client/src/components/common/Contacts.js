@@ -127,7 +127,7 @@ const ProjectTeamModal = ({ isOpen, onClose, projectId, currentTeam, users, team
               <p className="mt-1.5 text-xs text-gray-500">All members of this team will be assigned to the project.</p>
 
               {selectedTeamMembers.length > 0 && (
-                <div className="mt-3 bg-blue-50/50 rounded p-3 border border-blue-100">
+                <div className="mt-3 /50 rounded p-3 border border-blue-100">
                   <h4 className="text-xs  text-blue-800 mb-2  tracking-wider">Team Members to be Added:</h4>
                   <div className="flex flex-wrap gap-2">
                     {selectedTeamMembers.map(member => (
@@ -621,7 +621,7 @@ const Contacts = () => {
                           setActiveProjectId(contact.project_id);
                           setIsTeamModalOpen(true);
                         }}
-                        className="p-1 hover:bg-blue-50 text-blue-600 rounded transition-colors group"
+                        className="p-1 hover: text-blue-600 rounded transition-colors group"
                         title="Assign Team"
                       >
                         <UserPlus className="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />

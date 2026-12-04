@@ -1037,7 +1037,7 @@ const LeadDetailsPage = () => {
     switch (item.activity_source) {
       case 'Note': return 'bg-red-500';
       case 'Activity':
-        if (item.type === 'Meeting') return 'bg-blue-500';
+        if (item.type === 'Meeting') return '0';
         if (item.type === 'Call') return 'bg-teal-500';
         return 'bg-green-500';
       case 'Lead': return 'bg-indigo-500';
@@ -1152,7 +1152,7 @@ const LeadDetailsPage = () => {
                   <List size={14} className="mt-0.5" />
                   <span className="flex flex-wrap gap-1">
                     {lead.it_services && lead.it_services !== 'None' && (
-                      <span className="px-1.5 py-0.5 bg-blue-50 text-blue-600 rounded text-xs border border-blue-100">
+                      <span className="px-1.5 py-0.5  text-blue-600 rounded text-xs border border-blue-100">
                         {lead.it_services === 'Other' ? lead.it_services_other : lead.it_services}
                       </span>
                     )}
@@ -1294,7 +1294,7 @@ const LeadDetailsPage = () => {
               {lead.project_name || parseArrayData(lead.projects).length > 0 ? (
                 <>
                   {lead.project_name && (
-                    <span className="px-2.5 py-1 bg-blue-50 border border-blue-100 rounded text-xs text-blue-600 ">{lead.project_name}</span>
+                    <span className="px-2.5 py-1  border border-blue-100 rounded text-xs text-blue-600 ">{lead.project_name}</span>
                   )}
                   {parseArrayData(lead.projects).map((project, idx) => (
                     <span key={idx} className="px-2.5 py-1 bg-gray-50 border border-gray-100 rounded text-xs text-gray-600">{project.name || project}</span>
@@ -1489,7 +1489,7 @@ const LeadDetailsPage = () => {
                   <div className="space-y-8">
                     {Object.entries(groupFollowupsByDate(followups)).map(([date, items]) => (
                       <div key={date}>
-                        <div className="flex items-center gap-2 text-xs text-blue-500 bg-blue-50 w-fit px-2 py-1 rounded mb-4">
+                        <div className="flex items-center gap-2 text-xs text-blue-500  w-fit px-2 py-1 rounded mb-4">
                           <Calendar size={12} /> {date}
                         </div>
                         <div className="space-y-4">
@@ -1525,7 +1525,7 @@ const LeadDetailsPage = () => {
                                     </span>
                                   </div>
                                   {(item.scheduled_date || item.scheduled_time) && (
-                                    <div className="flex items-center gap-1 text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">
+                                    <div className="flex items-center gap-1 text-blue-600  px-1.5 py-0.5 rounded">
                                       <Calendar size={10} />
                                       <span className="text-xs ">
                                         Scheduled: {formatDateTime(item.scheduled_date, item.scheduled_time)}
@@ -1593,7 +1593,7 @@ const LeadDetailsPage = () => {
                         <div className="flex items-center gap-4 mb-4 relative">
                           <div className="relative z-10 shrink-0">
                             <div className={`w-10 h-10 rounded flex items-center justify-center  ${group.type === 'Company' ? 'bg-red-600 text-white' :
-                              group.type === 'Lead' ? 'bg-blue-500 text-white' :
+                              group.type === 'Lead' ? '0 text-white' :
                                 group.type === 'Deal' ? 'bg-orange-500 text-white' :
                                   group.type === 'Quotation' ? 'bg-purple-500 text-white' : 'bg-gray-100 text-gray-600'
                               }`}>
@@ -1790,7 +1790,7 @@ const LeadDetailsPage = () => {
                     <div key={idx} className="bg-white border border-gray-100 rounded p-4 space-y-2">
                       <div className="flex justify-between items-start">
                         <div className="flex items-center gap-3">
-                          <div className={`w-10 h-10 rounded ${['Call', 'Phone Call', 'WhatsApp Call'].includes(call.type) ? 'bg-blue-50 text-blue-600' : 'bg-teal-50 text-teal-600'} flex items-center justify-center`}>
+                          <div className={`w-10 h-10 rounded ${['Call', 'Phone Call', 'WhatsApp Call'].includes(call.type) ? ' text-blue-600' : 'bg-teal-50 text-teal-600'} flex items-center justify-center`}>
                             {['Call', 'Phone Call', 'WhatsApp Call'].includes(call.type) ? <Phone size={20} /> : <VideoIcon size={20} />}
                           </div>
                           <div>
@@ -1818,7 +1818,7 @@ const LeadDetailsPage = () => {
 
                       {/* AI Summary and Key Points */}
                       {call.ai_summary && (
-                        <div className="mt-3 p-3 bg-blue-50/50 rounded border border-blue-100/50 animate-in fade-in duration-500">
+                        <div className="mt-3 p-3 /50 rounded border border-blue-100/50 animate-in fade-in duration-500">
                           <div className="flex items-center gap-2 mb-2">
                             <Zap size={14} className="text-blue-600" />
                             <h5 className="text-xs  text-blue-900  tracking-wider">AI Meeting Summary</h5>
@@ -1962,7 +1962,7 @@ const LeadDetailsPage = () => {
                           </div>
                         </div>
                         <div className="flex items-center gap-2">
-                          <span className="px-2 py-0.5 bg-blue-50 text-blue-600 text-xs font-[500] rounded">Sent</span>
+                          <span className="px-2 py-0.5  text-blue-600 text-xs font-[500] rounded">Sent</span>
                         </div>
                       </div>
                       {email.description && (
@@ -2055,7 +2055,7 @@ const LeadDetailsPage = () => {
                               if (url) window.open(url, '_blank');
                             }}
                           >
-                            <div className="w-8 h-8 rounded bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                            <div className="w-8 h-8 rounded  text-blue-600 flex items-center justify-center shrink-0">
                               <Paperclip size={16} />
                             </div>
                             <div>

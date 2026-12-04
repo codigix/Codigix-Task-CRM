@@ -136,7 +136,7 @@ const ProjectTeamPanel = ({ projectId }) => {
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <span className="inline-block p-1  bg-blue-50 text-blue-700 rounded text-xs  ">
+                <span className="inline-block p-1   text-blue-700 rounded text-xs  ">
                   {member.role}
                 </span>
                 <button

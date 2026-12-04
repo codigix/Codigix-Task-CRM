@@ -15,11 +15,11 @@ const api = async (path, opts = {}) => {
 };
 const STATUS = {
   Pending: 'bg-amber-50 text-amber-800 border-amber-200',
-  Approved: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+  Approved: ' text-emerald-800 border-emerald-200',
   Rejected: 'bg-red-50 text-red-700 border-red-200',
   Cancelled: 'bg-gray-100 text-gray-500 border-gray-200'
 };
-const TYPE_DOT = { Casual: 'bg-blue-500', Sick: 'bg-rose-500', Earned: 'bg-emerald-500', Unpaid: 'bg-gray-400' };
+const TYPE_DOT = { Casual: '0', Sick: 'bg-rose-500', Earned: '0', Unpaid: 'bg-gray-400' };
 const fmt = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
 const span = (l) => (l.start_date === l.end_date ? fmt(l.start_date) : `${fmt(l.start_date)} – ${fmt(l.end_date)}`);
 const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -137,7 +137,7 @@ export default function LeavesPanel({ onChanged }) {
         <button onClick={() => setApply(true)} className="h-8 px-3 text-xs rounded bg-blue-600 text-white hover:bg-blue-700 inline-flex items-center gap-1.5 cursor-pointer"><Plus size={13} /> Record leave</button>
       </header>
       <div className="p-4 space-y-4">
-        {flash && <div className="text-sm bg-emerald-50 border border-emerald-200 text-emerald-800 rounded px-3 py-2 flex items-center gap-2"><CheckCircle2 size={14} />{flash}</div>}
+        {flash && <div className="text-sm  border border-emerald-200 text-emerald-800 rounded px-3 py-2 flex items-center gap-2"><CheckCircle2 size={14} />{flash}</div>}
         {error && <div className="text-sm bg-red-50 border border-red-200 text-red-700 rounded px-3 py-2 flex items-center gap-2"><AlertCircle size={14} />{error}</div>}
 
         <div className="grid gap-4 md:grid-cols-2">

@@ -178,7 +178,7 @@ export function FlowSteps({ steps }) {
   return (
     <ol className="flex items-stretch gap-1 overflow-x-auto pb-1" aria-label="Sales flow">
       {steps.map((s, i) => (
-        <li key={s.label} className={`shrink-0 min-w-[120px] flex-1 rounded border px-2.5 py-1.5 ${s.current ? 'border-red-300 bg-red-50/60' : s.done ? 'border-emerald-200 bg-emerald-50/50' : 'border-gray-200 bg-white'}`}
+        <li key={s.label} className={`shrink-0 min-w-[120px] flex-1 rounded border px-2.5 py-1.5 ${s.current ? 'border-red-300 bg-red-50/60' : s.done ? 'border-emerald-200 /50' : 'border-gray-200 bg-white'}`}
           aria-current={s.current ? 'step' : undefined}>
           <div className={`text-[11.5px] font-semibold flex items-center gap-1 ${s.current ? 'text-red-700' : s.done ? 'text-emerald-800' : 'text-gray-500'}`}>
             {s.done ? <CheckCircle2 size={12} /> : <Circle size={12} />}<span className="text-gray-400 font-normal">{i + 1}.</span> {s.label}

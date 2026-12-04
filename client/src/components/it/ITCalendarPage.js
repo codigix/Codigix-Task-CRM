@@ -400,7 +400,7 @@ function EventDetail({ event, onClose, onEdit, onDelete, onSyncTrigger }) {
           <div className="flex items-center gap-2">
             <span className="text-gray-400 shrink-0   text-xs">Mode:</span>
             <span className={`px-2 py-0.5 rounded text-sm  ${isEventOnline
-              ? 'bg-blue-50 text-blue-700 border border-blue-100'
+              ? ' text-blue-700 border border-blue-100'
               : 'bg-orange-50 text-orange-700 border border-orange-100'
               }`}>
               {isEventOnline ? 'Online' : 'Offline'}
@@ -413,7 +413,7 @@ function EventDetail({ event, onClose, onEdit, onDelete, onSyncTrigger }) {
             </div>
           )}
           {event.meetingLink && (
-            <div className="flex flex-col gap-1 bg-blue-50/50 p-2.5 rounded border border-blue-100 text-sm">
+            <div className="flex flex-col gap-1 /50 p-2.5 rounded border border-blue-100 text-sm">
               <span className=" text-blue-700">Meeting Link:</span>
               <a
                 href={event.meetingLink.startsWith('/') ? `${window.location.origin}${event.meetingLink}` : event.meetingLink}
@@ -466,7 +466,7 @@ function EventDetail({ event, onClose, onEdit, onDelete, onSyncTrigger }) {
                 onEdit(event);
                 onClose();
               }}
-              className="flex-1 py-2 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded text-blue-700  transition-colors cursor-pointer text-center text-sm"
+              className="flex-1 py-2  hover:bg-blue-100 border border-blue-200 rounded text-blue-700  transition-colors cursor-pointer text-center text-sm"
             >
               Edit Event
             </button>
@@ -661,7 +661,7 @@ export default function ITCalendarPage({ department }) {
         <div>
           <div className="flex items-center justify-between mb-3">
             <h3 className="text-xs  text-gray-700  ">Event Categories</h3>
-            <button onClick={() => setShowAddModal(true)} className="w-6 h-6 rounded bg-gray-100 hover:bg-blue-50 hover:text-blue-600 flex items-center justify-center text-gray-500 transition-colors">
+            <button onClick={() => setShowAddModal(true)} className="w-6 h-6 rounded bg-gray-100 hover: hover:text-blue-600 flex items-center justify-center text-gray-500 transition-colors">
               <Plus size={14} />
             </button>
           </div>
@@ -775,7 +775,7 @@ export default function ITCalendarPage({ department }) {
                       key={idx}
                       onClick={() => handleCellClick(cell.date)}
                       className={`min-h-[100px] p-2 border-b border-r border-gray-100 last:border-r-0 transition-colors cursor-pointer
-                        ${!cell.curMonth ? 'bg-gray-50/60' : 'bg-white hover:bg-blue-50/20'}
+                        ${!cell.curMonth ? 'bg-gray-50/60' : 'bg-white hover:/20'}
                         ${(idx + 1) % 7 === 0 ? 'border-r-0' : ''}`}
                     >
                       <div className={`w-6 h-6 flex items-center justify-center rounded text-[12px]  mb-1.5 transition-colors

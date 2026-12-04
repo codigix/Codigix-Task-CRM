@@ -406,7 +406,7 @@ const ReportBugModal = ({ isOpen, onClose, onBugCreated }) => {
             <div className="flex gap-4 items-stretch">
 
               {/* Drag Drop Area */}
-              <label className="w-[300px] border-2 border-dashed border-blue-200 bg-blue-50/50 rounded flex flex-col items-center justify-center p-6 text-center hover:bg-blue-50 cursor-pointer transition-colors shrink-0">
+              <label className="w-[300px] border-2 border-dashed border-blue-200 /50 rounded flex flex-col items-center justify-center p-6 text-center hover: cursor-pointer transition-colors shrink-0">
                 <input type="file" className="hidden" onChange={handleFileUpload} />
                 <div className="w-10 h-10 bg-white rounded flex items-center justify-center  mb-3">
                   <CloudUpload className="text-blue-500" size={20} />

@@ -170,7 +170,7 @@ const TABS = [
 
 // ── Status Badge ───────────────────────────────────────────────────────────
 const sBadge = (s) => {
-  const m = { Active: 'bg-emerald-50 text-emerald-700 border border-emerald-200', Scheduled: 'bg-blue-50 text-blue-700 border border-blue-200', Paused: 'bg-amber-50 text-amber-700 border border-amber-200', Failed: 'bg-rose-50 text-rose-600 border border-rose-200' };
+  const m = { Active: ' text-emerald-700 border border-emerald-200', Scheduled: ' text-blue-700 border border-blue-200', Paused: 'bg-amber-50 text-amber-700 border border-amber-200', Failed: 'bg-rose-50 text-rose-600 border border-rose-200' };
   return <span className={`text-xs  px-2.5 py-0.5 rounded ${m[s] || 'bg-slate-100 text-slate-500'}`}>{s}</span>;
 };
 
@@ -258,9 +258,9 @@ export default function SeoGmbAutomationPage() {
             <div className="grid grid-cols-6 gap-4">
               {[
                 { label: 'Active Automations', val: '24', sub: '+20% vs last 7 days', icon: Zap, color: 'text-purple-500 bg-purple-50' },
-                { label: 'Tasks Executed', val: '156', sub: '+18% vs last 7 days', icon: CheckCircle, color: 'text-emerald-500 bg-emerald-50' },
+                { label: 'Tasks Executed', val: '156', sub: '+18% vs last 7 days', icon: CheckCircle, color: 'text-emerald-500 ' },
                 { label: 'Alerts Sent', val: '89', sub: '+12% vs last 7 days', icon: Bell, color: 'text-amber-500 bg-amber-50' },
-                { label: 'Emails Sent', val: '124', sub: '+13% vs last 7 days', icon: Mail, color: 'text-blue-500 bg-blue-50' },
+                { label: 'Emails Sent', val: '124', sub: '+13% vs last 7 days', icon: Mail, color: 'text-blue-500 ' },
                 { label: 'Time Saved', val: '36h 45m', sub: '+20% vs last 7 days', icon: Clock, color: 'text-indigo-500 bg-indigo-50' },
                 { label: 'Success Rate', val: '98%', sub: '+3% vs last 7 days', icon: Target, color: 'text-teal-500 bg-teal-50' },
               ].map((c, i) => (
@@ -437,10 +437,10 @@ export default function SeoGmbAutomationPage() {
                       <td className="py-2.5 px-3 text-center">{sBadge(row.status)}</td>
                       <td className="py-2.5 px-3">
                         <div className="flex items-center justify-center gap-1.5">
-                          <button onClick={() => toggleStatus(row.id)} className={`w-6 h-6 rounded flex items-center justify-center cursor-pointer border transition-colors ${row.status === 'Active' ? 'bg-amber-50 border-amber-200 hover:bg-amber-100' : 'bg-emerald-50 border-emerald-200 hover:bg-emerald-100'}`} title={row.status === 'Active' ? 'Pause' : 'Resume'}>
+                          <button onClick={() => toggleStatus(row.id)} className={`w-6 h-6 rounded flex items-center justify-center cursor-pointer border transition-colors ${row.status === 'Active' ? 'bg-amber-50 border-amber-200 hover:bg-amber-100' : ' border-emerald-200 hover:bg-emerald-100'}`} title={row.status === 'Active' ? 'Pause' : 'Resume'}>
                             {row.status === 'Active' ? <Pause size={10} className="text-amber-500" /> : <Play size={10} className="text-emerald-500" />}
                           </button>
-                          <button className="w-6 h-6 bg-slate-50 hover:bg-blue-50 rounded flex items-center justify-center cursor-pointer border border-slate-200 hover:border-blue-200 transition-colors"><Edit3 size={10} className="text-slate-400" /></button>
+                          <button className="w-6 h-6 bg-slate-50 hover: rounded flex items-center justify-center cursor-pointer border border-slate-200 hover:border-blue-200 transition-colors"><Edit3 size={10} className="text-slate-400" /></button>
                           <button onClick={() => makeDel('automations')(row.id)} className="w-6 h-6 bg-slate-50 hover:bg-rose-50 rounded flex items-center justify-center cursor-pointer border border-slate-200 hover:border-rose-200 transition-colors"><Trash2 size={10} className="text-slate-400" /></button>
                         </div>
                       </td>

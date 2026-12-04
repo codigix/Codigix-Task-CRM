@@ -49,7 +49,7 @@ const Mini = ({ icon: Icon, tone, label, value, onReport }) => (
 );
 
 const Delta = ({ v, suffix = '' }) => (v == null ? null : (
-  <span className={`text-[11px] px-1.5 py-0.5 rounded ${v >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`}>{v >= 0 ? '+' : ''}{v}{suffix}</span>
+  <span className={`text-[11px] px-1.5 py-0.5 rounded ${v >= 0 ? ' text-emerald-700' : 'bg-red-50 text-red-700'}`}>{v >= 0 ? '+' : ''}{v}{suffix}</span>
 ));
 
 /** Half-circle gauge made of 24 ticks; the filled ones show the percentage. */
@@ -79,7 +79,7 @@ const Toggle = ({ value, onChange, options }) => (
   </div>
 );
 
-const STATUS_STYLE = { Won: 'bg-emerald-50 text-emerald-700', Lost: 'bg-red-50 text-red-700', 'On Hold': 'bg-amber-50 text-amber-700', Open: 'bg-blue-50 text-blue-700' };
+const STATUS_STYLE = { Won: ' text-emerald-700', Lost: 'bg-red-50 text-red-700', 'On Hold': 'bg-amber-50 text-amber-700', Open: ' text-blue-700' };
 const BAR_TONES = ['bg-violet-100', 'bg-emerald-100', 'bg-amber-100', 'bg-rose-100', 'bg-sky-100', 'bg-orange-100'];
 const tipStyle = { fontSize: 12, borderRadius: 8, border: '1px solid #e5e7eb' };
 
@@ -162,14 +162,14 @@ export default function SalesDashboardPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-4">
         <Stat icon={TrendingUp} tone="bg-red-50 text-red-600" label="Sales forecast" value={money(Math.round(k.weightedValue))} hint={target ? `${Math.round((k.weightedValue / target) * 100)}% of ${shortMoney(target)} target` : 'Weighted open pipeline'} action="Forecast" onAction={goReports} />
-        <Stat icon={Zap} tone="bg-blue-50 text-blue-600" label="Sales velocity" value={money(velocity)} hint="Won value per day this month" action="Velocity" onAction={goReports} />
-        <Stat icon={Trophy} tone="bg-emerald-50 text-emerald-600" label="Win rate" value={`${winRate}%`} hint={`${k.wonMonth} won · ${k.lostMonth} lost this month`} action="Win/Loss" onAction={goReports} />
+        <Stat icon={Zap} tone=" text-blue-600" label="Sales velocity" value={money(velocity)} hint="Won value per day this month" action="Velocity" onAction={goReports} />
+        <Stat icon={Trophy} tone=" text-emerald-600" label="Win rate" value={`${winRate}%`} hint={`${k.wonMonth} won · ${k.lostMonth} lost this month`} action="Win/Loss" onAction={goReports} />
         <Stat icon={Filter} tone="bg-amber-50 text-amber-600" label="Open pipeline" value={money(Math.round(k.pipelineValue))} hint={`${k.openDeals} deals${coverage ? ` · ${coverage.toFixed(1)}x coverage` : ''}`} action="Pipeline" onAction={() => navigate(`${base}/pipeline?tab=deals`)} />
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
         <Mini icon={CircleDollarSign} tone="bg-red-50 text-red-600" label="Revenue this quarter" value={money(Math.round(quarterRevenue))} onReport={() => navigate(`${base}/payments`)} />
         <Mini icon={Users} tone="bg-amber-50 text-amber-600" label="Leads this quarter" value={home.periods?.leadsQuarter ?? k.newLeadsMonth} onReport={() => navigate(`${base}/pipeline?tab=leads`)} />
-        <Mini icon={Activity} tone="bg-blue-50 text-blue-600" label="Activities logged this month" value={k.activitiesMonth} onReport={() => navigate(`${base}/activities`)} />
+        <Mini icon={Activity} tone=" text-blue-600" label="Activities logged this month" value={k.activitiesMonth} onReport={() => navigate(`${base}/activities`)} />
       </div>
 
       <div className="grid xl:grid-cols-[2fr_1fr] gap-4 mb-4">

@@ -349,12 +349,12 @@ const DeleteAccountRequestPage = () => {
           <div className="flex items-center gap-3 relative">
             <button
               onClick={() => setIsFilterPanelOpen(!isFilterPanelOpen)}
-              className="flex items-center gap-2 p-2 border border-gray-300 rounded  text-xs  text-gray-700 bg-white hover:bg-blue-50 hover:border-blue-300 transition-colors  "
+              className="flex items-center gap-2 p-2 border border-gray-300 rounded  text-xs  text-gray-700 bg-white hover: hover:border-blue-300 transition-colors  "
             >
               <Filter size={16} />
               Filter
               {(appliedFilters.statuses.length > 0 || appliedFilters.users.length > 0) && (
-                <span className="ml-1 p-1  bg-blue-500 text-white text-xs rounded ">
+                <span className="ml-1 p-1  0 text-white text-xs rounded ">
                   {appliedFilters.statuses.length + appliedFilters.users.length}
                 </span>
               )}
@@ -392,7 +392,7 @@ const DeleteAccountRequestPage = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-xs ">
                   <thead>
-                    <tr className="bg-blue-50 border-b border-gray-200">
+                    <tr className=" border-b border-gray-200">
                       <th className="py-3 px-4 text-left w-8">
                         <input type="checkbox" className="cursor-pointer" />
                       </th>
@@ -418,7 +418,7 @@ const DeleteAccountRequestPage = () => {
                   </thead>
                   <tbody>
                     {pageData.map((request) => (
-                      <tr key={request.id} className="border-b border-gray-200 hover:bg-blue-50 transition-colors">
+                      <tr key={request.id} className="border-b border-gray-200 hover: transition-colors">
                         <td className="py-3 px-4">
                           <input type="checkbox" className="cursor-pointer" />
                         </td>

@@ -29,7 +29,6 @@ const SalesTeamPage = lazy(() => import('./components/sales/flow/SalesTeamPage')
 const SalesDeskTargetsPage = lazy(() => import('./components/sales/flow/SalesTargetsPage'));
 const SalesDeskReportsPage = lazy(() => import('./components/sales/flow/SalesReportsPage'));
 const SalesDeskDistributionPage = lazy(() => import('./components/sales/flow/LeadDistributionPage'));
-const SalesApprovalsPage = lazy(() => import('./components/sales/flow/SalesApprovalsPage'));
 const SalesProposalListPage = lazy(() => import('./components/sales/flow/ProposalListPage'));
 const ProposalBuilderPage = lazy(() => import('./components/sales/flow/ProposalBuilderPage'));
 const SSOLogin = lazy(() => import('./components/common/SSOLogin'));
@@ -380,6 +379,28 @@ const SalesTasksRedirect = () => {
   return <Navigate to={`/sales/${designation}/${username}/kanban`} replace />;
 };
 
+// The old combined pipeline address: links with ?tab=deals go to Deals management, everything else to Leads management.
+const SalesPipelineRedirect = () => {
+  const { designation, username } = useParams();
+  const q = new URLSearchParams(window.location.search);
+  const page = q.get('tab') === 'deals' ? 'deals-management' : 'leads-management';
+  q.delete('tab');
+  const rest = q.toString();
+  return <Navigate to={`/sales/${designation}/${username}/${page}${rest ? `?${rest}` : ''}`} replace />;
+};
+
+// The Approvals page was removed; old links go to Quotations.
+const SalesApprovalsRedirect = () => {
+  const { designation, username } = useParams();
+  return <Navigate to={`/sales/${designation}/${username}/quotes`} replace />;
+};
+
+// Contacts now lives on the Customers & Contacts page.
+const SalesContactsRedirect = () => {
+  const { designation, username } = useParams();
+  return <Navigate to={`/sales/${designation}/${username}/customers?tab=contacts`} replace />;
+};
+
 const NavigateToLead = () => {
   const { id } = useParams();
   const { user } = useAuth();
@@ -500,17 +521,19 @@ function AppContent() {
         <Route path="/sales/:designation/:username/targets" element={<SalesDeskTargetsPage />} />
         <Route path="/sales/:designation/:username/performance" element={<SalesTeamPage />} />
         <Route path="/sales/:designation/:username/commission" element={<SalesTeamPage mode="commission" />} />
-        <Route path="/sales/:designation/:username/approvals" element={<SalesApprovalsPage />} />
+        <Route path="/sales/:designation/:username/approvals" element={<SalesApprovalsRedirect />} />
         <Route path="/sales/:designation/:username/reports" element={<SalesDeskReportsPage />} />
         <Route path="/sales/:designation/:username/leads" element={<CrmLeadsPage />} />
         <Route path="/sales/:designation/:username/deals-list" element={<CrmDealsPage />} />
-        <Route path="/sales/:designation/:username/contacts" element={<ContactsPage />} />
+        <Route path="/sales/:designation/:username/contacts" element={<SalesContactsRedirect />} />
         <Route path="/sales/:designation/:username/distribution" element={<SalesDeskDistributionPage />} />
         <Route path="/sales/:designation/:username/followups" element={<FollowupsPage />} />
         <Route path="/sales/:designation/:username/activities" element={<ActivitiesPage />} />
         <Route path="/sales/:designation/:username/chat" element={<ITChatPage />} />
         {/* Sales flow: enquiry -> deal -> quotation -> won / lost / on hold */}
-        <Route path="/sales/:designation/:username/pipeline" element={<SalesPipelinePage />} />
+        <Route path="/sales/:designation/:username/leads-management" element={<SalesPipelinePage mode="leads" />} />
+        <Route path="/sales/:designation/:username/deals-management" element={<SalesPipelinePage mode="deals" />} />
+        <Route path="/sales/:designation/:username/pipeline" element={<SalesPipelineRedirect />} />
         <Route path="/sales/:designation/:username/enquiry/:id" element={<SalesRecordPage kind="lead" />} />
         <Route path="/sales/:designation/:username/opportunity/:id" element={<SalesRecordPage kind="deal" />} />
         <Route path="/sales/:designation/:username/quotation/:id" element={<QuotationEditorPage />} />

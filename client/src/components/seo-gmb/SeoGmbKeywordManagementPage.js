@@ -255,7 +255,7 @@ export default function SeoGmbKeywordManagementPage() {
           </button>
           <button
             onClick={() => setIsAddModalOpen(true)}
-            className="bg-blue-500 hover:bg-red-600 border-none text-white rounded p-2 text-xs  flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="0 hover:bg-red-600 border-none text-white rounded p-2 text-xs  flex items-center gap-1.5 cursor-pointer transition-colors"
           >
             <Plus size={14} /> Add Keyword
           </button>
@@ -277,7 +277,7 @@ export default function SeoGmbKeywordManagementPage() {
                 key={tab}
                 onClick={() => setActiveTab(tab)}
                 className={`flex-1 flex items-center justify-center gap-2 py-3 px-1 rounded text-xs  cursor-pointer border-none outline-none transition-all ${isTabActive
-                  ? 'bg-blue-50 text-blue-600 border-b-2 border-blue-500 '
+                  ? ' text-blue-600 border-b-2 border-blue-500 '
                   : 'text-slate-500 hover:bg-slate-50'
                   }`}
               >
@@ -395,7 +395,7 @@ export default function SeoGmbKeywordManagementPage() {
                   <button className="bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700  p-2 rounded cursor-pointer">
                     Reset
                   </button>
-                  <button className="bg-blue-500 hover:bg-red-600 text-white  px-4 py-1.5 rounded border-none cursor-pointer transition-colors">
+                  <button className="0 hover:bg-red-600 text-white  px-4 py-1.5 rounded border-none cursor-pointer transition-colors">
                     Apply Filters
                   </button>
                 </div>
@@ -442,14 +442,14 @@ export default function SeoGmbKeywordManagementPage() {
                             />
                             <button
                               onClick={() => handleSaveRank(kw.id)}
-                              className="bg-emerald-500 hover:bg-emerald-600 text-white rounded p-1 border-none cursor-pointer flex items-center justify-center w-5 h-5"
+                              className="0 hover:bg-emerald-600 text-white rounded p-1 border-none cursor-pointer flex items-center justify-center w-5 h-5"
                             >
                               <Check size={10} />
                             </button>
                           </div>
                         ) : (
                           <div className="flex items-center gap-1.5">
-                            <span className={`w-1.5 h-1.5 rounded ${(kw.current_ranking || 32) > 40 ? 'bg-amber-500' : 'bg-emerald-500'
+                            <span className={`w-1.5 h-1.5 rounded ${(kw.current_ranking || 32) > 40 ? 'bg-amber-500' : '0'
                               }`} />
                             <span className=" text-slate-800">{kw.current_ranking || 32}</span>
                           </div>
@@ -457,7 +457,7 @@ export default function SeoGmbKeywordManagementPage() {
                       </td>
                       <td className="py-3 px-3 font-medium text-slate-500">${(kw.cpc || 1.25).toFixed(2)}</td>
                       <td className="py-3 px-3">
-                        <span className={`text-xs  px-2 py-0.5 rounded ${(kw.competition || 'Medium') === 'High' ? 'bg-red-50 text-red-600' : (kw.competition || 'Medium') === 'Low' ? 'bg-emerald-50 text-emerald-600' : 'bg-amber-50 text-amber-600'
+                        <span className={`text-xs  px-2 py-0.5 rounded ${(kw.competition || 'Medium') === 'High' ? 'bg-red-50 text-red-600' : (kw.competition || 'Medium') === 'Low' ? ' text-emerald-600' : 'bg-amber-50 text-amber-600'
                           }`}>
                           {kw.competition || 'Medium'}
                         </span>
@@ -501,7 +501,7 @@ export default function SeoGmbKeywordManagementPage() {
                 <span>Showing 1 to {filteredKeywords.length} of {keywords.length} results</span>
                 <div className="flex gap-1.5 items-center ">
                   <button className="border border-slate-200 bg-white rounded px-2.5 py-1.5 hover:bg-slate-50 cursor-pointer">&larr;</button>
-                  <button className="border border-blue-500 bg-blue-50 text-blue-600 rounded p-2 cursor-pointer">1</button>
+                  <button className="border border-blue-500  text-blue-600 rounded p-2 cursor-pointer">1</button>
                   <button className="border border-slate-200 bg-white rounded p-2 hover:bg-slate-50 cursor-pointer">2</button>
                   <button className="border border-slate-200 bg-white rounded px-2.5 py-1.5 hover:bg-slate-50 cursor-pointer">&rarr;</button>
                 </div>
@@ -555,8 +555,8 @@ export default function SeoGmbKeywordManagementPage() {
                 <h3 className="text-sm  text-slate-900 m-0 mb-4">Top SERP Features</h3>
                 <div className="flex flex-col gap-3 text-xs">
                   {[
-                    { label: 'Featured Snippet', value: 1892, pct: '39.6%', color: 'bg-blue-500' },
-                    { label: 'People Also Ask', value: 1456, pct: '30.5%', color: 'bg-emerald-500' },
+                    { label: 'Featured Snippet', value: 1892, pct: '39.6%', color: '0' },
+                    { label: 'People Also Ask', value: 1456, pct: '30.5%', color: '0' },
                     { label: 'Image Pack', value: 1024, pct: '21.4%', color: 'bg-amber-500' },
                     { label: 'Video', value: 786, pct: '16.4%', color: 'bg-purple-500' },
                     { label: 'Site Links', value: 642, pct: '13.4%', color: 'bg-indigo-500' },
@@ -594,7 +594,7 @@ export default function SeoGmbKeywordManagementPage() {
             </div>
 
             {/* Bottom Tip bar */}
-            <div className="flex gap-2 items-center bg-blue-50 border border-blue-100 rounded p-3 px-4 mt-5">
+            <div className="flex gap-2 items-center  border border-blue-100 rounded p-3 px-4 mt-5">
               <Info size={15} className="text-blue-600 shrink-0" />
               <span className="text-xs text-blue-900 font-medium">
                 Tip: Use filters to find high-potential keywords with low competition and optimize your content strategy.
@@ -628,7 +628,7 @@ export default function SeoGmbKeywordManagementPage() {
                     className="border border-slate-200 rounded py-1.5 px-3 outline-none text-xs w-[80px]"
                     placeholder="Budget"
                   />
-                  <button type="submit" className="bg-blue-500 hover:bg-red-600 text-white  p-2 rounded border-none text-xs cursor-pointer flex items-center gap-1 transition-colors">
+                  <button type="submit" className="0 hover:bg-red-600 text-white  p-2 rounded border-none text-xs cursor-pointer flex items-center gap-1 transition-colors">
                     <Plus size={13} /> Create Plan
                   </button>
                 </form>
@@ -653,7 +653,7 @@ export default function SeoGmbKeywordManagementPage() {
                       <td className="py-3 px-3 font-medium text-slate-500">{(row.keywordCount * 240).toLocaleString()} clicks</td>
                       <td className="py-3 px-3  text-slate-700">{row.budget}</td>
                       <td className="py-3 px-3">
-                        <span className={`text-xs  px-2 py-0.5 rounded ${row.status === 'Active' ? 'bg-emerald-50 text-emerald-600' : 'bg-blue-50 text-blue-600'
+                        <span className={`text-xs  px-2 py-0.5 rounded ${row.status === 'Active' ? ' text-emerald-600' : ' text-blue-600'
                           }`}>{row.status}</span>
                       </td>
                       <td className="py-3 px-3">
@@ -698,7 +698,7 @@ export default function SeoGmbKeywordManagementPage() {
                     className="border border-slate-200 rounded py-1.5 px-3 outline-none text-xs w-[200px]"
                     required
                   />
-                  <button type="submit" className="bg-blue-500 hover:bg-red-600 text-white  p-2 rounded border-none text-xs cursor-pointer flex items-center gap-1 transition-colors">
+                  <button type="submit" className="0 hover:bg-red-600 text-white  p-2 rounded border-none text-xs cursor-pointer flex items-center gap-1 transition-colors">
                     <Plus size={13} /> Map URL
                   </button>
                 </form>
@@ -719,7 +719,7 @@ export default function SeoGmbKeywordManagementPage() {
                       <td className="py-3 px-3  text-slate-800">{row.keyword}</td>
                       <td className="py-3 px-3 text-blue-500 font-medium">{row.url}</td>
                       <td className="py-3 px-3">
-                        <span className={`text-xs  px-2 py-0.5 rounded ${row.status === 'Synced' ? 'bg-emerald-50 text-emerald-600' : 'bg-amber-50 text-amber-600'
+                        <span className={`text-xs  px-2 py-0.5 rounded ${row.status === 'Synced' ? ' text-emerald-600' : 'bg-amber-50 text-amber-600'
                           }`}>{row.status}</span>
                       </td>
                       <td className="py-3 px-3">
@@ -764,7 +764,7 @@ export default function SeoGmbKeywordManagementPage() {
                     className="border border-slate-200 rounded py-1.5 px-3 outline-none text-xs w-[240px]"
                     required
                   />
-                  <button type="submit" className="bg-blue-500 hover:bg-red-600 text-white  p-2 rounded border-none text-xs cursor-pointer flex items-center gap-1 transition-colors">
+                  <button type="submit" className="0 hover:bg-red-600 text-white  p-2 rounded border-none text-xs cursor-pointer flex items-center gap-1 transition-colors">
                     <Plus size={13} /> Add Cluster
                   </button>
                 </form>
@@ -887,7 +887,7 @@ export default function SeoGmbKeywordManagementPage() {
                           ]);
                           alert(`Added "${row.keyword}" to tracking list!`);
                         }}
-                        className="bg-blue-500 hover:bg-red-600 text-white  px-3 py-1 rounded text-xs border-none cursor-pointer transition-colors"
+                        className="0 hover:bg-red-600 text-white  px-3 py-1 rounded text-xs border-none cursor-pointer transition-colors"
                       >
                         Track Keyword
                       </button>
@@ -916,7 +916,7 @@ export default function SeoGmbKeywordManagementPage() {
                   className="border border-slate-200 rounded py-1.5 px-3 outline-none text-xs w-[180px]"
                   required
                 />
-                <button type="submit" className="bg-blue-500 hover:bg-red-600 text-white  p-2 rounded border-none text-xs cursor-pointer transition-colors">
+                <button type="submit" className="0 hover:bg-red-600 text-white  p-2 rounded border-none text-xs cursor-pointer transition-colors">
                   Add Domain
                 </button>
               </form>
@@ -964,7 +964,7 @@ export default function SeoGmbKeywordManagementPage() {
                 onClick={() => {
                   alert('Rank Tracking Scan initiated. Updates will reflect shortly.');
                 }}
-                className="bg-emerald-500 hover:bg-emerald-600 text-white  p-2 rounded border-none text-xs cursor-pointer flex items-center gap-1 transition-colors"
+                className="0 hover:bg-emerald-600 text-white  p-2 rounded border-none text-xs cursor-pointer flex items-center gap-1 transition-colors"
               >
                 <RefreshCw size={13} /> Update Rankings
               </button>
@@ -1040,7 +1040,7 @@ export default function SeoGmbKeywordManagementPage() {
                     <td className="py-3.5 px-3">
                       <button
                         onClick={() => alert(`Content Re-optimization task created for "${row.kw}"!`)}
-                        className="bg-blue-50 text-blue-600 hover:bg-blue-100 border border-blue-200 rounded  px-3 py-1 text-xs cursor-pointer"
+                        className=" text-blue-600 hover:bg-blue-100 border border-blue-200 rounded  px-3 py-1 text-xs cursor-pointer"
                       >
                         Re-optimize Content
                       </button>
@@ -1070,7 +1070,7 @@ export default function SeoGmbKeywordManagementPage() {
               </thead>
               <tbody>
                 {[
-                  { kw: 'tax filing software for clinic', base: 450, month: 'March / April', mult: 'x4.2 traffic surge', status: 'Optimized', color: 'bg-emerald-50 text-emerald-600' },
+                  { kw: 'tax filing software for clinic', base: 450, month: 'March / April', mult: 'x4.2 traffic surge', status: 'Optimized', color: ' text-emerald-600' },
                   { kw: 'back to school medical checkup requirements', base: 320, month: 'August', mult: 'x6.8 traffic surge', status: 'Pending Review', color: 'bg-amber-50 text-amber-600' }
                 ].map((row, i) => (
                   <tr key={i} className="border-b border-slate-100 hover:bg-slate-50/50">
@@ -1152,7 +1152,7 @@ export default function SeoGmbKeywordManagementPage() {
                 </button>
                 <button
                   type="submit"
-                  className="bg-blue-500 hover:bg-red-600 text-white  px-5 py-2 rounded border-none cursor-pointer transition-colors"
+                  className="0 hover:bg-red-600 text-white  px-5 py-2 rounded border-none cursor-pointer transition-colors"
                 >
                   Add Keyword
                 </button>

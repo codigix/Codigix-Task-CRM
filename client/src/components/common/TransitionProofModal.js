@@ -156,7 +156,7 @@ export function ProofForm({ info, onSubmit, onCancel, autoFocus = true }) {
       <div>
         <label className="block text-xs font-semibold text-gray-700 mb-1">Screenshots or files</label>
         <button type="button" onClick={() => fileInput.current?.click()}
-          className="w-full border-2 border-dashed border-gray-300 rounded p-3 text-xs text-gray-500 bg-white hover:border-blue-400 hover:bg-blue-50/30 flex items-center justify-center gap-2 cursor-pointer">
+          className="w-full border-2 border-dashed border-gray-300 rounded p-3 text-xs text-gray-500 bg-white hover:border-blue-400 hover:/30 flex items-center justify-center gap-2 cursor-pointer">
           <ImagePlus size={15} /> Click to choose, drag files here, or paste a screenshot (Ctrl+V)
         </button>
         <input ref={fileInput} type="file" multiple className="hidden" onChange={e => { addFiles(e.target.files); e.target.value = ''; }} />

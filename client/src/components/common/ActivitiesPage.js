@@ -22,7 +22,7 @@ const ActivitiesPage = () => {
       dueDate: '25 Sep 2025, 12:12 pm',
       owner: 'Hendry Milner',
       ownerInitial: 'HM',
-      ownerBg: 'bg-blue-500',
+      ownerBg: '0',
       createdAt: '22 Sep 2025, 10:14 am',
     },
     {
@@ -167,7 +167,7 @@ const ActivitiesPage = () => {
               : 'No date',
             owner: activity.assigned_to_name || activity.created_by_name || 'System',
             ownerInitial: (activity.assigned_to_name || activity.created_by_name || 'S')[0].toUpperCase(),
-            ownerBg: ['bg-blue-500', 'bg-purple-500', 'bg-green-500', 'bg-orange-500', 'bg-pink-500', 'bg-red-500', 'bg-yellow-500'][index % 7],
+            ownerBg: ['0', 'bg-purple-500', 'bg-green-500', 'bg-orange-500', 'bg-pink-500', 'bg-red-500', 'bg-yellow-500'][index % 7],
             createdAt: activity.created_at ? new Date(activity.created_at).toLocaleString() : 'No date',
             icon: activity.icon || 'CheckSquare',
             color: activity.color || 'blue',
@@ -421,7 +421,7 @@ const ActivitiesPage = () => {
               </button>
             </div>
 
-            <button className="p-2 text-white  hover:bg-blue-50 rounded  text-sm  ">
+            <button className="p-2 text-white  hover: rounded  text-sm  ">
               Manage Columns
             </button>
           </div>

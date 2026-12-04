@@ -175,13 +175,13 @@ const ITAnalyticsPage = () => {
         <div className="grid grid-cols-8 gap-3">
           {[
             { title: 'Total Projects', val: projects.length, trend: '', trendUp: true, icon: Folder, color: 'text-indigo-600', bg: 'bg-indigo-50' },
-            { title: 'Active Projects', val: activeProjectsCount, trend: '', trendUp: true, icon: ClipboardCheck, color: 'text-emerald-600', bg: 'bg-emerald-50' },
-            { title: 'Tasks Completed', val: tasksCompleted, trend: '', trendUp: true, icon: CheckCircle, color: 'text-blue-500', bg: 'bg-blue-50' },
+            { title: 'Active Projects', val: activeProjectsCount, trend: '', trendUp: true, icon: ClipboardCheck, color: 'text-emerald-600', bg: '' },
+            { title: 'Tasks Completed', val: tasksCompleted, trend: '', trendUp: true, icon: CheckCircle, color: 'text-blue-500', bg: '' },
             { title: 'Tasks In Progress', val: inProgressTasksCount, trend: '', trendUp: true, icon: FileText, color: 'text-amber-500', bg: 'bg-amber-50' },
             { title: 'Overdue Tasks', val: overdueTasks, trend: '', trendUp: false, icon: Clock, color: 'text-rose-500', bg: 'bg-rose-50' },
             { title: 'Total Bugs', val: totalBugs, trend: '', trendUp: false, icon: Bug, color: 'text-rose-500', bg: 'bg-rose-50' },
             { title: 'Logged Hours', val: '1,248h', trend: '', trendUp: true, icon: Clock, color: 'text-purple-600', bg: 'bg-purple-50' },
-            { title: 'Billable Hours', val: '$ 872h', trend: '', trendUp: true, icon: DollarSign, color: 'text-emerald-600', bg: 'bg-emerald-50' },
+            { title: 'Billable Hours', val: '$ 872h', trend: '', trendUp: true, icon: DollarSign, color: 'text-emerald-600', bg: '' },
           ].map((k, i) => (
             <div key={i} className="bg-white p-3 rounded border border-gray-100  flex flex-col justify-between">
               <div className="flex items-center gap-2 mb-2">
@@ -243,8 +243,8 @@ const ITAnalyticsPage = () => {
               <h3 className="text-[13px]  text-gray-900">Task Completion Trend</h3>
               <div className="flex items-center gap-6">
                 <div className="flex items-center gap-4 text-xs font-medium text-gray-600">
-                  <div className="flex items-center gap-1.5"><div className="w-2 h-0.5 rounded bg-emerald-500"></div>Completed</div>
-                  <div className="flex items-center gap-1.5"><div className="w-2 h-0.5 rounded bg-blue-500"></div>In Progress</div>
+                  <div className="flex items-center gap-1.5"><div className="w-2 h-0.5 rounded 0"></div>Completed</div>
+                  <div className="flex items-center gap-1.5"><div className="w-2 h-0.5 rounded 0"></div>In Progress</div>
                   <div className="flex items-center gap-1.5"><div className="w-2 h-0.5 rounded bg-rose-500"></div>Overdue</div>
                 </div>
                 <div className="flex items-center gap-1 px-2.5 py-1.5 bg-gray-50 border border-gray-100 rounded text-xs font-medium text-gray-600 cursor-pointer hover:bg-gray-100">
@@ -328,7 +328,7 @@ const ITAnalyticsPage = () => {
                     <tr key={i} className="border-b border-gray-50 hover:bg-gray-50 transition-colors">
                       <td className="p-2  text-gray-900">{p.name}</td>
                       <td className="p-2 text-center">
-                        <span className={`px-2 py-0.5 rounded text-xs  ${p.health === 'Good' ? 'text-emerald-600 bg-emerald-50' : p.health === 'At Risk' ? 'text-amber-600 bg-amber-50' : 'text-rose-600 bg-rose-50'}`}>
+                        <span className={`px-2 py-0.5 rounded text-xs  ${p.health === 'Good' ? 'text-emerald-600 ' : p.health === 'At Risk' ? 'text-amber-600 bg-amber-50' : 'text-rose-600 bg-rose-50'}`}>
                           {p.health}
                         </span>
                       </td>
@@ -393,7 +393,7 @@ const ITAnalyticsPage = () => {
                 { label: 'To Do', count: 86, color: 'bg-indigo-200', icon: Folder, text: 'text-indigo-600' },
                 { label: 'In Progress', count: 132, color: 'bg-red-600', icon: ClipboardCheck, text: 'text-blue-600' },
                 { label: 'In Review', count: 28, color: 'bg-amber-500', icon: FileText, text: 'text-amber-500' },
-                { label: 'Completed', count: 156, color: 'bg-emerald-500', icon: CheckCircle, text: 'text-emerald-500' },
+                { label: 'Completed', count: 156, color: '0', icon: CheckCircle, text: 'text-emerald-500' },
               ].map((stat, idx) => (
                 <div key={idx} className="flex items-center justify-between group">
                   <div className="flex items-center gap-2.5 w-24">
@@ -437,7 +437,7 @@ const ITAnalyticsPage = () => {
                       <div className="text-[9px] text-gray-400 truncate mt-0.5">{b.project}</div>
                     </td>
                     <td className="py-3 text-center">
-                      <span className={`px-2 py-0.5 rounded text-[9px]  ${b.priority === 'High' ? 'text-rose-600 bg-rose-50' : b.priority === 'Medium' ? 'text-amber-600 bg-amber-50' : 'text-emerald-600 bg-emerald-50'}`}>{b.priority}</span>
+                      <span className={`px-2 py-0.5 rounded text-[9px]  ${b.priority === 'High' ? 'text-rose-600 bg-rose-50' : b.priority === 'Medium' ? 'text-amber-600 bg-amber-50' : 'text-emerald-600 '}`}>{b.priority}</span>
                     </td>
                     <td className="py-3 text-center text-gray-700 font-medium">{b.status}</td>
                     <td className="py-3 text-right font-medium text-gray-500">{b.age}</td>
@@ -470,7 +470,7 @@ const ITAnalyticsPage = () => {
                     <td className="py-3 text-gray-600">{d.deployedBy}</td>
                     <td className="py-3 text-gray-500 font-medium">{d.date}</td>
                     <td className="py-3 text-right">
-                      <span className="px-2 py-0.5 rounded text-[9px]  text-emerald-600 bg-emerald-50">{d.status}</span>
+                      <span className="px-2 py-0.5 rounded text-[9px]  text-emerald-600 ">{d.status}</span>
                     </td>
                   </tr>
                 ))}

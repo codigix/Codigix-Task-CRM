@@ -155,7 +155,7 @@ export default function SeoGmbOnPageSeoPage() {
           </button>
           <button
             onClick={handleRunAudit}
-            className="bg-blue-500 hover:bg-red-600 border-none text-white rounded p-2 text-xs  flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="0 hover:bg-red-600 border-none text-white rounded p-2 text-xs  flex items-center gap-1.5 cursor-pointer transition-colors"
           >
             <RefreshCw size={14} className={retestLoading ? 'animate-spin' : ''} />
             {retestLoading ? 'Auditing...' : 'Run On-Page Audit'}
@@ -175,7 +175,7 @@ export default function SeoGmbOnPageSeoPage() {
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={`flex-1 flex items-center justify-center py-2.5 px-3 rounded text-xs  cursor-pointer border-none outline-none transition-all shrink-0 ${activeTab === tab
-                ? 'bg-blue-50 text-blue-600 '
+                ? ' text-blue-600 '
                 : 'text-slate-500 hover:bg-slate-50'
                 }`}
             >
@@ -218,7 +218,7 @@ export default function SeoGmbOnPageSeoPage() {
                   <strong className="text-2xl font-black text-slate-900 mt-2 block">142</strong>
                   <span className="text-xs text-emerald-500  mt-2 block">18 New Pages</span>
                 </div>
-                <div className="w-10 h-10 bg-blue-50 border border-blue-100 rounded flex items-center justify-center text-blue-500">
+                <div className="w-10 h-10  border border-blue-100 rounded flex items-center justify-center text-blue-500">
                   <FileText size={18} />
                 </div>
               </div>
@@ -242,7 +242,7 @@ export default function SeoGmbOnPageSeoPage() {
                   <strong className="text-2xl font-black text-slate-900 mt-2 block">112</strong>
                   <span className="text-xs text-emerald-500  mt-2 block">78.9% of total</span>
                 </div>
-                <div className="w-10 h-10 bg-emerald-50 border border-emerald-100 rounded flex items-center justify-center text-emerald-500">
+                <div className="w-10 h-10  border border-emerald-100 rounded flex items-center justify-center text-emerald-500">
                   <CheckCircle size={18} />
                 </div>
               </div>
@@ -253,7 +253,7 @@ export default function SeoGmbOnPageSeoPage() {
                   <strong className="text-2xl font-black text-slate-900 mt-2 block">1.8s</strong>
                   <span className="text-xs text-emerald-500  mt-2 block">Good speed</span>
                 </div>
-                <div className="w-10 h-10 bg-blue-50 border border-blue-100 rounded flex items-center justify-center text-blue-500">
+                <div className="w-10 h-10  border border-blue-100 rounded flex items-center justify-center text-blue-500">
                   <Activity size={18} />
                 </div>
               </div>
@@ -279,10 +279,10 @@ export default function SeoGmbOnPageSeoPage() {
                   </thead>
                   <tbody>
                     {[
-                      { name: 'Home Page', path: '/', score: 92, count: 2, status: 'Excellent', color: 'bg-emerald-500' },
-                      { name: 'About Us', path: '/about-us', score: 88, count: 3, status: 'Good', color: 'bg-blue-500' },
+                      { name: 'Home Page', path: '/', score: 92, count: 2, status: 'Excellent', color: '0' },
+                      { name: 'About Us', path: '/about-us', score: 88, count: 3, status: 'Good', color: '0' },
                       { name: 'Services', path: '/services', score: 74, count: 8, status: 'Needs Work', color: 'bg-amber-500' },
-                      { name: 'Blog', path: '/blog', score: 90, count: 1, status: 'Excellent', color: 'bg-emerald-500' },
+                      { name: 'Blog', path: '/blog', score: 90, count: 1, status: 'Excellent', color: '0' },
                       { name: 'Contact Us', path: '/contact-us', score: 70, count: 10, status: 'Needs Work', color: 'bg-amber-500' },
                     ].map((row, i) => (
                       <tr key={i} className="border-b border-slate-100 hover:bg-slate-50/50">
@@ -297,12 +297,12 @@ export default function SeoGmbOnPageSeoPage() {
                           </div>
                         </td>
                         <td className="py-2.5 px-3">
-                          <span className={`w-1.5 h-1.5 rounded inline-block mr-1 ${row.count > 5 ? 'bg-red-500' : 'bg-emerald-500'}`} />
+                          <span className={`w-1.5 h-1.5 rounded inline-block mr-1 ${row.count > 5 ? 'bg-red-500' : '0'}`} />
                           {row.count}
                         </td>
                         <td className="py-2.5 px-3">
-                          <span className={`text-xs  px-2.5 py-0.5 rounded border ${row.status === 'Excellent' ? 'bg-emerald-50 text-emerald-700 border-emerald-100'
-                            : row.status === 'Good' ? 'bg-blue-50 text-blue-700 border-blue-100'
+                          <span className={`text-xs  px-2.5 py-0.5 rounded border ${row.status === 'Excellent' ? ' text-emerald-700 border-emerald-100'
+                            : row.status === 'Good' ? ' text-blue-700 border-blue-100'
                               : 'bg-amber-50 text-amber-700 border-amber-100'
                             }`}>{row.status}</span>
                         </td>
@@ -329,16 +329,16 @@ export default function SeoGmbOnPageSeoPage() {
             {/* Diagnostic Mini Cards */}
             <div className="grid grid-cols-5 gap-4">
               {[
-                { title: 'Meta Tags', desc: 'Optimize titles & descriptions.', count: 12, score: 88, icon: Shield, color: 'text-blue-500 bg-blue-50 border-blue-100' },
+                { title: 'Meta Tags', desc: 'Optimize titles & descriptions.', count: 12, score: 88, icon: Shield, color: 'text-blue-500  border-blue-100' },
                 { title: 'Heading Structure', desc: 'Verify tag hierarchies.', count: 8, score: 82, icon: Target, color: 'text-indigo-500 bg-indigo-50 border-indigo-100' },
-                { title: 'URL Optimization', desc: 'Verify parameters & slugs.', count: 5, score: 90, icon: Globe, color: 'text-emerald-500 bg-emerald-50 border-emerald-100' },
+                { title: 'URL Optimization', desc: 'Verify parameters & slugs.', count: 5, score: 90, icon: Globe, color: 'text-emerald-500  border-emerald-100' },
                 { title: 'Internal Linking', desc: 'Check authority flow.', count: 6, score: 84, icon: Link, color: 'text-amber-500 bg-amber-50 border-amber-100' },
                 { title: 'Image SEO', desc: 'Alt-text validations.', count: 14, score: 79, icon: FileText, color: 'text-purple-500 bg-purple-50 border-purple-100' },
                 { title: 'Schema Markup', desc: 'Structured data checks.', count: 9, score: 85, icon: Server, color: 'text-sky-500 bg-sky-50 border-sky-100' },
                 { title: 'FAQ Schema', desc: 'FAQ tags integration.', count: 3, score: 92, icon: HelpCircle, color: 'text-cyan-500 bg-cyan-50 border-cyan-100' },
                 { title: 'Breadcrumb Schema', desc: 'Breadcrumb tag marks.', count: 2, score: 94, icon: Sliders, color: 'text-teal-500 bg-teal-50 border-teal-100' },
                 { title: 'Featured Snippets', desc: 'SERP feature opportunities.', count: 7, score: 78, icon: Zap, color: 'text-rose-500 bg-rose-50 border-rose-100' },
-                { title: 'Content Optimization', desc: 'Readability checks.', count: 20, score: 81, icon: ClipboardList, color: 'text-violet-500 bg-violet-50 border-violet-100' },
+                { title: 'Content Optimization', desc: 'Readability checks.', count: 20, score: 81, icon: ClipboardList, color: 'text-violet-500  border-violet-100' },
               ].map((card, i) => (
                 <div key={i} className="bg-white border border-slate-200 rounded p-4 flex flex-col justify-between hover: transition-shadow">
                   <div>

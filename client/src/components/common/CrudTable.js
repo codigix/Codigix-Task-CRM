@@ -81,7 +81,7 @@ export default function CrudTable({
         </div>
         <button
           onClick={openAdd}
-          className="flex items-center gap-1.5 bg-blue-500 hover:bg-red-600 text-white border-none rounded p-2 text-xs  cursor-pointer transition-colors"
+          className="flex items-center gap-1.5 0 hover:bg-red-600 text-white border-none rounded p-2 text-xs  cursor-pointer transition-colors"
         >
           <Plus size={14} /> Add New
         </button>
@@ -120,14 +120,14 @@ export default function CrudTable({
                       <button
                         onClick={() => openView(row)}
                         title="View"
-                        className="w-7 h-7 rounded bg-blue-50 hover:bg-blue-100 border border-blue-100 flex items-center justify-center text-blue-600 cursor-pointer transition-colors"
+                        className="w-7 h-7 rounded  hover:bg-blue-100 border border-blue-100 flex items-center justify-center text-blue-600 cursor-pointer transition-colors"
                       >
                         <Eye size={13} />
                       </button>
                       <button
                         onClick={() => openEdit(row)}
                         title="Edit"
-                        className="w-7 h-7 rounded bg-emerald-50 hover:bg-emerald-100 border border-emerald-100 flex items-center justify-center text-emerald-600 cursor-pointer transition-colors"
+                        className="w-7 h-7 rounded  hover:bg-emerald-100 border border-emerald-100 flex items-center justify-center text-emerald-600 cursor-pointer transition-colors"
                       >
                         <Edit3 size={13} />
                       </button>
@@ -257,7 +257,7 @@ export default function CrudTable({
                   </button>
                   <button
                     type="submit"
-                    className="p-2 rounded bg-blue-500 hover:bg-red-600 text-white text-xs  border-none cursor-pointer transition-colors"
+                    className="p-2 rounded 0 hover:bg-red-600 text-white text-xs  border-none cursor-pointer transition-colors"
                   >
                     {modalMode === 'add' ? 'Create' : 'Update'}
                   </button>

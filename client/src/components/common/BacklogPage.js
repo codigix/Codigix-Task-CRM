@@ -34,11 +34,11 @@ const STATUS_OPTIONS = ['LAST MONTH PENDING', 'TO DO', 'IN PROGRESS', 'ON HOLD',
 const STATUS_STYLES = {
   'LAST MONTH PENDING': 'bg-orange-50 text-orange-700 border-orange-200 hover:bg-orange-100',
   'TO DO': 'bg-gray-100 text-gray-700 border-gray-200 hover:bg-gray-200',
-  'IN PROGRESS': 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100',
+  'IN PROGRESS': ' text-blue-700 border-blue-200 hover:bg-blue-100',
   'IN REVIEW': 'bg-purple-50 text-purple-700 border-purple-200 hover:bg-purple-100',
   'ON HOLD': 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200',
   'TESTING': 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100',
-  'DONE': 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+  'DONE': ' text-emerald-700 border-emerald-200 hover:bg-emerald-100'
 };
 
 const statusStyle = (s) => STATUS_STYLES[String(s || '').toUpperCase()] || STATUS_STYLES['TO DO'];
@@ -403,7 +403,7 @@ const InlineCreateRow = ({ sprintId, onCreate }) => {
   }
 
   return (
-    <div className="flex items-center gap-2 px-3 py-2 bg-blue-50/40 border-t border-gray-100">
+    <div className="flex items-center gap-2 px-3 py-2 /40 border-t border-gray-100">
       <CheckSquare size={13} className="text-blue-500 shrink-0" />
       <input
         autoFocus
@@ -458,7 +458,7 @@ const WorkItemRow = ({ item, index, sprints, currentSprintId, users, currentUser
           {...provided.dragHandleProps}
           onClick={() => onOpen(item.issue_key)}
           className={`flex items-center gap-3 px-3 py-2 border-b border-gray-100 last:border-0 cursor-pointer group transition ${snapshot.isDragging ? 'bg-white shadow-lg ring-1 ring-blue-300' :
-            isSelected ? 'bg-blue-50 ring-1 ring-inset ring-blue-300' : 'bg-white hover:bg-blue-50/40'
+            isSelected ? ' ring-1 ring-inset ring-blue-300' : 'bg-white hover:/40'
             }`}
           style={provided.draggableProps.style}
         >
@@ -758,7 +758,7 @@ const BacklogPage = ({ department }) => {
   const deptSprints = React.useMemo(() => (!isManager || selectedDepartmentFilter === 'ALL'
     ? sprints
     : sprints.filter(s => (s.department || 'IT').toLowerCase() === selectedDepartmentFilter.toLowerCase())),
-  [sprints, isManager, selectedDepartmentFilter]);
+    [sprints, isManager, selectedDepartmentFilter]);
   // Completed sprints per month, for the Past sprints calendar.
   const completedByMonth = React.useMemo(() => deptSprints.reduce((acc, s) => {
     const key = s.status === 'Completed' ? sprintMonthKey(s) : null;
@@ -1410,62 +1410,62 @@ const BacklogPage = ({ department }) => {
 
           {/* Backlog section (current work; hidden while looking at a past month) */}
           {!pastMonth && (
-          <div className="mb-4 border border-gray-200 rounded bg-white overflow-hidden">
-            <div className="flex items-center gap-3 px-3 py-2.5 bg-gray-50 border-b border-gray-200">
-              <button onClick={() => toggle('backlog')} className="text-gray-500 hover:text-gray-800">
-                {collapsed.backlog ? <ChevronRight size={16} /> : <ChevronDown size={16} />}
-              </button>
-              <Inbox size={14} className="text-gray-500" />
-              <span className=" text-sm text-gray-900">Backlog</span>
-              <span className="text-xs text-gray-500">
-                ({displayedBacklog.length} work item{displayedBacklog.length === 1 ? '' : 's'})
-              </span>
-              {canPlanSprints && (
-                <div className="ml-auto flex items-center gap-2">
-                  {runningSprints.length > 0 && (
-                    <button
-                      onClick={(e) => { e.stopPropagation(); setSprintToComplete({ id: ALL_SPRINTS }); }}
-                      className="flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded bg-red-600 text-white hover:bg-red-700 transition"
-                      title="Pick running sprints from every department (ended ones are ticked) and complete them together"
-                    >
-                      Complete sprints{endedSprintCount > 0 ? ` (${endedSprintCount} ended)` : ''}
-                    </button>
-                  )}
-                  <button
-                    onClick={() => setIsCreatingSprint(true)}
-                    className="flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded border border-gray-300 bg-white text-gray-700 hover:bg-gray-100 transition"
-                  >
-                    <Plus size={13} /> Create sprint
-                  </button>
-                </div>
-              )}
-            </div>
-
-            {!collapsed.backlog && (
-              <Droppable droppableId="backlog">
-                {(provided, snapshot) => (
-                  <div
-                    ref={provided.innerRef}
-                    {...provided.droppableProps}
-                    className={snapshot.isDraggingOver ? 'bg-blue-50/60' : ''}
-                  >
-                    <InlineCreateRow sprintId={null} onCreate={createWorkItem} />
-                    {displayedBacklog.map((item, i) => (
-                      <WorkItemRow key={item.issue_key} item={item} index={i} sprints={sprints} dragDisabled={Boolean(searchQ)}
-                        currentSprintId={null} users={assignableUsers}
-                        currentUserName={currentUserName} isSelected={selectedKey === item.issue_key}
-                        onMove={canPlanSprints ? moveItem : undefined} onOpen={openIssue} onUpdate={updateItem}
-                        onDelete={canDelete ? (item) => deleteItem(item.issue_key) : undefined} onCopy={copyToClipboard} />
-                    ))}
-                    {displayedBacklog.length === 0 && (
-                      <div className="px-4 py-8 text-center text-xs text-gray-400">{searchQ ? 'No backlog work items match your search.' : 'Your backlog is empty.'}</div>
+            <div className="mb-4 border border-gray-200 rounded bg-white overflow-hidden">
+              <div className="flex items-center gap-3 px-3 py-2.5 bg-gray-50 border-b border-gray-200">
+                <button onClick={() => toggle('backlog')} className="text-gray-500 hover:text-gray-800">
+                  {collapsed.backlog ? <ChevronRight size={16} /> : <ChevronDown size={16} />}
+                </button>
+                <Inbox size={14} className="text-gray-500" />
+                <span className=" text-sm text-gray-900">Backlog</span>
+                <span className="text-xs text-gray-500">
+                  ({displayedBacklog.length} work item{displayedBacklog.length === 1 ? '' : 's'})
+                </span>
+                {canPlanSprints && (
+                  <div className="ml-auto flex items-center gap-2">
+                    {runningSprints.length > 0 && (
+                      <button
+                        onClick={(e) => { e.stopPropagation(); setSprintToComplete({ id: ALL_SPRINTS }); }}
+                        className="flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded bg-red-600 text-white hover:bg-red-700 transition"
+                        title="Pick running sprints from every department (ended ones are ticked) and complete them together"
+                      >
+                        Complete sprints{endedSprintCount > 0 ? ` (${endedSprintCount} ended)` : ''}
+                      </button>
                     )}
-                    {provided.placeholder}
+                    <button
+                      onClick={() => setIsCreatingSprint(true)}
+                      className="flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded border border-gray-300 bg-white text-gray-700 hover:bg-gray-100 transition"
+                    >
+                      <Plus size={13} /> Create sprint
+                    </button>
                   </div>
                 )}
-              </Droppable>
-            )}
-          </div>
+              </div>
+
+              {!collapsed.backlog && (
+                <Droppable droppableId="backlog">
+                  {(provided, snapshot) => (
+                    <div
+                      ref={provided.innerRef}
+                      {...provided.droppableProps}
+                      className={snapshot.isDraggingOver ? '/60' : ''}
+                    >
+                      <InlineCreateRow sprintId={null} onCreate={createWorkItem} />
+                      {displayedBacklog.map((item, i) => (
+                        <WorkItemRow key={item.issue_key} item={item} index={i} sprints={sprints} dragDisabled={Boolean(searchQ)}
+                          currentSprintId={null} users={assignableUsers}
+                          currentUserName={currentUserName} isSelected={selectedKey === item.issue_key}
+                          onMove={canPlanSprints ? moveItem : undefined} onOpen={openIssue} onUpdate={updateItem}
+                          onDelete={canDelete ? (item) => deleteItem(item.issue_key) : undefined} onCopy={copyToClipboard} />
+                      ))}
+                      {displayedBacklog.length === 0 && (
+                        <div className="px-4 py-8 text-center text-xs text-gray-400">{searchQ ? 'No backlog work items match your search.' : 'Your backlog is empty.'}</div>
+                      )}
+                      {provided.placeholder}
+                    </div>
+                  )}
+                </Droppable>
+              )}
+            </div>
           )}
 
           {/* Sprint sections */}
@@ -1545,7 +1545,7 @@ const BacklogPage = ({ department }) => {
                     ({sprint.issues.length} work item{sprint.issues.length === 1 ? '' : 's'})
                   </span>
                   {(sprint.project_name || sprint.project_id != null) && (
-                    <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">
+                    <span className="text-[10px] font-medium px-2 py-0.5 rounded  text-blue-700 border border-blue-200">
                       {sprint.project_name || projects.find(p => Number(p.id) === Number(sprint.project_id))?.name || `Project #${sprint.project_id}`}
                     </span>
                   )}
@@ -1586,7 +1586,7 @@ const BacklogPage = ({ department }) => {
                       <div
                         ref={provided.innerRef}
                         {...provided.droppableProps}
-                        className={snapshot.isDraggingOver ? 'bg-blue-50/60' : ''}
+                        className={snapshot.isDraggingOver ? '/60' : ''}
                       >
                         {canPlanSprints && sprint.status !== 'Completed' && <InlineCreateRow sprintId={sprint.id} onCreate={createWorkItem} />}
                         {sprint.issues.map((item, i) => (

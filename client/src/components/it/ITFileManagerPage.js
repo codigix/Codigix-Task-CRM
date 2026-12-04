@@ -142,11 +142,11 @@ export default function ITFileManagerPage() {
   };
 
   const kpis = [
-    { label: 'Total Files', value: '1,248', trend: '+18%', icon: <File size={20} className="text-blue-500" />, bg: 'bg-blue-50' },
+    { label: 'Total Files', value: '1,248', trend: '+18%', icon: <File size={20} className="text-blue-500" />, bg: '' },
     { label: 'Total Folders', value: '156', trend: '+12%', icon: <FolderOpen size={20} className="text-orange-500" />, bg: 'bg-orange-50' },
     { label: 'Storage Used', value: '77.2 GB', subValue: 'of 100 GB', progress: 77, type: 'progress' },
     { label: 'Recent Uploads', value: '32', trend: '+8%', icon: <Upload size={20} className="text-purple-500" />, bg: 'bg-purple-50' },
-    { label: 'Shared Files', value: '86', trend: '+15%', icon: <Users size={20} className="text-emerald-500" />, bg: 'bg-emerald-50' },
+    { label: 'Shared Files', value: '86', trend: '+15%', icon: <Users size={20} className="text-emerald-500" />, bg: '' },
   ];
 
   const breadcrumbLabel = activeQuick || activeLocation || 'All Files';
@@ -269,7 +269,7 @@ export default function ITFileManagerPage() {
                     key={item.label}
                     onClick={() => handleQuickClick(item.label)}
                     className={`flex items-center justify-between p-2 rounded cursor-pointer text-[12px]  transition-colors
-                      ${isActive ? 'bg-blue-50 text-blue-600' : 'text-gray-700 hover:bg-gray-50'}`}
+                      ${isActive ? ' text-blue-600' : 'text-gray-700 hover:bg-gray-50'}`}
                   >
                     <div className="flex items-center gap-2.5">
                       <LocationIcon type={item.iconType} />
@@ -394,7 +394,7 @@ export default function ITFileManagerPage() {
 
           {/* Bulk Action Bar */}
           {selectedFiles.length > 0 && (
-            <div className="p-2 bg-blue-50 border-b border-blue-100 flex items-center gap-3 text-[12px]  text-blue-700">
+            <div className="p-2  border-b border-blue-100 flex items-center gap-3 text-[12px]  text-blue-700">
               <span>{selectedFiles.length} item{selectedFiles.length > 1 ? 's' : ''} selected</span>
               <button onClick={() => showNotif('Downloading selected files...')} className="flex items-center gap-1 px-2 py-1 rounded bg-red-600 text-white hover:bg-blue-700 text-xs"><Download size={12} /> Download</button>
               <button onClick={() => showNotif('Sharing selected files...')} className="flex items-center gap-1 px-2 py-1 rounded border border-blue-300 hover:bg-blue-100 text-xs"><Share2 size={12} /> Share</button>
@@ -426,7 +426,7 @@ export default function ITFileManagerPage() {
                 </thead>
                 <tbody>
                   {filteredFiles.map((file) => (
-                    <tr key={file.id} className={`border-b border-gray-50 hover:bg-gray-50 transition-colors ${selectedFiles.includes(file.id) ? 'bg-blue-50/40' : ''}`}>
+                    <tr key={file.id} className={`border-b border-gray-50 hover:bg-gray-50 transition-colors ${selectedFiles.includes(file.id) ? '/40' : ''}`}>
                       <td className="px-4 py-3">
                         <input type="checkbox" className="rounded border-gray-300" checked={selectedFiles.includes(file.id)} onChange={() => toggleSelectFile(file.id)} />
                       </td>
@@ -463,7 +463,7 @@ export default function ITFileManagerPage() {
                       <td className="px-4 py-3">
                         <div className="flex items-center justify-end gap-2 text-gray-400">
                           {file.type === 'Folder'
-                            ? <button onClick={() => handleShare(file)} className="hover:text-blue-500 transition-colors p-1 rounded hover:bg-blue-50"><Share2 size={14} /></button>
+                            ? <button onClick={() => handleShare(file)} className="hover:text-blue-500 transition-colors p-1 rounded hover:"><Share2 size={14} /></button>
                             : <button onClick={() => handleDownload(file)} className="hover:text-green-600 transition-colors p-1 rounded hover:bg-green-50"><Download size={14} /></button>
                           }
                           <button
@@ -486,7 +486,7 @@ export default function ITFileManagerPage() {
                 <div
                   key={file.id}
                   onClick={() => showNotif(`Opening "${file.name}"...`)}
-                  className={`border border-gray-100 rounded p-4 hover:shadow-md hover:border-blue-200 cursor-pointer transition-all group flex flex-col gap-3 ${selectedFiles.includes(file.id) ? 'ring-2 ring-blue-400 bg-blue-50/30' : 'bg-white'}`}
+                  className={`border border-gray-100 rounded p-4 hover:shadow-md hover:border-blue-200 cursor-pointer transition-all group flex flex-col gap-3 ${selectedFiles.includes(file.id) ? 'ring-2 ring-blue-400 /30' : 'bg-white'}`}
                 >
                   <div className="flex items-start justify-between">
                     <FileIcon type={file.type} />

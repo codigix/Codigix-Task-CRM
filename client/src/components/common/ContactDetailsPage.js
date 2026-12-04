@@ -360,7 +360,7 @@ const ContactDetailsPage = ({ contactId, onBack }) => {
                         <p className="text-gray-500 text-xs ">No activities yet</p>
                       )}
                       <div className="flex justify-center pt-4">
-                        <button className="p-2  text-white  text-xs    hover:bg-blue-50 rounded  transition">
+                        <button className="p-2  text-white  text-xs    hover: rounded  transition">
                           📅 Add Activity
                         </button>
                       </div>

@@ -137,7 +137,7 @@ const BookDemoSection = () => {
                   <textarea required rows="3" value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:border-red-500 transition-all resize-none" placeholder="Tell us about your current challenges..."></textarea>
                 </div>
 
-                <button type="submit" disabled={isSubmitting || isSuccess} className={`w-full rounded py-3.5  text-sm transition-all shadow-md hover:-translate-y-0.5 flex items-center justify-center gap-2 ${isSuccess ? 'bg-emerald-500 text-white hover:bg-emerald-600' : 'bg-red-600 hover:bg-red-700 text-white disabled:bg-red-400 shadow-[0_4px_15px_rgb(220,38,38,0.2)]'}`}>
+                <button type="submit" disabled={isSubmitting || isSuccess} className={`w-full rounded py-3.5  text-sm transition-all shadow-md hover:-translate-y-0.5 flex items-center justify-center gap-2 ${isSuccess ? '0 text-white hover:bg-emerald-600' : 'bg-red-600 hover:bg-red-700 text-white disabled:bg-red-400 shadow-[0_4px_15px_rgb(220,38,38,0.2)]'}`}>
                   {isSubmitting ? <><Loader2 size={16} className="animate-spin" /> Submitting...</> :
                     isSuccess ? <><CheckCircle2 size={18} /> Request Sent!</> :
                       <>Schedule Demo <ArrowRight size={16} /></>}

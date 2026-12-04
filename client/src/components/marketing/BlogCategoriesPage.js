@@ -265,13 +265,13 @@ const BlogCategoriesPage = () => {
               <div className="absolute right-0 mt-2 w-32 bg-white border border-gray-200 rounded  shadow-lg hidden group-hover:block z-10">
                 <button
                   onClick={() => setSortBy('newest')}
-                  className={`w-full text-left p-2  text-xs  ${sortBy === 'newest' ? 'bg-blue-50 text-blue-700 ' : 'text-gray-700 hover:bg-gray-50'}`}
+                  className={`w-full text-left p-2  text-xs  ${sortBy === 'newest' ? ' text-blue-700 ' : 'text-gray-700 hover:bg-gray-50'}`}
                 >
                   Newest
                 </button>
                 <button
                   onClick={() => setSortBy('oldest')}
-                  className={`w-full text-left p-2  text-xs  border-t border-gray-200 ${sortBy === 'oldest' ? 'bg-blue-50 text-blue-700 ' : 'text-gray-700 hover:bg-gray-50'}`}
+                  className={`w-full text-left p-2  text-xs  border-t border-gray-200 ${sortBy === 'oldest' ? ' text-blue-700 ' : 'text-gray-700 hover:bg-gray-50'}`}
                 >
                   Oldest
                 </button>

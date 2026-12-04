@@ -41,7 +41,7 @@ module.exports = function (pool) {
         ],
         aiEngineVisibility: [
           { p: 'ChatGPT', s: 88, c: '+ 15%', color: 'bg-green-500' },
-          { p: 'Google AI Overview', s: 85, c: '+ 12%', color: 'bg-blue-500' },
+          { p: 'Google AI Overview', s: 85, c: '+ 12%', color: '0' },
           { p: 'Gemini', s: 74, c: '+ 12%', color: 'bg-indigo-500' },
           { p: 'Perplexity', s: 68, c: '+ 8%', color: 'bg-cyan-500' },
           { p: 'Claude', s: 68, c: '+ 7%', color: 'bg-orange-500' },

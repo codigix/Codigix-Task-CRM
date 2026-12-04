@@ -14,7 +14,7 @@ const EstimationsPage = () => {
   const { user } = useAuth();
   const [searchTerm, setSearchTerm] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [viewMode, setViewMode] = useState('kanban');
+  const [viewMode, setViewMode] = useState('list');
   const [selectedEstimationId, setSelectedEstimationId] = useState(null);
   const [dateRangeType, setDateRangeType] = useState('All Time');
   const [customDateRange, setCustomDateRange] = useState({ startDate: null, endDate: null });
@@ -54,6 +54,8 @@ const EstimationsPage = () => {
   const draggedItemRef = useRef(null);
   const [dragOverStatus, setDragOverStatus] = useState(null);
   const lastUpdateRef = useRef(0);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
   const columns = [
     { id: 'Draft', name: 'Draft', color: '#FDB022' },
@@ -1001,7 +1003,7 @@ const EstimationsPage = () => {
           onClose();
           handleConvertToProposal(estimation);
         }}
-        className="w-full px-3 py-2 text-left text-xs font-medium text-blue-600 hover:bg-blue-50 flex items-center gap-2.5 transition-colors"
+        className="w-full px-3 py-2 text-left text-xs font-medium text-blue-600 hover: flex items-center gap-2.5 transition-colors"
       >
         <Sparkles size={15} className="text-blue-600" /> Convert to Proposal
       </button>
@@ -1012,7 +1014,7 @@ const EstimationsPage = () => {
           onClose();
           handleStatusChange(estimation.id, 'Accepted');
         }}
-        className="w-full px-3 py-2 text-left text-xs font-medium text-emerald-600 hover:bg-emerald-50 flex items-center gap-2.5 transition-colors"
+        className="w-full px-3 py-2 text-left text-xs font-medium text-emerald-600 hover: flex items-center gap-2.5 transition-colors"
       >
         <CheckCircle size={15} className="text-emerald-600" /> Mark Accepted
       </button>
@@ -1277,47 +1279,31 @@ const EstimationsPage = () => {
           </div>
         </div>
 
-        {/* 9 Summary Metric Widgets */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-9 gap-2.5 pt-2 border-t border-slate-100">
-          <div className="bg-slate-50 p-2.5 rounded border border-slate-200 text-center">
-            <p className="text-[10px]  text-slate-500 uppercase tracking-wider">Total Est.</p>
-            <p className="text-base  text-slate-900 mt-0.5">{summaryMetrics.totalCount}</p>
+        {/* Summary */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-3 border-t border-slate-100">
+          <div className="rounded-lg border border-slate-200 bg-slate-50 text-slate-800 p-3">
+            <p className="text-[11px] font-medium opacity-80">All estimations</p>
+            <p className="text-xl font-semibold mt-0.5 tabular-nums ">{summaryMetrics.totalCount}</p>
           </div>
-          <div className="bg-amber-50/50 p-2.5 rounded border border-amber-200 text-center">
-            <p className="text-[10px]  text-amber-700 uppercase tracking-wider">Draft</p>
-            <p className="text-base  text-amber-900 mt-0.5">{summaryMetrics.draftCount}</p>
+          <div className="rounded-lg border border-amber-200 bg-amber-50/60 text-amber-900 p-3">
+            <p className="text-[11px] font-medium opacity-80">Draft</p>
+            <p className="text-xl font-semibold mt-0.5 tabular-nums ">{summaryMetrics.draftCount}</p>
           </div>
-          <div className="bg-blue-50/50 p-2.5 rounded border border-blue-200 text-center">
-            <p className="text-[10px]  text-blue-700 uppercase tracking-wider">Sent</p>
-            <p className="text-base  text-blue-900 mt-0.5">{summaryMetrics.sentCount}</p>
+          <div className="rounded-lg border border-blue-200 /60 text-blue-900 p-3">
+            <p className="text-[11px] font-medium opacity-80">Sent to client</p>
+            <p className="text-xl font-semibold mt-0.5 tabular-nums ">{summaryMetrics.sentCount + summaryMetrics.revisedCount}</p>
           </div>
-          <div className="bg-indigo-50/50 p-2.5 rounded border border-indigo-200 text-center">
-            <p className="text-[10px]  text-indigo-700 uppercase tracking-wider">Revised</p>
-            <p className="text-base  text-indigo-900 mt-0.5">{summaryMetrics.revisedCount}</p>
+          <div className="rounded-lg border border-emerald-200 /60 text-emerald-900 p-3">
+            <p className="text-[11px] font-medium opacity-80">Accepted</p>
+            <p className="text-xl font-semibold mt-0.5 tabular-nums ">{summaryMetrics.acceptedCount}</p>
           </div>
-          <div className="bg-emerald-50/50 p-2.5 rounded border border-emerald-200 text-center">
-            <p className="text-[10px]  text-emerald-700 uppercase tracking-wider">Accepted</p>
-            <p className="text-base  text-emerald-900 mt-0.5">{summaryMetrics.acceptedCount}</p>
+          <div className="rounded-lg border border-slate-200 bg-white text-slate-800 p-3">
+            <p className="text-[11px] font-medium opacity-80">Total value</p>
+            <p className="text-xl font-semibold mt-0.5 tabular-nums text-lg">{'₹' + Number(summaryMetrics.totalVal || 0).toLocaleString('en-IN')}</p>
           </div>
-          <div className="bg-rose-50/50 p-2.5 rounded border border-rose-200 text-center">
-            <p className="text-[10px]  text-rose-700 uppercase tracking-wider">Rejected</p>
-            <p className="text-base  text-rose-900 mt-0.5">{summaryMetrics.rejectedCount}</p>
-          </div>
-          <div className="bg-slate-50 p-2.5 rounded border border-slate-200 text-center col-span-2 sm:col-span-1">
-            <p className="text-[10px]  text-slate-500 uppercase tracking-wider">Est. Value</p>
-            <p className="text-xs  text-slate-900 mt-1 truncate" title={`INR ${summaryMetrics.totalVal.toLocaleString()}`}>
-              INR {summaryMetrics.totalVal.toLocaleString()}
-            </p>
-          </div>
-          <div className="bg-emerald-50/50 p-2.5 rounded border border-emerald-200 text-center col-span-2 sm:col-span-1">
-            <p className="text-[10px]  text-emerald-700 uppercase tracking-wider">Won Value</p>
-            <p className="text-xs  text-emerald-800 mt-1 truncate" title={`INR ${summaryMetrics.acceptedVal.toLocaleString()}`}>
-              INR {summaryMetrics.acceptedVal.toLocaleString()}
-            </p>
-          </div>
-          <div className="bg-purple-50/50 p-2.5 rounded border border-purple-200 text-center col-span-2 sm:col-span-1">
-            <p className="text-[10px]  text-purple-700 uppercase tracking-wider">Win Rate</p>
-            <p className="text-base  text-purple-900 mt-0.5">{summaryMetrics.convRate}%</p>
+          <div className="rounded-lg border border-purple-200 bg-purple-50/60 text-purple-900 p-3">
+            <p className="text-[11px] font-medium opacity-80">Win rate</p>
+            <p className="text-xl font-semibold mt-0.5 tabular-nums ">{summaryMetrics.convRate}%</p>
           </div>
         </div>
       </div>
@@ -1443,7 +1429,7 @@ const EstimationsPage = () => {
           </div>
         </div>
         {viewMode === 'kanban' ? (
-          <div className="flex gap-2 min-w-max h-full pb-8">
+          <div className="flex gap-3 w-full h-full pb-8">
             {columns.map((col) => {
               const columnEstimations = filteredEstimations.filter((item) => {
                 const status = (item.status || '').toLowerCase();
@@ -1461,8 +1447,8 @@ const EstimationsPage = () => {
               return (
                 <div
                   key={col.id}
-                  className={`w-[300px] flex flex-col h-full rounded border transition-all duration-200 overflow-hidden ${dragOverStatus === col.id
-                    ? 'bg-blue-50 border-blue-400 shadow-inner scale-[1.01]'
+                  className={`flex-1 basis-0 min-w-[210px] flex flex-col h-full rounded border transition-all duration-200 overflow-hidden ${dragOverStatus === col.id
+                    ? ' border-blue-400 shadow-inner scale-[1.01]'
                     : 'bg-[#F3F4F6] border-gray-200'
                     }`}
                   onDragOver={(e) => handleDragOver(e, col.id)}
@@ -1610,8 +1596,6 @@ const EstimationsPage = () => {
             <table className="w-full text-left border-collapse">
               <thead className="bg-[#F9FAFB] border-b border-gray-200">
                 <tr>
-                  <th className="p-2  w-10 text-center"><input type="checkbox" className="rounded border-gray-300" /></th>
-                  <th className="p-2  w-8"></th>
                   {visibleColumns['Estimations ID'] && (
                     <th
                       className="p-2  text-xs   text-gray-700  tracking-wider cursor-pointer hover:bg-gray-100 group transition-colors"
@@ -1698,10 +1682,8 @@ const EstimationsPage = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
-                {filteredEstimations.map((item) => (
+                {filteredEstimations.slice((Math.min(page, Math.max(1, Math.ceil(filteredEstimations.length / pageSize))) - 1) * pageSize, Math.min(page, Math.max(1, Math.ceil(filteredEstimations.length / pageSize))) * pageSize).map((item) => (
                   <tr key={item.id} className="hover:bg-slate-50 transition-colors">
-                    <td className="p-2 text-center"><input type="checkbox" className="rounded border-gray-300" /></td>
-                    <td className="p-2 text-center"><Star size={16} className="text-gray-300 hover:text-yellow-400 cursor-pointer" /></td>
                     {visibleColumns['Estimations ID'] && (
                       <td className="p-2 text-xs  text-slate-800 cursor-pointer hover:text-blue-600" onClick={() => setSelectedEstimationId(item.id)}>
                         <div className="flex items-center gap-1.5">
@@ -1723,12 +1705,12 @@ const EstimationsPage = () => {
                       </td>
                     )}
                     {visibleColumns['Amount'] && (
-                      <td className="p-2 text-xs  text-slate-900">{getCardValue(item, 'amount')}</td>
+                      <td className="p-2 text-xs font-semibold text-slate-900 tabular-nums whitespace-nowrap">{getCardValue(item, 'amount')}</td>
                     )}
                     {visibleColumns['Project'] && (
                       <td className="p-2">
                         <div className="flex items-center gap-2">
-                          <div className="w-6 h-6 rounded bg-blue-50 flex items-center justify-center text-xs text-blue-600  border border-blue-100">
+                          <div className="w-6 h-6 rounded  flex items-center justify-center text-xs text-blue-600  border border-blue-100">
                             {getCardValue(item, 'type')[0]}
                           </div>
                           <span className="text-xs text-gray-600">{getCardValue(item, 'type')}</span>
@@ -1799,35 +1781,33 @@ const EstimationsPage = () => {
               </tbody>
             </table>
 
+            {filteredEstimations.length === 0 && (
+              <div className="py-14 text-center text-sm text-gray-500">
+                <FileText size={26} className="mx-auto mb-2 text-gray-300" />
+                No estimations match your filters.
+              </div>
+            )}
             {/* Table Footer / Pagination */}
-            <div className="p-2  bg-gray-50 border-t border-gray-200 flex items-center justify-between text-xs ">
+            <div className="p-2 bg-gray-50 border-t border-gray-200 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex items-center gap-2 text-gray-600">
-                <span>Row Per Page</span>
-                <select className="border border-gray-300 rounded px-1 py-0.5 bg-white outline-none">
-                  <option>10</option>
-                  <option>20</option>
-                  <option>50</option>
+                <span>Rows per page</span>
+                <select value={pageSize} onChange={(e) => { setPageSize(Number(e.target.value)); setPage(1); }} className="border border-gray-300 rounded px-1 py-0.5 bg-white outline-none">
+                  {[10, 25, 50, 100].map(n => <option key={n} value={n}>{n}</option>)}
                 </select>
-                <span>Entries</span>
+                <span>{filteredEstimations.length === 0 ? '0' : (Math.min(page, Math.max(1, Math.ceil(filteredEstimations.length / pageSize))) - 1) * pageSize + 1}–{Math.min(Math.min(page, Math.max(1, Math.ceil(filteredEstimations.length / pageSize))) * pageSize, filteredEstimations.length)} of {filteredEstimations.length}</span>
               </div>
               <div className="flex items-center gap-1">
-                <button className="w-8 h-8 flex items-center justify-center rounded border border-gray-300 bg-white hover:bg-gray-50 text-gray-500">‹</button>
-                <button className="w-8 h-8 flex items-center justify-center rounded bg-red-600 text-white ">1</button>
-                <button className="w-8 h-8 flex items-center justify-center rounded border border-gray-300 bg-white hover:bg-gray-50 text-gray-500">›</button>
+                <button onClick={() => setPage(1)} disabled={page <= 1} className="h-8 px-2 rounded border border-gray-300 bg-white hover:bg-gray-50 text-gray-600 disabled:opacity-40">First</button>
+                <button onClick={() => setPage(Math.max(1, Math.min(page, Math.max(1, Math.ceil(filteredEstimations.length / pageSize))) - 1))} disabled={page <= 1} className="w-8 h-8 flex items-center justify-center rounded border border-gray-300 bg-white hover:bg-gray-50 text-gray-500 disabled:opacity-40">‹</button>
+                <span className="px-2 text-gray-600">Page {Math.min(page, Math.max(1, Math.ceil(filteredEstimations.length / pageSize)))} of {Math.max(1, Math.ceil(filteredEstimations.length / pageSize))}</span>
+                <button onClick={() => setPage(Math.min(Math.max(1, Math.ceil(filteredEstimations.length / pageSize)), page + 1))} disabled={page >= Math.max(1, Math.ceil(filteredEstimations.length / pageSize))} className="w-8 h-8 flex items-center justify-center rounded border border-gray-300 bg-white hover:bg-gray-50 text-gray-500 disabled:opacity-40">›</button>
+                <button onClick={() => setPage(Math.max(1, Math.ceil(filteredEstimations.length / pageSize)))} disabled={page >= Math.max(1, Math.ceil(filteredEstimations.length / pageSize))} className="h-8 px-2 rounded border border-gray-300 bg-white hover:bg-gray-50 text-gray-600 disabled:opacity-40">Last</button>
               </div>
             </div>
           </div>
         )}
       </div>
 
-      {/* Load More (Mainly for Kanban) */}
-      {viewMode === 'kanban' && (
-        <div className="flex justify-center py-6 bg-white border-t border-gray-100 shadow-[0_-4px_10px_-5px_rgba(0,0,0,0.05)]">
-          <button className="h-10 px-8 bg-red-600 text-white rounded flex items-center gap-2 text-[15px]  hover:bg-red-700 transition-colors shadow-md">
-            <RotateCcw size={16} /> Load More
-          </button>
-        </div>
-      )}
 
       {/* Footer Info */}
       <div className="px-6 py-4 flex items-center justify-between text-[12px] text-gray-500 bg-white border-t border-gray-200">

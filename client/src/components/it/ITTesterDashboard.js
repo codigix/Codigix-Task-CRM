@@ -25,7 +25,7 @@ const pct = (part, whole) => (whole ? Math.round((part / whole) * 100) : 0);
 const todayStr = ymd(new Date());
 const fmtDay = (v) => (v ? new Date(`${v}T12:00:00`).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }) : 'No date');
 const PRIORITY_STYLE = { Highest: 'bg-red-100 text-red-700', High: 'bg-red-100 text-red-700', Critical: 'bg-red-100 text-red-700', Medium: 'bg-amber-100 text-amber-700', Low: 'bg-gray-100 text-gray-600', Lowest: 'bg-gray-100 text-gray-600' };
-const STATUS_STYLE = (s) => (/progress/i.test(s) ? 'bg-blue-50 text-blue-700' : /review|test/i.test(s) ? 'bg-violet-50 text-violet-700' : /hold|discussion/i.test(s) ? 'bg-slate-100 text-slate-600' : 'bg-gray-100 text-gray-600');
+const STATUS_STYLE = (s) => (/progress/i.test(s) ? ' text-blue-700' : /review|test/i.test(s) ? ' text-violet-700' : /hold|discussion/i.test(s) ? 'bg-slate-100 text-slate-600' : 'bg-gray-100 text-gray-600');
 const COLORS = { passed: '#22c55e', failed: '#ef4444', blocked: '#f59e0b', open: '#3b82f6', inProgress: '#8b5cf6', resolved: '#10b981', closed: '#6b7280' };
 
 // Period choice, with "All time" (the default).
@@ -160,7 +160,7 @@ export default function ITTesterDashboard() {
         <Kpi icon={ClipboardList} tone="bg-sky-50 text-sky-600" label="My open tasks" value={k.myOpenTasks} sub={overdue ? `${overdue} overdue` : 'On the task board'} warn={overdue > 0} onClick={() => navigate(`${base}/kanban`)} />
         <Kpi icon={Bug} tone="bg-rose-50 text-rose-600" label="Open bugs" value={k.openBugsCount} sub={myBugCount ? `${myBugCount} assigned to you` : 'None assigned to you'} onClick={() => navigate(`${base}/bugs`)} />
         <Kpi icon={FileText} tone="bg-indigo-50 text-indigo-600" label="Test cases" value={k.totalTestCases} sub={k.totalTestCases ? `${data.testCaseCoverage.coveredPercent}% automated` : 'None written yet'} onClick={() => navigate(`${base}/test-cases`)} />
-        <Kpi icon={PlayCircle} tone="bg-blue-50 text-blue-600" label="Tests executed" value={k.executedTests} sub={PERIODS[period].label} />
+        <Kpi icon={PlayCircle} tone=" text-blue-600" label="Tests executed" value={k.executedTests} sub={PERIODS[period].label} />
         <Kpi icon={CheckCircle} tone="bg-green-50 text-green-600" label="Passed" value={k.passedTests} sub={`${pct(k.passedTests, k.executedTests)}% of executed`} />
         <Kpi icon={XCircle} tone="bg-red-50 text-red-600" label="Failed / blocked" value={`${k.failedTests} / ${k.blockedTests}`} sub={`${pct(k.failedTests + k.blockedTests, k.executedTests)}% of executed`} />
       </div>

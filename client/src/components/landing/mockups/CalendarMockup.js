@@ -51,8 +51,8 @@ const CalendarMockup = () => {
             <div className="space-y-2">
               {[
                 { name: 'Sales Calls', color: 'bg-red-500' },
-                { name: 'Team Syncs', color: 'bg-blue-500' },
-                { name: 'Project Deadlines', color: 'bg-emerald-500' },
+                { name: 'Team Syncs', color: '0' },
+                { name: 'Project Deadlines', color: '0' },
                 { name: 'Marketing Events', color: 'bg-purple-500' },
               ].map((cal, i) => (
                 <label key={i} className="flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer group">

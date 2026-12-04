@@ -30,7 +30,7 @@ const relativeTime = (value) => {
 };
 
 
-const AVATAR_COLORS = ['bg-blue-500', 'bg-purple-500', 'bg-green-500', 'bg-amber-500', 'bg-rose-500', 'bg-teal-500'];
+const AVATAR_COLORS = ['0', 'bg-purple-500', 'bg-green-500', 'bg-amber-500', 'bg-rose-500', 'bg-teal-500'];
 const colorForName = (name) => {
   const s = String(name || '?');
   let hash = 0;
@@ -214,7 +214,7 @@ const Header = ({ toggleSidebar }) => {
     {
       id: 1,
       avatar: 'JD',
-      avatarColor: 'bg-blue-500',
+      avatarColor: '0',
       name: 'John Doe',
       message: "Sure, Sarah. What's the new policy?",
       time: '08:00 AM',
@@ -565,7 +565,7 @@ const Header = ({ toggleSidebar }) => {
                             setShowNotifications(false);
                           }
                         }}
-                        className={`notification-item p-3 border-b border-gray-50 hover:bg-gray-50 transition-colors cursor-pointer ${!notif.read ? 'bg-blue-50/40' : ''}`}
+                        className={`notification-item p-3 border-b border-gray-50 hover:bg-gray-50 transition-colors cursor-pointer ${!notif.read ? '/40' : ''}`}
                       >
                         <div className="flex gap-3">
                           <div className={`w-9 h-9 rounded ${notif.avatarColor} flex items-center justify-center text-white text-xs  shrink-0 `}>
@@ -578,7 +578,7 @@ const Header = ({ toggleSidebar }) => {
                               {notif.name !== 'System' ? `${notif.name} · ` : ''}{notif.time}
                             </p>
                           </div>
-                          {!notif.read && <span className="w-2 h-2 rounded bg-blue-500 shrink-0 mt-1" />}
+                          {!notif.read && <span className="w-2 h-2 rounded 0 shrink-0 mt-1" />}
                         </div>
                       </div>
                     ))}
@@ -630,7 +630,7 @@ const Header = ({ toggleSidebar }) => {
                         navigate('/profile-settings');
                         setShowProfile(false);
                       }}
-                      className="menu-item w-full text-left p-2 text-xs text-gray-700 hover:bg-blue-50 rounded transition-colors flex items-center gap-2"
+                      className="menu-item w-full text-left p-2 text-xs text-gray-700 hover: rounded transition-colors flex items-center gap-2"
                     >
                       <User size={15} />
                       Profile Settings

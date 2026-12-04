@@ -412,7 +412,7 @@ const DealDetailsPage = () => {
                     <div key={date} className="relative">
                       <div className="flex items-center gap-2 mb-6">
                         <Calendar size={14} className="text-blue-600" />
-                        <span className="text-xs font-[500] text-blue-600 bg-blue-50 px-2 py-1 rounded">{date}</span>
+                        <span className="text-xs font-[500] text-blue-600  px-2 py-1 rounded">{date}</span>
                       </div>
                       <div className="space-y-6 pl-4 border-l border-gray-100 ml-1.5">
                         {items.map((item, idx) => (
@@ -439,7 +439,7 @@ const DealDetailsPage = () => {
                   {/* Sample Activity from Screenshot */}
                   <div className="space-y-6">
                     <div className="flex gap-4">
-                      <div className="w-10 h-10 rounded bg-blue-500 text-white flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 rounded 0 text-white flex items-center justify-center shrink-0">
                         <Mail size={20} />
                       </div>
                       <div className="flex-1 border border-gray-100 rounded p-4">
