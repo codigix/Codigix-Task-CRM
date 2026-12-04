@@ -19,7 +19,7 @@ const QuotationEditorPage = lazy(() => import('./components/sales/flow/Quotation
 const QuotationRegisterPage = lazy(() => import('./components/sales/flow/QuotationRegisterPage'));
 const SalesAgendaPage = lazy(() => import('./components/sales/flow/SalesAgendaPage'));
 const SalesSettingsPage = lazy(() => import('./components/sales/flow/SalesSettingsPage'));
-const SalesHomePage = lazy(() => import('./components/sales/flow/SalesHomePage'));
+const SalesHomePage = lazy(() => import('./components/sales/flow/SalesDashboardPage'));
 const SalesCustomersPage = lazy(() => import('./components/sales/flow/CustomersPage'));
 const CustomerRecordPage = lazy(() => import('./components/sales/flow/CustomerRecordPage'));
 const SalesInvoiceListPage = lazy(() => import('./components/sales/flow/InvoiceListPage'));
@@ -374,6 +374,12 @@ const DashboardRouter = () => {
   return null;
 };
 
+// The Sales Daily Tasks page was removed; old links go to the Sales task board.
+const SalesTasksRedirect = () => {
+  const { designation, username } = useParams();
+  return <Navigate to={`/sales/${designation}/${username}/kanban`} replace />;
+};
+
 const NavigateToLead = () => {
   const { id } = useParams();
   const { user } = useAuth();
@@ -654,8 +660,8 @@ function AppContent() {
         <Route path="/deals/:designation/:username/tasks" element={<TasksPage />} />
         <Route path="/leads/:designation/:username/tasks" element={<TasksPage />} />
         <Route path="/projects/:designation/:username/tasks" element={<TasksPage />} />
-        <Route path="/sales/:designation/:username/kanban" element={<UniversalKanbanPage department="Sales" />} />
-        <Route path="/sales/:designation/:username/tasks" element={<TasksPage />} />
+        <Route path="/sales/:designation/:username/kanban" element={<ITKanbanPage department="Sales" />} />
+        <Route path="/sales/:designation/:username/tasks" element={<SalesTasksRedirect />} />
         <Route path="/tasks" element={<TasksPage />} />
 
         {/* Meetings: schedule, track and MOM */}

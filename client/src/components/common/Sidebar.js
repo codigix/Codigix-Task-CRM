@@ -317,55 +317,56 @@ const Sidebar = ({ isOpen, toggleSidebar, onNavigate, currentPage }) => {
 
   const renderSalesPages = () => (
     <>
-      {/* ── Today ───────────────────────────────────────────────────── */}
-      <div className="p-2 text-xs text-[#1F2020]  tracking-wider bg-gray-50/50 mt-2">Today</div>
+      {/* Sales, in the order the work happens:
+          my day -> enquiries -> deals -> quotations -> customers & billing -> results -> team & setup */}
+
+      {/* ── My day ───────────────────────────────────────────────────── */}
+      <div className="p-2 text-xs text-[#1F2020]  tracking-wider bg-gray-50/50 mt-2">My Day</div>
       {salesOnly && <SubmenuItem label="Sales Home" page="dashboard" icon={Layout} />}
       <SubmenuItem label="Follow-ups & Calls" page="agenda" icon={Calendar} prefix="/sales" />
-      {salesOnly && <SubmenuItem label="Meetings" page="meetings" icon={Video} to="/meetings" />}
-      {salesOnly && <SubmenuItem label="Calendar" page="calendar" icon={Calendar} prefix="/sales" />}
+      <SubmenuItem label="Meetings" page="meetings" icon={Video} to="/meetings" />
+      <SubmenuItem label="Calendar" page="calendar" icon={Calendar} prefix="/sales" />
+      <SubmenuItem label="Activities" page="activities" icon={Activity} prefix="/sales" />
+      {salesOnly && <SubmenuItem label="Task Board" page="kanban" icon={Layers} />}
 
-      {/* ── 1 · Pipeline: enquiries to deals ────────────────────────── */}
-      <div className="p-2 text-xs text-[#1F2020]  tracking-wider bg-gray-50/50 mt-2">1 · Pipeline</div>
+      {/* ── 1 · Enquiries: capture and qualify ───────────────────────── */}
+      <div className="p-2 text-xs text-[#1F2020]  tracking-wider bg-gray-50/50 mt-2">1 · Enquiries</div>
       <SubmenuItem label="Sales Pipeline" page="pipeline" icon={Workflow} prefix="/sales" />
       <SubmenuItem label="All Enquiries" page="pipeline-enquiries" icon={Users} prefix="/sales" query="?tab=leads" />
-      {canQuote && <SubmenuItem label="Active Deals" page="pipeline-deals" icon={Briefcase} prefix="/sales" query="?tab=deals" />}
+      <SubmenuItem label="Contacts" page="contacts" icon={UserCheck} prefix="/sales" />
       {isManager && <SubmenuItem label="Lead Distribution" page="distribution" icon={Users2} prefix="/sales" />}
 
       {canQuote && (
         <>
-        {/* ── 2 · Quotations (standard + presentation decks in one list) ─ */}
-        <div className="p-2 text-xs text-[#1F2020]  tracking-wider bg-gray-50/50 mt-2">2 · Quotations</div>
+        {/* ── 2 · Deals: estimate and negotiate ───────────────────────── */}
+        <div className="p-2 text-xs text-[#1F2020]  tracking-wider bg-gray-50/50 mt-2">2 · Deals</div>
+        <SubmenuItem label="Active Deals" page="pipeline-deals" icon={Briefcase} prefix="/sales" query="?tab=deals" />
+        <SubmenuItem label="Estimations" page="estimations" icon={FileText} prefix="/sales" />
+
+        {/* ── 3 · Quotations: send and approve ────────────────────────── */}
+        <div className="p-2 text-xs text-[#1F2020]  tracking-wider bg-gray-50/50 mt-2">3 · Quotations</div>
         <SubmenuItem label="Quotations" page="quotes" icon={FileStack} prefix="/sales" />
         {isManager && <SubmenuItem label="Approvals" page="approvals" icon={ShieldCheck} prefix="/sales" />}
-  
-        {/* ── 3 · Customers & Billing ─────────────────────────────────── */}
-        <div className="p-2 text-xs text-[#1F2020]  tracking-wider bg-gray-50/50 mt-2">3 · Customers & Billing</div>
+
+        {/* ── 4 · Customers & Billing: after the deal is won ──────────── */}
+        <div className="p-2 text-xs text-[#1F2020]  tracking-wider bg-gray-50/50 mt-2">4 · Customers & Billing</div>
         <SubmenuItem label="Customers" page="customers" icon={UserCircle} prefix="/sales" />
         <SubmenuItem label="Invoices" page="invoices" icon={CreditCard} prefix="/sales" />
         <SubmenuItem label="Payments" page="payments" icon={Banknote} prefix="/sales" />
-  
-          </>
-      )}
-
-      {/* ── 4 · Results ─────────────────────────────────────────────── */}
-      <div className="p-2 text-xs text-[#1F2020]  tracking-wider bg-gray-50/50 mt-2">4 · Targets & Results</div>
-      <SubmenuItem label="Targets" page="targets" icon={Target} prefix="/sales" />
-      {isManager && <SubmenuItem label="Team Performance" page="performance" icon={Gauge} prefix="/sales" />}
-      {isManager && <SubmenuItem label="Commission" page="commission" icon={Banknote} prefix="/sales" />}
-
-      {/* ── My work (sales-only staff; others have these under Common Workspace) ── */}
-      {salesOnly && (
-        <>
-        <div className="p-2 text-xs text-[#1F2020]  tracking-wider bg-gray-50/50 mt-2">My Work</div>
-          <SubmenuItem label="My Daily Tasks" page="tasks" icon={ClipboardList} />
-          <SubmenuItem label="Task Board" page="kanban" icon={Layers} />
         </>
       )}
+
+      {/* ── 5 · Targets & Results ───────────────────────────────────── */}
+      <div className="p-2 text-xs text-[#1F2020]  tracking-wider bg-gray-50/50 mt-2">5 · Targets & Results</div>
+      <SubmenuItem label="Targets" page="targets" icon={Target} prefix="/sales" />
+      <SubmenuItem label="Reports" page="reports" icon={BarChart3} prefix="/sales" />
+      {isManager && <SubmenuItem label="Team Performance" page="performance" icon={Gauge} prefix="/sales" />}
+      {isManager && <SubmenuItem label="Commission" page="commission" icon={Banknote} prefix="/sales" />}
 
       {/* ── Team & setup ────────────────────────────────────────────── */}
       <div className="p-2 text-xs text-[#1F2020]  tracking-wider bg-gray-50/50 mt-2">Team & Setup</div>
       {!seesAllSections && <SubmenuItem label="Team Chat" page="chat" icon={MessageCircle} prefix="/sales" />}
-      {salesOnly && <SubmenuItem label="Notes & Wiki" page="notes" icon={BookOpen} prefix="/sales" />}
+      <SubmenuItem label="Notes & Wiki" page="notes" icon={BookOpen} prefix="/sales" />
       {isManager && <SubmenuItem label="Sales Settings" page="sales-settings" icon={Settings} prefix="/sales" />}
     </>
   );

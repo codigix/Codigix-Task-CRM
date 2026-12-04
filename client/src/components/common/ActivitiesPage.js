@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MoreVertical, Download, Search, Phone, Mail, CheckSquare, Calendar, Video, FileUp, Receipt, Calculator, Star, TrendingUp, Building2, User, Edit2, FileText } from 'lucide-react';
 import { activitiesAPI } from '../../services/api';
@@ -120,6 +120,29 @@ const ActivitiesPage = () => {
   useEffect(() => {
     fetchAllActivities();
   }, []);
+
+  // Add-activity form at the bottom of the page
+  const addRef = useRef(null);
+  const blankForm = { activity_type: 'Call', title: '', description: '', scheduled_date: '', priority: 'Medium' };
+  const [form, setForm] = useState(blankForm);
+  const [saving, setSaving] = useState(false);
+  const [formMsg, setFormMsg] = useState({ type: '', text: '' });
+  const setF = (k, v) => setForm(p => ({ ...p, [k]: v }));
+  const addActivity = async (e) => {
+    e.preventDefault();
+    if (!form.title.trim()) { setFormMsg({ type: 'error', text: 'Enter a title for the activity.' }); return; }
+    setSaving(true); setFormMsg({ type: '', text: '' });
+    try {
+      let me = {};
+      try { me = JSON.parse(localStorage.getItem('user') || '{}'); } catch { /* ignore */ }
+      await activitiesAPI.create({ ...form, title: form.title.trim(), scheduled_date: form.scheduled_date || null, created_by: me.id || null, assigned_to: me.id || null });
+      setForm(blankForm);
+      setFormMsg({ type: 'ok', text: 'Activity added.' });
+      fetchAllActivities();
+    } catch (err) {
+      setFormMsg({ type: 'error', text: err?.response?.data?.error || err.message || 'Could not add the activity.' });
+    } finally { setSaving(false); }
+  };
 
   const fetchAllActivities = async () => {
     try {
@@ -290,7 +313,7 @@ const ActivitiesPage = () => {
               <Download size={16} />
               Export
             </button>
-            <button className="flex items-center gap-2 p-2  bg-red-600 text-white rounded  text-xs  hover:bg-red-700">
+            <button onClick={() => addRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })} className="flex items-center gap-2 p-2  bg-red-600 text-white rounded  text-xs  hover:bg-red-700">
               + Add New Activity
             </button>
           </div>
@@ -553,6 +576,36 @@ const ActivitiesPage = () => {
             </button>
           </div>
         </div>
+
+        {/* Add activity */}
+        <form ref={addRef} onSubmit={addActivity} className="mt-8 mb-6 bg-white border border-gray-200 rounded p-4">
+          <h2 className="text-sm font-semibold text-gray-900 mb-3">Add activity</h2>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
+            <label className="text-xs text-gray-600">Type
+              <select value={form.activity_type} onChange={e => setF('activity_type', e.target.value)} className="mt-1 w-full p-2 border border-gray-300 rounded text-sm">
+                {['Call', 'Meeting', 'Email', 'Message', 'Task', 'Note'].map(t => <option key={t} value={t}>{t}</option>)}
+              </select>
+            </label>
+            <label className="text-xs text-gray-600 md:col-span-2">Title
+              <input value={form.title} onChange={e => setF('title', e.target.value)} placeholder="e.g. Call client about the quotation" className="mt-1 w-full p-2 border border-gray-300 rounded text-sm" />
+            </label>
+            <label className="text-xs text-gray-600">Date
+              <input type="datetime-local" value={form.scheduled_date} onChange={e => setF('scheduled_date', e.target.value)} className="mt-1 w-full p-2 border border-gray-300 rounded text-sm" />
+            </label>
+            <label className="text-xs text-gray-600 md:col-span-3">Details
+              <input value={form.description} onChange={e => setF('description', e.target.value)} placeholder="What was discussed or what needs to be done" className="mt-1 w-full p-2 border border-gray-300 rounded text-sm" />
+            </label>
+            <label className="text-xs text-gray-600">Priority
+              <select value={form.priority} onChange={e => setF('priority', e.target.value)} className="mt-1 w-full p-2 border border-gray-300 rounded text-sm">
+                {['Low', 'Medium', 'High'].map(t => <option key={t} value={t}>{t}</option>)}
+              </select>
+            </label>
+          </div>
+          <div className="mt-3 flex items-center gap-3">
+            <button type="submit" disabled={saving} className="px-4 py-2 bg-red-600 text-white rounded text-xs hover:bg-red-700 disabled:opacity-60">{saving ? 'Adding…' : '+ Add activity'}</button>
+            {formMsg.text && <span className={'text-xs ' + (formMsg.type === 'ok' ? 'text-green-700' : 'text-red-700')}>{formMsg.text}</span>}
+          </div>
+        </form>
       </div>
     </div>
   );

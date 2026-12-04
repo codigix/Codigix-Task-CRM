@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import {
   api, useSalesBase, useSalesMeta, money, fmtDate, relDay, isOverdue, Badge, LEAD_STATUS_STYLE, QUOTE_STATUS_STYLE, stageTone,
-  Modal, Drawer, inputCls, labelCls, btn, ErrorNote, ReasonModal, LOST_REASONS, HOLD_REASONS, NextStepFields, addDays
+  Modal, Drawer, inputCls, labelCls, btn, ErrorNote, ReasonModal, LOST_REASONS, HOLD_REASONS
 } from './salesShared';
 import { SourceFields, ClientIntakeFields, ServicePicker, requirementLineOf, suggestFormat, FORMAT_INFO, estimateOf, expectedValueOf, RETAINER_MONTHS } from './enquiryShared';
 import Select from './Select';
@@ -42,8 +42,6 @@ function NewLeadModal({ meta, onClose, onSaved }) {
   });
   const [valueTouched, setValueTouched] = useState(false);
   const [reqTouched, setReqTouched] = useState(false);
-  const [first, setFirst] = useState({ type: 'Call', date: addDays(0), time: '16:00', subject: 'First call' });
-  const [planFirst, setPlanFirst] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const set = (k, v) => setF(x => ({ ...x, [k]: v }));
@@ -57,7 +55,7 @@ function NewLeadModal({ meta, onClose, onSaved }) {
     if (f.lead_source === 'Referral' && !f.referral_name.trim()) { setError('Who referred this enquiry? Enter the referrer\'s name.'); return; }
     setSaving(true); setError('');
     try {
-      const d = await api('/leads', { method: 'POST', body: { ...f, owner_id: f.owner_id || meta.me.id, followup: planFirst ? first : null } });
+      const d = await api('/leads', { method: 'POST', body: { ...f, owner_id: f.owner_id || meta.me.id } });
       onSaved(d.id);
     } catch (e) { setError(e.message); setSaving(false); }
   };
@@ -82,12 +80,10 @@ function NewLeadModal({ meta, onClose, onSaved }) {
             <div><label className={labelCls}>Budget, scope, anything else</label><input value={f.notes} onChange={e => set('notes', e.target.value)} placeholder="Budget, pages, modules, competitors…" className={inputCls} /></div>
           </div>
         </Section>
-        <Section n={4} title="Owner and first contact">
-          <div className="grid grid-cols-2 gap-3 mb-3">
+        <Section n={4} title="Owner">
+          <div className="grid grid-cols-2 gap-3">
             <div><label className={labelCls}>Owner</label><Select value={f.owner_id} onChange={e => set('owner_id', e.target.value)} className={inputCls}><option value="">Me</option>{meta.people.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</Select></div>
           </div>
-          <label className="flex items-center gap-2 text-[13px] font-medium text-gray-800 cursor-pointer mb-2"><input type="checkbox" checked={planFirst} onChange={e => setPlanFirst(e.target.checked)} /> Schedule the first contact</label>
-          {planFirst && <NextStepFields value={first} onChange={setFirst} types={meta.followupTypes} people={meta.people} />}
         </Section>
         <ErrorNote text={error} />
       </div>

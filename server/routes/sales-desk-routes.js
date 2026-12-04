@@ -217,6 +217,20 @@ module.exports = function setupSalesDeskRoutes(app, pool) {
       enquiries: mineT.reduce((s, x) => s + Number(x.enquiries || 0), 0), activities: mineT.reduce((s, x) => s + Number(x.activities || 0), 0)
     } : null;
 
+    // Revenue windows for the dashboard: this week, last 8 weeks, this quarter, year to date.
+    const figures = (r) => ({ won: sum(deals.filter(d => isWon(d) && inRange(d.closed_at, r)), wonAmount), collected: sum(pays.filter(p => inRange(p.paid_on, r)), p => p.amount) });
+    const dow = (now.getDay() + 6) % 7; // Monday = 0
+    const weekStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dow);
+    const weeks = [];
+    for (let i = 7; i >= 0; i -= 1) {
+      const a = new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate() - i * 7); const b = new Date(a.getFullYear(), a.getMonth(), a.getDate() + 6);
+      weeks.push({ from: ymd(a), to: ymd(b), ...figures({ from: ymd(a), to: ymd(b) }) });
+    }
+    const q0 = Math.floor(now.getMonth() / 3) * 3;
+    const quarterR = { from: ymd(new Date(now.getFullYear(), q0, 1)), to: ymd(new Date(now.getFullYear(), q0 + 3, 0)) };
+    const yearR = { from: `${now.getFullYear()}-01-01`, to: `${now.getFullYear()}-12-31` };
+    const periods = { week: figures({ from: ymd(weekStart), to: ymd(now) }), month: figures(monthRange(monthOf(now))), quarter: figures(quarterR), year: figures(yearR), leadsQuarter: leads.filter(l => inRange(l.created_at, quarterR)).length };
+
     // Six months of won value and collections.
     const trend = [];
     for (let i = 5; i >= 0; i -= 1) {
@@ -229,7 +243,7 @@ module.exports = function setupSalesDeskRoutes(app, pool) {
 
     res.json({
       scope: team ? 'team' : 'mine', isManager: isMgr(req), me: { id: uid, name: req.user.name }, month,
-      agenda, upcoming, attention: attention.slice(0, 14), attentionTotal: attention.length, funnel, trend,
+      agenda, upcoming, attention: attention.slice(0, 14), attentionTotal: attention.length, funnel, trend, weeks, periods,
       kpis: {
         openLeads: openLeads.length, newLeadsMonth: leads.filter(l => inRange(l.created_at, mr)).length,
         openDeals: activeDeals.length, pipelineValue: sum(activeDeals, d => d.deal_value), weightedValue: sum(activeDeals, d => (Number(d.deal_value) || 0) * (Number(d.probability) || 0) / 100),

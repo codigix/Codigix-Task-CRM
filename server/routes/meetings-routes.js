@@ -45,6 +45,8 @@ module.exports = (app, pool) => {
   };
   const needUser = (req) => { if (!req.user?.id) throw new HttpError(401, 'Please log in'); return req.user; };
   const isMgr = (req) => !!(req.user?.isManager || req.user?.isAdmin);
+  const isSalesStaff = (req) => !req.user?.isAdmin && req.user?.role !== 'Super Admin' &&
+    (/sales/i.test(String(req.user?.department || '')) || /sales/i.test(String(req.user?.role || '')));
   const route = (fn) => async (req, res) => { try { await schemaRun.catch(() => { }); await fn(req, res, needUser(req)); } catch (e) { fail(res, e); } };
 
   const pad = (n) => String(n).padStart(2, '0');
@@ -690,6 +692,10 @@ module.exports = (app, pool) => {
     const scope = req.query.scope === 'all' && isMgr(req) ? 'all' : 'mine';
     const where = []; const params = [user.id];
     if (scope === 'mine') { where.push('(m.host_id = ? OR EXISTS (SELECT 1 FROM meeting_attendees a WHERE a.meeting_id = m.id AND a.user_id = ?))'); params.push(user.id, user.id); }
+    // Sales staff only see sales meetings: tagged to the Sales department, or hosted by someone in Sales.
+    if (isSalesStaff(req)) {
+      where.push("(m.department LIKE '%sales%' OR m.host_id IN (SELECT su.id FROM users su WHERE su.department LIKE '%sales%'))");
+    }
     const status = str(req.query.status, 30);
     if (status) { where.push('m.status = ?'); params.push(status); }
     const when = str(req.query.when, 20);

@@ -1379,7 +1379,9 @@ app.get('/api/it-kanban/labels', async (req, res) => {
       // Tickets store people by name, and names collide (a sales executive can share a name with
       // the admin who reports hundreds of Marketing tickets), so reporter is not matched at all and
       // the display name only counts when no other user has it. The username is always unique.
-      if (req.user && !req.user.isManager && !req.user.isAdmin && /sales/i.test(String(req.user.department || ''))) {
+      if (req.user && !req.user.isAdmin && /sales/i.test(String(req.user.department || '')) && req.user.isManager) {
+        query += " WHERE LOWER(COALESCE(i.department, '')) LIKE '%sales%'";
+      } else if (req.user && !req.user.isManager && !req.user.isAdmin && /sales/i.test(String(req.user.department || ''))) {
         const myNames = [String(req.user.username || '').trim().toLowerCase()];
         const fullName = String(req.user.name || '').trim().toLowerCase();
         if (fullName) {

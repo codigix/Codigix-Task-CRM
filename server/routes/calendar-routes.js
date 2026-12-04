@@ -67,6 +67,7 @@ module.exports = function setupCalendarRoutes(app, pool) {
       email: u.email,
       department: normDept(u.department),
       isAdmin: role.includes('admin'),
+      isSales: !role.includes('admin') && (/sales/i.test(String(u.department || '')) || /sales/i.test(role)),
       isManager: role.includes('manager') || role.includes('admin')
     };
   };
@@ -171,13 +172,16 @@ module.exports = function setupCalendarRoutes(app, pool) {
       const include = String(req.query.include || 'tickets,sprints').split(',');
 
       const [rows] = await db.query(
-        `SELECT e.*, TRIM(CONCAT(COALESCE(u.first_name,''),' ',COALESCE(u.last_name,''))) AS creator_name
+        `SELECT e.*, TRIM(CONCAT(COALESCE(u.first_name,''),' ',COALESCE(u.last_name,''))) AS creator_name, u.department AS creator_department
            FROM calendar_events e LEFT JOIN users u ON u.id = e.created_by
           WHERE e.start_at < ? AND e.end_at > ?
           ORDER BY e.start_at`,
         [to, from]
       );
-      const events = rows.map(shape).filter(ev => canSee(me, { ...ev, created_by: ev.createdBy, attendee_ids: ev.attendeeIds }));
+      // Sales staff only see sales events: tagged to Sales, or created by someone in Sales.
+      const salesRow = (r) => /sales/i.test(String(r.department || '')) || /sales/i.test(String(r.creator_department || ''));
+      const visibleRows = me.isSales ? rows.filter(salesRow) : rows;
+      const events = visibleRows.map(shape).filter(ev => canSee(me, { ...ev, created_by: ev.createdBy, attendee_ids: ev.attendeeIds }));
       events.forEach(ev => { ev.canEdit = canEdit(me, { created_by: ev.createdBy }); });
 
       const items = [];
@@ -196,6 +200,7 @@ module.exports = function setupCalendarRoutes(app, pool) {
           const mine = String(t.assignee || '').trim().toLowerCase() === myName;
           const myDept = normDept(t.department).toLowerCase() === me.department.toLowerCase();
           if (!(mine || (me.isManager && myDept) || me.isAdmin)) return;
+          if (me.isSales && !/sales/i.test(String(t.department || ''))) return;
           const done = ['DONE', 'COMPLETED', 'CLOSED'].includes(String(t.status || '').toUpperCase());
           items.push({
             id: `ticket-${t.issue_key}`, source: 'ticket', title: `${t.issue_key} · ${t.title}`,
@@ -210,7 +215,7 @@ module.exports = function setupCalendarRoutes(app, pool) {
             WHERE status = 'Active' AND start_date IS NOT NULL AND end_date IS NOT NULL AND start_date < ? AND end_date >= ?`,
           [to, from]
         );
-        sprints.filter(s => me.isAdmin || !s.department || normDept(s.department).toLowerCase() === me.department.toLowerCase())
+        sprints.filter(s => !(me.isSales && !/sales/i.test(String(s.department || '')))).filter(s => me.isAdmin || !s.department || normDept(s.department).toLowerCase() === me.department.toLowerCase())
           .forEach(s => {
             items.push({ id: `sprint-${s.id}-start`, source: 'sprint', title: `Sprint starts: ${s.name}`, start: s.start_date, end: s.start_date, allDay: true, status: s.status });
             items.push({ id: `sprint-${s.id}-end`, source: 'sprint', title: `Sprint ends: ${s.name}`, start: s.end_date, end: s.end_date, allDay: true, status: s.status });

@@ -259,7 +259,17 @@ export function ScheduleModal({ meta, leadId, dealId, onClose, onSaved, initial 
 }
 
 /** Close a follow-up with how it went, and plan the next one. */
+export const NEXT_ACTIONS = ['Schedule demo', 'Send proposal', 'Send quotation', 'Call again', 'Negotiate price', 'Collect documents', 'Follow up on payment', 'Close the deal'];
+
+// Outcomes read as good, bad or neutral, so the choice is clear at a glance; some suggest the next action.
+const GOOD_OUTCOME = /interested$|asked for quotation|replied|demo done|requirement understood|shared details|price discussed/i;
+const BAD_OUTCOME = /not interested|not reachable|not a fit|no reply|no response/i;
+const OUTCOME_NEXT = [[/asked for quotation/i, 'Send quotation'], [/call back later|not reachable|no reply|no response/i, 'Call again'], [/negotiat|price discussed/i, 'Negotiate price'], [/demo done/i, 'Send proposal'], [/^interested$/i, 'Schedule demo'], [/requirement understood/i, 'Send proposal']];
+const QUICK_DAYS = [['Tomorrow', 1], ['In 3 days', 3], ['Next week', 7], ['In 2 weeks', 14]];
+
 export function CompleteFollowupModal({ meta, followup, onClose, onSaved }) {
+  const [nextAction, setNextAction] = useState('');
+  const [nextTouched, setNextTouched] = useState(false);
   const [outcome, setOutcome] = useState('');
   const [notes, setNotes] = useState('');
   const [planNext, setPlanNext] = useState(true);
@@ -267,48 +277,138 @@ export function CompleteFollowupModal({ meta, followup, onClose, onSaved }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const channel = /meet|visit|demo/i.test(followup.type) ? 'Meeting' : /whatsapp/i.test(followup.type) ? 'WhatsApp' : /email/i.test(followup.type) ? 'Email' : 'Call';
-  const save = async () => {
-    setSaving(true); setError('');
-    try { await api(`/followups/${followup.id}/complete`, { method: 'POST', body: { outcome, notes, next: planNext ? next : null } }); onSaved({ outcome }); } catch (e) { setError(e.message); setSaving(false); }
+  const prev = followup.previous;
+  const pickOutcome = (o) => {
+    const on = outcome === o ? '' : o;
+    setOutcome(on);
+    if (on && !nextTouched) setNextAction((OUTCOME_NEXT.find(([re]) => re.test(on)) || [])[1] || '');
   };
+  const save = async () => {
+    if (!notes.trim() && !outcome) { setError('Pick an outcome or write how it went.'); return; }
+    setSaving(true); setError('');
+    try { await api('/followups/' + followup.id + '/complete', { method: 'POST', body: { outcome, notes, nextAction, next: planNext ? { ...next, subject: next.subject || nextAction || undefined } : null } }); onSaved({ outcome }); } catch (e) { setError(e.message); setSaving(false); }
+  };
+  const when = [followup.date && fmtDate(followup.date), followup.time].filter(Boolean).join(' · ');
+  const Step = ({ n, title, hint, children }) => (
+    <section>
+      <div className="flex items-baseline gap-2 mb-2"><span className="w-5 h-5 rounded-full bg-gray-900 text-white text-[11px] font-semibold inline-flex items-center justify-center shrink-0">{n}</span><h3 className="text-[13px] font-semibold text-gray-900">{title}</h3>{hint && <span className="text-[11.5px] text-gray-500">{hint}</span>}</div>
+      {children}
+    </section>
+  );
   return (
-    <Modal title={`Done: ${followup.type}${followup.subject ? ` · ${followup.subject}` : ''}`} onClose={onClose} width="max-w-2xl"
-      footer={<><button onClick={onClose} className={btn.ghost}>Cancel</button><button onClick={save} disabled={saving} className={btn.green}>{saving && <Loader2 size={13} className="animate-spin" />} Mark done</button></>}>
-      <div className="space-y-4">
-        <div>
-          <label className={labelCls}>Outcome</label>
-          <div className="flex flex-wrap gap-1.5">
-            {(QUICK_OUTCOMES[channel] || []).map(o => <button key={o} type="button" onClick={() => setOutcome(outcome === o ? '' : o)} className={`h-7 px-2.5 text-xs rounded border cursor-pointer ${outcome === o ? 'bg-red-600 text-white border-blue-600' : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'}`}>{o}</button>)}
+    <Drawer title="Mark follow-up done" onClose={onClose} width="max-w-xl"
+      footer={<><button onClick={onClose} className={btn.ghost}>Cancel</button><button onClick={save} disabled={saving} className={btn.green}>{saving && <Loader2 size={13} className="animate-spin" />} {planNext ? 'Mark done & schedule next' : 'Mark done'}</button></>}>
+      <div className="space-y-5">
+        <div className="rounded-lg border border-gray-200 bg-gray-50 p-3.5">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <div className="text-[14px] font-semibold text-gray-900 truncate">{followup.name || followup.type}</div>
+              {(followup.company || followup.project) && <div className="text-[12.5px] text-gray-600 truncate">{followup.company || followup.project}</div>}
+            </div>
+            <span className="shrink-0 text-[12px] px-2 py-0.5 rounded-full bg-white border border-gray-200 text-gray-700">{followup.type}</span>
           </div>
+          <div className="text-[12px] text-gray-500 mt-1.5">{when}{followup.subject ? ' · ' + followup.subject : ''}</div>
+          {prev && <div className="mt-2.5 pt-2.5 border-t border-gray-200 text-[12px] text-gray-600"><span className="font-medium text-gray-700">Last time ({prev.code}):</span> {prev.remarks || prev.outcome || prev.subject || prev.type}</div>}
         </div>
-        <div><label className={labelCls}>How it went</label><textarea autoFocus value={notes} onChange={e => setNotes(e.target.value)} rows={4} className="w-full text-[13px] border border-gray-300 rounded p-2.5 outline-none focus:border-blue-500" placeholder="What was discussed and agreed" /></div>
-        <div className="border border-gray-200 rounded p-3 bg-gray-50/60">
-          <label className="flex items-center gap-2 text-[13px] font-medium text-gray-800 cursor-pointer mb-2"><input type="checkbox" checked={planNext} onChange={e => setPlanNext(e.target.checked)} /> Plan the next step</label>
-          {planNext && <NextStepFields value={next} onChange={setNext} types={meta.followupTypes} people={meta.people} />}
-        </div>
+
+        <Step n={1} title="Outcome">
+          <div className="flex flex-wrap gap-1.5">
+            {(QUICK_OUTCOMES[channel] || []).map(o => {
+              const on = outcome === o;
+              const tone = on ? (BAD_OUTCOME.test(o) ? 'bg-red-600 border-red-600 text-white' : GOOD_OUTCOME.test(o) ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-gray-900 border-gray-900 text-white')
+                : (BAD_OUTCOME.test(o) ? 'bg-white border-red-200 text-red-700 hover:bg-red-50' : GOOD_OUTCOME.test(o) ? 'bg-white border-emerald-200 text-emerald-700 hover:bg-emerald-50' : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50');
+              return <button key={o} type="button" onClick={() => pickOutcome(o)} className={'h-8 px-3 text-[12.5px] rounded-full border cursor-pointer transition ' + tone}>{o}</button>;
+            })}
+          </div>
+        </Step>
+
+        <Step n={2} title="How it went">
+          <textarea autoFocus value={notes} onChange={e => setNotes(e.target.value)} rows={4} className="w-full text-[13px] border border-gray-300 rounded-lg p-2.5 outline-none focus:border-gray-500" placeholder="What was discussed and agreed" />
+        </Step>
+
+        <Step n={3} title="Next action" hint="what happens next with this lead">
+          <div className="flex flex-wrap gap-1.5 mb-2">
+            {NEXT_ACTIONS.map(a => <button key={a} type="button" onClick={() => { setNextTouched(true); setNextAction(nextAction === a ? '' : a); }} className={'h-8 px-3 text-[12.5px] rounded-full border cursor-pointer transition ' + (nextAction === a ? 'bg-gray-900 text-white border-gray-900' : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50')}>{a}</button>)}
+          </div>
+          <input value={nextAction} onChange={e => { setNextTouched(true); setNextAction(e.target.value); }} placeholder="Or type it, e.g. Share the ERP demo link" className={inputCls} />
+        </Step>
+
+        <Step n={4} title="Schedule the next step">
+          <div className="rounded-lg border border-gray-200 p-3.5">
+            <label className="flex items-center justify-between cursor-pointer">
+              <span className="text-[13px] text-gray-800">Book the next follow-up now</span>
+              <span className={'w-10 h-6 rounded-full p-0.5 transition ' + (planNext ? 'bg-emerald-600' : 'bg-gray-300')}><input type="checkbox" className="sr-only" checked={planNext} onChange={e => setPlanNext(e.target.checked)} /><span className={'block w-5 h-5 rounded-full bg-white transition-transform ' + (planNext ? 'translate-x-4' : '')} /></span>
+            </label>
+            {planNext && (
+              <div className="mt-3 space-y-3">
+                <div className="flex flex-wrap gap-1.5">
+                  {QUICK_DAYS.map(([l, d]) => <button key={l} type="button" onClick={() => setNext({ ...next, date: addDays(d) })} className={'h-7 px-2.5 text-xs rounded-md border cursor-pointer ' + (next.date === addDays(d) ? 'bg-gray-900 border-gray-900 text-white' : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50')}>{l}</button>)}
+                </div>
+                <NextStepFields value={next} onChange={setNext} types={meta.followupTypes} people={meta.people} compact />
+              </div>
+            )}
+          </div>
+        </Step>
         <ErrorNote text={error} />
       </div>
-    </Modal>
+    </Drawer>
   );
 }
 
+const RESCHEDULE_DAYS = [['Today', 0], ['Tomorrow', 1], ['In 3 days', 3], ['Next week', 7], ['In 2 weeks', 14]];
+const RESCHEDULE_TIMES = ['09:00', '11:00', '14:00', '16:00', '18:00'];
+const RESCHEDULE_REASONS = ['Client asked to call later', 'Client busy', 'Not reachable', 'I am unavailable', 'Waiting for documents'];
+
 export function RescheduleModal({ followup, onClose, onSaved }) {
   const [date, setDate] = useState(addDays(1));
-  const [time, setTime] = useState(followup.time || '11:00');
+  const [time, setTime] = useState(String(followup.time || '11:00').slice(0, 5));
   const [reason, setReason] = useState('');
+  const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const save = async () => {
-    try { await api(`/followups/${followup.id}/reschedule`, { method: 'POST', body: { date, time, reason } }); onSaved(); } catch (e) { setError(e.message); }
+    if (!date) { setError('Choose a date.'); return; }
+    setSaving(true); setError('');
+    try { await api('/followups/' + followup.id + '/reschedule', { method: 'POST', body: { date, time, reason } }); onSaved(); } catch (e) { setError(e.message); setSaving(false); }
   };
+  const nice = (d, t) => (d ? new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short' }) + (t ? ' · ' + t : '') : '—');
+  const chip = (on) => 'h-8 px-3 text-[12.5px] rounded-full border cursor-pointer transition ' + (on ? 'bg-gray-900 border-gray-900 text-white' : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50');
   return (
-    <Modal title={`Reschedule ${followup.type}`} onClose={onClose} width="max-w-md"
-      footer={<><button onClick={onClose} className={btn.ghost}>Cancel</button><button onClick={save} className={btn.primary}>Reschedule</button></>}>
-      <div className="space-y-3">
-        <div className="grid grid-cols-2 gap-2">
-          <div><label className={labelCls}>New date</label><input type="date" value={date} min={ymd()} onChange={e => setDate(e.target.value)} className={inputCls} /></div>
-          <div><label className={labelCls}>Time</label><input type="time" value={time} onChange={e => setTime(e.target.value)} className={inputCls} /></div>
+    <Modal title={'Reschedule ' + (followup.type || 'follow-up')} onClose={onClose} width="max-w-lg"
+      footer={<><button onClick={onClose} className={btn.ghost}>Cancel</button><button onClick={save} disabled={saving} className={btn.primary}>{saving && <Loader2 size={13} className="animate-spin" />} Reschedule</button></>}>
+      <div className="space-y-5">
+        <div className="rounded-lg border border-gray-200 bg-gray-50 p-3.5">
+          <div className="text-[14px] font-semibold text-gray-900 truncate">{followup.name || followup.type}</div>
+          {(followup.company || followup.project) && <div className="text-[12.5px] text-gray-600 truncate">{followup.company || followup.project}</div>}
+          <div className="mt-2.5 flex items-center gap-2 text-[12.5px]">
+            <span className="px-2 py-1 rounded-md bg-white border border-gray-200 text-gray-500 line-through decoration-gray-300">{nice(followup.date, followup.time)}</span>
+            <span className="text-gray-400">→</span>
+            <span className="px-2 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 font-medium">{nice(date, time)}</span>
+          </div>
         </div>
-        <div><label className={labelCls}>Why</label><input value={reason} onChange={e => setReason(e.target.value)} placeholder="Client asked to call next week" className={inputCls} /></div>
+
+        <div>
+          <label className={labelCls}>New date</label>
+          <div className="flex flex-wrap gap-1.5 mb-2">
+            {RESCHEDULE_DAYS.map(([l, d]) => <button key={l} type="button" onClick={() => setDate(addDays(d))} className={chip(date === addDays(d))}>{l}</button>)}
+          </div>
+          <input type="date" value={date} min={ymd()} onChange={e => setDate(e.target.value)} className={inputCls} />
+        </div>
+
+        <div>
+          <label className={labelCls}>Time</label>
+          <div className="flex flex-wrap gap-1.5 mb-2">
+            {RESCHEDULE_TIMES.map(t => <button key={t} type="button" onClick={() => setTime(t)} className={chip(time === t)}>{t}</button>)}
+          </div>
+          <input type="time" value={time} onChange={e => setTime(e.target.value)} className={inputCls} />
+        </div>
+
+        <div>
+          <label className={labelCls}>Why <span className="text-gray-400 font-normal">(optional, kept in the history)</span></label>
+          <div className="flex flex-wrap gap-1.5 mb-2">
+            {RESCHEDULE_REASONS.map(r => <button key={r} type="button" onClick={() => setReason(reason === r ? '' : r)} className={chip(reason === r)}>{r}</button>)}
+          </div>
+          <input value={reason} onChange={e => setReason(e.target.value)} placeholder="Or write your own reason" className={inputCls} />
+        </div>
         <ErrorNote text={error} />
       </div>
     </Modal>

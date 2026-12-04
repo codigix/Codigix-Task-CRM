@@ -133,7 +133,7 @@ export function ServicePicker({ services, value, onChange }) {
                 <span className="flex-1 min-w-0 truncate">{sv.name}</span>
                 <input value={s.qty} onChange={e => setQty(s.id, e.target.value.replace(/\D/g, ''))} className="w-14 h-7 border border-gray-300 rounded px-2 text-right" aria-label={`Quantity of ${sv.name}`} />
                 <span className="w-24 text-[11px] text-gray-500 truncate">{sv.unit ? `${sv.unit}${s.qty === 1 ? '' : 's'}` : 'job'}{sv.billing === 'monthly' ? ' / month' : ''}</span>
-                <input value={s.amount != null ? s.amount : lineAmount(sv, s.qty, s)} onChange={e => setAmount(s.id, e.target.value.replace(/[^d.]/g, ''))} title="Edit the amount for this line" className={`w-28 h-7 border rounded px-2 text-right tabular-nums ${s.amount != null ? 'border-amber-400 bg-amber-50' : 'border-gray-300'}`} aria-label={`Amount for ${sv.name}`} />
+                <input value={s.amount != null ? s.amount : lineAmount(sv, s.qty, s)} onChange={e => setAmount(s.id, e.target.value.replace(/[^0-9.]/g, ''))} title="Edit the amount for this line" className={`w-28 h-7 border rounded px-2 text-right tabular-nums ${s.amount != null ? 'border-amber-400 bg-amber-50' : 'border-gray-300'}`} aria-label={`Amount for ${sv.name}`} />
               </div>
             );
           })}

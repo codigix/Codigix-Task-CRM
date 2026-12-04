@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Inbox, Briefcase, Trophy, Wallet, AlertTriangle, CalendarClock, FileText, Plus, CheckCircle2, Phone, Video, Mail, MessageCircle, Clock,
-  ArrowRight, Receipt, PauseCircle, Target
+  ArrowRight, Receipt, PauseCircle, Target, RefreshCw, Users, CalendarDays
 } from 'lucide-react';
 import { useSalesBase, useSalesMeta, money, fmtDate, fmtWhen, btn, CompleteFollowupModal, ymd } from './salesShared';
 import { desk, Loading, PageHead, Segmented, Kpi, Card, EmptyNote, TargetBar, TrendBars, HBars, shortMoney } from './deskShared';
@@ -33,7 +33,14 @@ export default function SalesHomePage() {
   // Managers start on the team view, everyone else on their own.
   useEffect(() => { if (meta && scope === null) setScope(meta.me?.isManager ? 'team' : 'mine'); }, [meta, scope]);
 
-  if (!data) return <Loading error={error} text="Loading your sales day…" />;
+  if (error && !data) return <Loading error={error} />;
+  if (!data) return (
+    <div className="p-5 bg-[#F8FAFC] min-h-screen" aria-busy="true">
+      <div className="h-7 w-64 rounded bg-gray-200 animate-pulse mb-5" />
+      <div className="grid grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6 gap-3 mb-4">{[0, 1, 2, 3, 4, 5].map(n => <div key={n} className="h-[78px] rounded border border-gray-200 bg-white animate-pulse" />)}</div>
+      <div className="grid xl:grid-cols-[1.25fr_1fr] gap-4"><div className="space-y-4">{[0, 1, 2].map(n => <div key={n} className="h-48 rounded border border-gray-200 bg-white animate-pulse" />)}</div><div className="space-y-4">{[0, 1, 2].map(n => <div key={n} className="h-48 rounded border border-gray-200 bg-white animate-pulse" />)}</div></div>
+    </div>
+  );
   const k = data.kpis;
   const open = (link) => {
     if (link.lead) navigate(`${base}/enquiry/${link.lead}`);
@@ -51,10 +58,27 @@ export default function SalesHomePage() {
     <div className="p-5 bg-[#F8FAFC] min-h-screen font-sans text-gray-900">
       <PageHead title={`${hello}${first ? `, ${first}` : ''}`} sub={`${now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })} · ${data.scope === 'team' ? 'whole sales team' : 'your enquiries, deals and billing'}`}>
         {data.isManager && <Segmented value={data.scope} onChange={setScope} options={[['mine', 'Mine'], ['team', 'Team']]} />}
+        <button onClick={load} className={btn.ghost} title="Refresh"><RefreshCw size={13} /></button>
         <button onClick={() => navigate(`${base}/pipeline?tab=leads&new=1`)} className={btn.primary}><Plus size={13} /> New enquiry</button>
       </PageHead>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 mb-4">
+      {/* Month progress + quick links */}
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4 bg-white border border-gray-200 rounded px-3 py-2">
+        <div className="flex items-center gap-3 text-[12px] text-gray-600 min-w-[220px]">
+          <CalendarDays size={14} className="text-gray-400" />
+          <span>Day <b className="text-gray-900">{now.getDate()}</b> of {daysInMonth}</span>
+          <span className="flex-1 h-1.5 w-28 rounded bg-gray-100 overflow-hidden"><span className="block h-full bg-gray-800" style={{ width: `${Math.round(pace * 100)}%` }} /></span>
+          <span>{Math.round(pace * 100)}% of the month gone</span>
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button onClick={() => navigate(`${base}/agenda`)} className={btn.ghost}><CalendarClock size={13} /> Follow-ups</button>
+          <button onClick={() => navigate(`${base}/quotes`)} className={btn.ghost}><FileText size={13} /> Quotations</button>
+          <button onClick={() => navigate(`${base}/invoices`)} className={btn.ghost}><Receipt size={13} /> Invoices</button>
+          <button onClick={() => navigate(`${base}/customers`)} className={btn.ghost}><Users size={13} /> Customers</button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6 gap-3 mb-4">
         <Kpi icon={Inbox} tone="text-sky-600" label="Open enquiries" value={k.openLeads} hint={`${k.newLeadsMonth} new this month`} onClick={() => navigate(`${base}/pipeline?tab=leads`)} />
         <Kpi icon={Briefcase} tone="text-indigo-600" label="Open deals" value={k.openDeals} hint={`${money(k.pipelineValue)} · weighted ${shortMoney(k.weightedValue)}`} onClick={() => navigate(`${base}/pipeline?tab=deals`)} />
         <Kpi icon={FileText} tone="text-blue-600" label="Quotations with client" value={k.quotesAwaitingClient} hint={`${k.quotesToSend} ready to send · ${k.quotesPendingApproval} for approval`} onClick={() => navigate(`${base}/quotes`)} />
@@ -84,6 +108,25 @@ export default function SalesHomePage() {
               </ul>
             )}
           </Card>
+
+          {data.upcoming?.length > 0 && (
+            <Card title="Coming up" action={<span className="text-[11.5px] text-gray-500">next {data.upcoming.length}</span>} pad={false}>
+              <ul className="divide-y divide-gray-100">
+                {data.upcoming.map(a => {
+                  const Icon = TYPE_ICON[a.type] || CalendarClock;
+                  return (
+                    <li key={a.id} className="px-4 py-2 flex items-center gap-3">
+                      <span className="w-8 h-8 rounded bg-gray-50 text-gray-500 flex items-center justify-center shrink-0"><Icon size={14} /></span>
+                      <button onClick={() => open(a.dealId ? { deal: a.dealId } : { lead: a.leadId })} className="min-w-0 flex-1 text-left cursor-pointer">
+                        <div className="text-[13px] font-medium text-gray-900 truncate">{a.type} · {a.name}</div>
+                        <div className="text-[11.5px] text-gray-500 truncate">{fmtDate(a.date)}{a.time ? ` at ${a.time}` : ''}{a.subject ? ` · ${a.subject}` : ''}</div>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </Card>
+          )}
 
           <Card title={`Needs attention${data.attentionTotal > data.attention.length ? ` (${data.attentionTotal})` : ''}`} pad={false}>
             {data.attention.length === 0 ? <EmptyNote>All clear: every enquiry and deal has a next step.</EmptyNote> : (

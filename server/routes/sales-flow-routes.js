@@ -148,6 +148,9 @@ module.exports = function setupSalesFlowRoutes(app, pool) {
       ['city', 'VARCHAR(100) NULL'], ['state', 'VARCHAR(100) NULL'], ['gstin', 'VARCHAR(20) NULL'],
       ['requirement_services', 'JSON NULL'], ['timeline', 'VARCHAR(120) NULL']
     ]) await addCol('leads', c, d);
+    // A follow-up planned when another was completed points back to it, so the chain reads: previous -> this -> next.
+    await addCol('followups', 'previous_followup_id', 'INT NULL');
+    await addCol('followups', 'next_action', 'VARCHAR(255) NULL');
     // Deals: On Hold, Won value, Lost reason, origin lead
     await addCol('deals', 'on_hold', 'TINYINT(1) NOT NULL DEFAULT 0');
     await addCol('deals', 'hold_until', 'DATE NULL');
@@ -817,6 +820,7 @@ module.exports = function setupSalesFlowRoutes(app, pool) {
       assigned, names.get(assigned) || null, leadId, dealId]);
     await event(req, { leadId, dealId, kind: 'scheduled', title: `${type} scheduled for ${date} ${time.slice(0, 5)}`, body: f.subject || null, meta: { followupId: r.insertId, type, assignedTo: names.get(assigned) } });
     if (assigned !== Number(req.user.id)) notify([assigned], `${type} scheduled for you`, `${f.subject || type} on ${date} at ${time.slice(0, 5)} (by ${req.user.name}).`, null);
+    if (Number(f.previousId)) await pool.query('UPDATE followups SET previous_followup_id = ? WHERE id = ?', [Number(f.previousId), r.insertId]).catch(() => { });
     return r.insertId;
   }
 
@@ -840,14 +844,15 @@ module.exports = function setupSalesFlowRoutes(app, pool) {
       if (!OPEN_FU.includes(f.status)) return res.status(400).json({ error: `This ${String(f.type || 'follow-up').toLowerCase()} is already ${String(f.status).toLowerCase()}.` });
       const outcome = String(req.body?.outcome || '').trim();
       const notes = String(req.body?.notes || '').trim();
+      const nextAction = String(req.body?.nextAction || req.body?.next?.subject || '').trim().slice(0, 255);
       if (!notes && !outcome) return res.status(400).json({ error: 'Write how it went.' });
-      await pool.query("UPDATE followups SET status = 'Completed', outcome = ?, remarks = ?, updated_at = NOW() WHERE id = ?", [outcome.slice(0, 100) || null, notes || null, f.id]);
+      await pool.query("UPDATE followups SET status = 'Completed', outcome = ?, remarks = ?, next_action = ?, updated_at = NOW() WHERE id = ?", [outcome.slice(0, 100) || null, notes || null, nextAction || null, f.id]);
       const channel = /meet|visit|demo/i.test(f.type) ? 'Meeting' : /whatsapp/i.test(f.type) ? 'WhatsApp' : /email/i.test(f.type) ? 'Email' : 'Call';
       await event(req, { leadId: f.lead_id, dealId: f.deal_id, kind: 'communication', title: `${f.type}${outcome ? ` · ${outcome}` : ''}`, body: notes || f.subject, meta: { channel, outcome, followupId: f.id } });
       if (f.lead_id) await pool.query("UPDATE leads SET follow_up_count = COALESCE(follow_up_count, 0) + 1, last_follow_up = NOW(), lead_status = IF(lead_status IN ('New', 'Not Contacted'), 'Contacted', lead_status), updated_at = NOW() WHERE id = ?", [f.lead_id]);
       let nextId = null;
       const n = req.body?.next;
-      if (n && isDay(n.date)) nextId = await createFollowup(req, { leadId: f.lead_id, dealId: f.deal_id, ...n });
+      if (n && isDay(n.date)) nextId = await createFollowup(req, { leadId: f.lead_id, dealId: f.deal_id, ...n, previousId: f.id });
       res.json({ ok: true, nextId });
     } catch (e) { fail(res, e, 'Could not complete it'); }
   });
@@ -885,20 +890,52 @@ module.exports = function setupSalesFlowRoutes(app, pool) {
       await ready;
       const mine = req.query.scope !== 'all' || !isMgr(req);
       const uid = Number(req.user.id);
-      const rows = await q(`SELECT f.*, l.lead_name, l.phone AS lead_phone, l.email AS lead_email, l.lead_status, d.deal_name, d.deal_stage, c.company_name, c.phone AS company_phone
-        FROM followups f LEFT JOIN leads l ON l.id = f.lead_id LEFT JOIN deals d ON d.id = f.deal_id LEFT JOIN companies c ON c.id = d.company_id
+      const rows = await q(`SELECT f.*, l.lead_name, l.phone AS lead_phone, l.email AS lead_email, l.lead_status, d.deal_name, d.deal_stage, d.deal_value, d.expected_close_date, c.company_name, c.phone AS company_phone,
+          COALESCE(l.project_name, l2.project_name) AS req_project, COALESCE(l.requirement_services, l2.requirement_services) AS req_services,
+          COALESCE(l.timeline, l2.timeline) AS req_timeline, COALESCE(l.value, l2.value) AS req_value, COALESCE(l.company, l2.company) AS req_company
+        FROM followups f LEFT JOIN leads l ON l.id = f.lead_id LEFT JOIN deals d ON d.id = f.deal_id LEFT JOIN leads l2 ON l2.id = d.lead_id LEFT JOIN companies c ON c.id = d.company_id
         WHERE (f.lead_id IS NOT NULL OR f.deal_id IS NOT NULL) AND (f.status IN (?) OR (f.status = 'Completed' AND f.updated_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)))
         ${mine ? 'AND f.assigned_to = ?' : ''} ORDER BY f.scheduled_date, f.scheduled_time`, mine ? [OPEN_FU, uid] : [OPEN_FU]);
       const names = await usersById();
       const now = new Date(); const today = ymd(now);
+      // Every follow-up of the same enquiries / deals, to link each row to the one before and the one after it.
+      const leadIds = [...new Set(rows.map(r => r.lead_id).filter(Boolean))]; const dealIds = [...new Set(rows.map(r => r.deal_id).filter(Boolean))];
+      let chain = [];
+      if (leadIds.length || dealIds.length) {
+        chain = await q(
+          "SELECT id, lead_id, deal_id, type, subject, scheduled_date, scheduled_time, status, outcome, remarks, next_action, previous_followup_id FROM followups WHERE status <> 'Cancelled' AND (" +
+          [leadIds.length ? 'lead_id IN (?)' : null, dealIds.length ? 'deal_id IN (?)' : null].filter(Boolean).join(' OR ') + ')',
+          [leadIds.length ? leadIds : null, dealIds.length ? dealIds : null].filter(Boolean));
+      }
+      const when = (x) => ymd(x.scheduled_date) + ' ' + String(x.scheduled_time || '00:00').slice(0, 5);
+      const entityKey = (x) => (x.deal_id ? 'd' + x.deal_id : 'l' + x.lead_id);
+      const byEntity = new Map();
+      chain.forEach(x => { const k = entityKey(x); if (!byEntity.has(k)) byEntity.set(k, []); byEntity.get(k).push(x); });
+      byEntity.forEach(list => list.sort((a, b) => a.id - b.id));
+      const byId = new Map(chain.map(x => [x.id, x]));
+      const brief = (x) => (x ? { id: x.id, code: 'FU-' + String(x.id).padStart(3, '0'), type: x.type, subject: x.subject || '', date: ymd(x.scheduled_date), time: String(x.scheduled_time || '').slice(0, 5), status: x.status, outcome: x.outcome || '', remarks: x.remarks || '', nextAction: x.next_action || '' } : null);
+      const previousOf = (f) => {
+        if (f.previous_followup_id && byId.get(f.previous_followup_id)) return byId.get(f.previous_followup_id);
+        const list = byEntity.get(entityKey(f)) || []; const i = list.findIndex(x => x.id === f.id);
+        return i > 0 ? list[i - 1] : null;
+      };
+      const nextOf = (f) => {
+        const linked = chain.find(x => x.previous_followup_id === f.id);
+        if (linked) return linked;
+        const list = byEntity.get(entityKey(f)) || []; const i = list.findIndex(x => x.id === f.id);
+        return i >= 0 && i < list.length - 1 ? list[i + 1] : null;
+      };
       const items = rows.map(f => {
         const date = ymd(f.scheduled_date); const time = String(f.scheduled_time || '').slice(0, 5);
         const open = OPEN_FU.includes(f.status);
         return {
-          id: f.id, type: f.type, subject: f.subject, notes: f.description, date, time, status: f.status, outcome: f.outcome, remarks: f.remarks,
+          id: f.id, code: 'FU-' + String(f.id).padStart(3, '0'), nextAction: f.next_action || '', previous: brief(previousOf(f)), next: brief(nextOf(f)), type: f.type, subject: f.subject, notes: f.description, date, time, status: f.status, outcome: f.outcome, remarks: f.remarks,
           meetingLink: f.meeting_link, location: f.meeting_location, priority: f.priority,
           assignedTo: f.assigned_to, assignedName: f.assigned_to_name || names.get(Number(f.assigned_to)) || '',
-          leadId: f.lead_id, dealId: f.deal_id, name: f.deal_name || f.lead_name || '', company: f.company_name || '',
+          leadId: f.lead_id, dealId: f.deal_id, name: f.deal_name || f.lead_name || '', company: f.company_name || f.req_company || '',
+          project: f.req_project || (f.deal_name || ''), services: cleanReqServices(parseJson(f.req_services, [])),
+          deadline: f.expected_close_date ? ymd(f.expected_close_date) : '', timeline: f.req_timeline || '',
+          value: Number(f.deal_value) || Number(f.req_value) || 0,
           phone: f.lead_phone || f.company_phone || '', email: f.lead_email || '', stage: f.deal_stage || f.lead_status || '',
           bucket: !open ? 'done' : date < today || (date === today && new Date(`${date}T${time || '23:59'}`) < now) ? 'overdue' : date === today ? 'today' : 'upcoming'
         };

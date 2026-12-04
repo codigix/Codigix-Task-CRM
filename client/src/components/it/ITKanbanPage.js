@@ -261,7 +261,8 @@ const AlertTriangleIcon = ({ size = 16, className = "" }) => (
 
 const DEPARTMENT_KANBAN_COLUMNS = {
   'IT': ['LAST MONTH PENDING', 'TO DO', 'IN PROGRESS', 'ON HOLD', 'IN REVIEW', 'TESTING', 'DONE'],
-  'Marketing': ['LAST MONTH PENDING', 'TO DO', 'IN PROGRESS', 'ON HOLD', 'IN REVIEW', 'TESTING', 'DONE']
+  'Marketing': ['LAST MONTH PENDING', 'TO DO', 'IN PROGRESS', 'ON HOLD', 'IN REVIEW', 'TESTING', 'DONE'],
+  'Sales': ['LAST MONTH PENDING', 'TO DO', 'IN PROGRESS', 'ON HOLD', 'IN REVIEW', 'TESTING', 'DONE']
 };
 
 // "Under discussion / on hold": work is paused, so the card shows no progress and the
@@ -325,6 +326,7 @@ const ITKanbanPage = ({ department }) => {
   const path = window.location.pathname.toLowerCase();
   const currentDept = department || (
     path.includes('/marketing') ? 'Marketing' :
+      path.includes('/sales/') ? 'Sales' :
       path.includes('/seo-gmb') ? 'Marketing' :
         'IT'
   );
@@ -337,7 +339,7 @@ const ITKanbanPage = ({ department }) => {
   const [isCompletingSprint, setIsCompletingSprint] = useState(false);
   const [completeAll, setCompleteAll] = useState(false); // the dialog opened from "Complete all"
   const [showSprintDetails, setShowSprintDetails] = useState(false);
-  const workspaceBase = `/${currentDept.toLowerCase() === 'marketing' ? 'marketing' : 'it'}/${designation}/${username}`;
+  const workspaceBase = `/${['marketing', 'sales'].includes(currentDept.toLowerCase()) ? currentDept.toLowerCase() : 'it'}/${designation}/${username}`;
 
   // Board vocabulary (issue types, prefix, spaces) comes from the department config so the
   // Marketing board shows Campaign/Design/Video/Content instead of IT's Story/Bug/Test.
@@ -823,6 +825,7 @@ const ITKanbanPage = ({ department }) => {
 
   useLiveRefresh(['work'], () => fetchKanbanData());
 
+  const issuesGate = useRef({ loaded: false });
   const fetchKanbanData = () => {
     const bust = Date.now();
     const deptParam = 'ALL';
@@ -838,7 +841,7 @@ const ITKanbanPage = ({ department }) => {
       .catch(err => console.error('Error fetching active sprints:', err));
 
     // Cards appear as each page of tickets arrives instead of after the whole list.
-    loadIssuesProgressively(API_BASE_URL, (rows) => setAllRawIssues(rows))
+    loadIssuesProgressively(API_BASE_URL, (rows) => setAllRawIssues(rows), { gate: issuesGate.current })
       .catch(err => console.error('Error fetching kanban data:', err));
   };
 
@@ -855,11 +858,25 @@ const ITKanbanPage = ({ department }) => {
       .catch(err => console.error('Error fetching projects for kanban filter:', err));
 
     // Fetch users list for assignee filter
-    fetch(API_BASE_URL + '/users')
+    fetch(API_BASE_URL + '/users' + (currentDept === 'Sales' ? '?limit=1000' : ''))
       .then(res => res.json())
       .then(data => {
         const list = Array.isArray(data?.value) ? data.value : (Array.isArray(data) ? data : []);
-        setUsersList(list);
+        // The Sales board lists only the Sales team, never people from other departments.
+        if (currentDept !== 'Sales') { setUsersList(list); return; }
+        // Sales board: people in the Sales department plus everyone on a Sales team created in Admin.
+        const inSalesDept = (u) => /sales/i.test(String(u.department || ''));
+        setUsersList(list.filter(inSalesDept));
+        fetch(API_BASE_URL + '/teams')
+          .then(r => r.json())
+          .then(async (teams) => {
+            const salesTeams = (Array.isArray(teams) ? teams : []).filter(t => /sales/i.test(String(t.name || '')) || /sales/i.test(String(t.department_name || '')));
+            const ids = new Set();
+            salesTeams.forEach(t => { if (t.manager_id) ids.add(Number(t.manager_id)); });
+            await Promise.all(salesTeams.map(t => fetch(API_BASE_URL + '/teams/' + t.id + '/members').then(r => r.json()).then(m => (Array.isArray(m) ? m : []).forEach(x => ids.add(Number(x.user_id)))).catch(() => { })));
+            if (ids.size) setUsersList(list.filter(u => inSalesDept(u) || ids.has(Number(u.id))));
+          })
+          .catch(() => { });
       })
       .catch(err => console.error('Error fetching users for kanban filter:', err));
   }, [currentDept, isManager, user?.role, designation]);

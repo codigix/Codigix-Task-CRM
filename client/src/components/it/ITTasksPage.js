@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { loadIssuesProgressively } from '../../utils/progressiveIssues';
 import { useParams } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
@@ -147,9 +147,10 @@ const ITTasksPage = () => {
 
   useLiveRefresh(['work'], () => fetchTasks());
 
+  const issuesGate = useRef({ loaded: false });
   const fetchTasks = async () => {
     try {
-      await loadIssuesProgressively(API_BASE_URL, (rows) => setTasks(rows));
+      await loadIssuesProgressively(API_BASE_URL, (rows) => setTasks(rows), { gate: issuesGate.current });
     } catch (err) {
       console.error('Error fetching tasks', err);
     }

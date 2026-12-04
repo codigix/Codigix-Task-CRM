@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { loadIssuesProgressively } from '../../utils/progressiveIssues';
 import { useParams } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
@@ -348,8 +348,9 @@ const UniversalKanbanPage = ({ department = 'IT' }) => {
 
   useLiveRefresh(['work'], () => fetchKanbanData());
 
+  const issuesGate = useRef({ loaded: false });
   const fetchKanbanData = () => {
-    loadIssuesProgressively(API_BASE_URL, (rows) => setAllRawIssues(rows))
+    loadIssuesProgressively(API_BASE_URL, (rows) => setAllRawIssues(rows), { gate: issuesGate.current })
       .catch(err => console.error('Error fetching kanban data:', err));
   };
 
