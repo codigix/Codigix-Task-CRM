@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { loadIssuesProgressively } from '../../utils/progressiveIssues';
 import { createPortal } from 'react-dom';
 import { useParams, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
@@ -836,11 +837,8 @@ const ITKanbanPage = ({ department }) => {
       })
       .catch(err => console.error('Error fetching active sprints:', err));
 
-    fetch(`${API_BASE_URL}/it-kanban/issues?_t=${bust}`, { cache: 'no-store' })
-      .then(res => res.json())
-      .then(data => {
-        setAllRawIssues(Array.isArray(data) ? data : []);
-      })
+    // Cards appear as each page of tickets arrives instead of after the whole list.
+    loadIssuesProgressively(API_BASE_URL, (rows) => setAllRawIssues(rows))
       .catch(err => console.error('Error fetching kanban data:', err));
   };
 

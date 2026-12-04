@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Plus, Search, Receipt, Wallet, AlertTriangle, FileText, Download } from 'lucide-react';
 import { useSalesBase, money, money2, fmtDate, Badge, Modal, inputCls, labelCls, btn, ErrorNote, dayOf } from './salesShared';
 import { desk, Loading, PageHead, Segmented, Kpi, Chips, INVOICE_STATUS_STYLE, downloadCsv, invoicePdfUrl } from './deskShared';
+import Select from './Select';
 
 /**
  * Invoices: Draft -> Sent -> Partially Paid -> Paid, Overdue after the due date. Invoices are
@@ -23,7 +24,7 @@ function NewInvoiceModal({ onClose, onCreated }) {
       <div className="space-y-3">
         <p className="text-[12px] text-gray-600">Billing an accepted quotation? Open it and use “Create invoice”: the lines and GST carry over. Use this for work with no quotation.</p>
         <div><label className={labelCls}>Customer</label>
-          <select value={companyId} onChange={e => setCompanyId(e.target.value)} className={inputCls}><option value="">Choose…</option>{customers.map(c => <option key={c.id} value={c.id}>{c.name.trim()}</option>)}</select></div>
+          <Select value={companyId} onChange={e => setCompanyId(e.target.value)} className={inputCls}><option value="">Choose…</option>{customers.map(c => <option key={c.id} value={c.id}>{c.name.trim()}</option>)}</Select></div>
         <ErrorNote text={error} />
       </div>
     </Modal>

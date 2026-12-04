@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { Wallet, ArrowLeft, Phone, Mail, MapPin, Plus, Pencil, Trash2, Download, Receipt, Building2, CalendarClock, FileText, Briefcase, Inbox } from 'lucide-react';
 import { ymd, useSalesBase, useSalesMeta, money, money2, fmtDate, Badge, QUOTE_STATUS_STYLE, LEAD_STATUS_STYLE, stageTone, Timeline, Modal, inputCls, labelCls, btn, ErrorNote, addDays } from './salesShared';
 import { desk, Loading, Kpi, Card, EmptyNote, Chips, INVOICE_STATUS_STYLE, CUSTOMER_TYPE_STYLE, statementPdfUrl, invoicePdfUrl, receiptPdfUrl } from './deskShared';
+import Select from './Select';
 
 /**
  * One customer: contacts, enquiries, deals, quotations, invoices, payments and the whole
@@ -49,7 +50,7 @@ function AdvanceModal({ customer, onClose, onSaved }) {
         <div className="grid grid-cols-2 gap-3">
           <div><label className={labelCls}>Amount (₹) <span className="text-red-600">*</span></label><input autoFocus value={f.amount} onChange={e => set('amount', e.target.value.replace(/[^\d.]/g, ''))} className={inputCls} /></div>
           <div><label className={labelCls}>Received on</label><input type="date" max={ymd()} value={f.date} onChange={e => set('date', e.target.value)} className={inputCls} /></div>
-          <div><label className={labelCls}>Mode</label><select value={f.mode} onChange={e => set('mode', e.target.value)} className={inputCls}>{['Bank transfer', 'UPI', 'Cheque', 'Cash', 'Card', 'Other'].map(m => <option key={m}>{m}</option>)}</select></div>
+          <div><label className={labelCls}>Mode</label><Select value={f.mode} onChange={e => set('mode', e.target.value)} className={inputCls}>{['Bank transfer', 'UPI', 'Cheque', 'Cash', 'Card', 'Other'].map(m => <option key={m}>{m}</option>)}</Select></div>
           <div><label className={labelCls}>Reference / UTR</label><input value={f.reference} onChange={e => set('reference', e.target.value)} className={inputCls} /></div>
         </div>
         <ErrorNote text={error} />
@@ -74,7 +75,7 @@ function EditCustomerModal({ customer, onClose, onSaved }) {
         ))}
         <div className="col-span-2"><label className={labelCls}>Address</label><input value={f.address || ''} onChange={e => set('address', e.target.value)} className={inputCls} /></div>
         <div className="col-span-2"><label className={labelCls}>Notes</label><textarea value={f.notes || ''} onChange={e => set('notes', e.target.value)} rows={3} className="w-full text-[13px] border border-gray-300 rounded p-2.5 outline-none focus:border-blue-500" /></div>
-        <div><label className={labelCls}>Status</label><select value={f.status} onChange={e => set('status', e.target.value)} className={inputCls}><option>Active</option><option>Inactive</option><option>Prospect</option></select></div>
+        <div><label className={labelCls}>Status</label><Select value={f.status} onChange={e => set('status', e.target.value)} className={inputCls}><option>Active</option><option>Inactive</option><option>Prospect</option></Select></div>
         <div className="col-span-2"><ErrorNote text={error} /></div>
       </div>
     </Modal>
@@ -94,8 +95,8 @@ function NewDealModal({ customer, meta, onClose, onSaved }) {
         <div className="grid grid-cols-2 gap-3">
           <div><label className={labelCls}>Expected value (₹)</label><input value={f.deal_value} onChange={e => set('deal_value', e.target.value.replace(/[^\d.]/g, ''))} className={inputCls} /></div>
           <div><label className={labelCls}>Expected close</label><input type="date" value={f.expected_close_date} onChange={e => set('expected_close_date', e.target.value)} className={inputCls} /></div>
-          <div><label className={labelCls}>Stage</label><select value={f.stage} onChange={e => set('stage', e.target.value)} className={inputCls}>{meta.stages.filter(s => !/^(won|lost)$/i.test(s.name)).map(s => <option key={s.id}>{s.name}</option>)}</select></div>
-          <div><label className={labelCls}>Owner</label><select value={f.assignee_id} onChange={e => set('assignee_id', e.target.value)} className={inputCls}><option value="">Me</option>{meta.people.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></div>
+          <div><label className={labelCls}>Stage</label><Select value={f.stage} onChange={e => set('stage', e.target.value)} className={inputCls}>{meta.stages.filter(s => !/^(won|lost)$/i.test(s.name)).map(s => <option key={s.id}>{s.name}</option>)}</Select></div>
+          <div><label className={labelCls}>Owner</label><Select value={f.assignee_id} onChange={e => set('assignee_id', e.target.value)} className={inputCls}><option value="">Me</option>{meta.people.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</Select></div>
         </div>
         <div><label className={labelCls}>What is it about</label><textarea value={f.description} onChange={e => set('description', e.target.value)} rows={3} className="w-full text-[13px] border border-gray-300 rounded p-2.5 outline-none focus:border-blue-500" /></div>
         <ErrorNote text={error} />

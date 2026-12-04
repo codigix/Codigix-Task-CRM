@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { loadIssuesProgressively } from '../../utils/progressiveIssues';
 import { useParams } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import {
@@ -148,11 +149,7 @@ const ITTasksPage = () => {
 
   const fetchTasks = async () => {
     try {
-      const res = await fetch(`${API_BASE_URL}/it-kanban/issues?_t=${Date.now()}`, { cache: 'no-store' });
-      if (res.ok) {
-        const data = await res.json();
-        setTasks(data);
-      }
+      await loadIssuesProgressively(API_BASE_URL, (rows) => setTasks(rows));
     } catch (err) {
       console.error('Error fetching tasks', err);
     }

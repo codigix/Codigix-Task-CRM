@@ -8,6 +8,7 @@ import { api, pdfUrl, useSalesBase, useSalesMeta, money2, fmtDate, fmtWhen, Badg
 import { ItemsTable, TotalsCard, ClientFields, totalsOf, blankItem } from './LineItems';
 import { RetainerPanel, ProjectPanel, SectionsEditor, ScopePreview, BillingCard } from './PlanPanels';
 import { itemsFromServices, suggestFormat, originText, FORMAT_INFO } from './enquiryShared';
+import Select from './Select';
 
 /** What a revision changed compared with the version it replaced: lines added, removed or re-priced, and the total. */
 function RevisionChanges({ previous, items, total, onOpen }) {
@@ -285,9 +286,9 @@ export default function QuotationEditorPage() {
               <div className="grid grid-cols-[110px_1fr] items-center gap-2"><label className="text-[12px] text-gray-500">Date</label><input type="date" disabled={!editable} value={form.date} onChange={e => setF('date', e.target.value)} className={`${inputCls} disabled:bg-gray-50`} /></div>
               <div className="grid grid-cols-[110px_1fr] items-center gap-2"><label className="text-[12px] text-gray-500">Valid until</label><input type="date" disabled={!editable} value={form.validUntil} onChange={e => setF('validUntil', e.target.value)} className={`${inputCls} disabled:bg-gray-50`} /></div>
               <div className="grid grid-cols-[110px_1fr] items-center gap-2"><label className="text-[12px] text-gray-500">GST</label>
-                <select disabled={!editable} value={form.gstMode} onChange={e => setF('gstMode', e.target.value)} className={`${inputCls} disabled:bg-gray-50`}>
+                <Select disabled={!editable} value={form.gstMode} onChange={e => setF('gstMode', e.target.value)} className={`${inputCls} disabled:bg-gray-50`}>
                   <option value="intra">CGST + SGST (same state)</option><option value="inter">IGST (other state)</option>
-                </select></div>
+                </Select></div>
             </div>
           </div>
 

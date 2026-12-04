@@ -45,6 +45,7 @@ const corsOptions = {
   optionsSuccessStatus: 200,
 };
 
+app.use(require('compression')({ threshold: 1024 })); // gzip JSON responses: big lists shrink ~10x
 app.use(cors(corsOptions));
 app.use(express.json({ limit: '50mb' }));
 app.use(bodyParser.json({ limit: '50mb' }));
@@ -658,6 +659,8 @@ const server = app.listen(PORT, async () => {
   console.log(`🔐 CORS Allowed: ${process.env.CORS_ORIGIN}`);
   console.log('================================================');
   await testConnection();
+  // Add missing lookup indexes in the background (skips anything that already exists).
+  setTimeout(() => require('./services/ensureIndexes')(pool).catch(() => {}), 15 * 1000);
   
   // Reminders and alerts go out through the in-app notification system.
   automationService.setNotifier(app.locals.createNotification);

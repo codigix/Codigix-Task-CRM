@@ -2,6 +2,8 @@ import React from 'react';
 import { CheckCircle2, Circle, Repeat, Hammer, ListChecks } from 'lucide-react';
 import { money, inputCls, labelCls } from './salesShared';
 import { slabRate, itemFromService } from './LineItems';
+import Select from './Select';
+import MultiSelect from './MultiSelect';
 
 /**
  * Enquiry intake shared by the "New enquiry" form, the enquiry page and the quotation editor:
@@ -35,7 +37,7 @@ export function SourceFields({ value, onChange, compact }) {
   return (
     <div className={`grid ${compact ? 'grid-cols-1' : 'grid-cols-2'} gap-3`}>
       <div><label className={labelCls}>Source <span className="text-red-600">*</span></label>
-        <select value={v.lead_source || 'Website'} onChange={e => set('lead_source', e.target.value)} className={inputCls}>{SOURCES.map(s => <option key={s}>{s}</option>)}</select></div>
+        <Select value={v.lead_source || 'Website'} onChange={e => set('lead_source', e.target.value)} className={inputCls}>{SOURCES.map(s => <option key={s}>{s}</option>)}</Select></div>
       <div><label className={labelCls}>{detailLabel}</label><input value={v.source_detail || ''} onChange={e => set('source_detail', e.target.value)} placeholder={detailHint} className={inputCls} /></div>
       {v.lead_source === 'Referral' && <>
         <div><label className={labelCls}>Referred by <span className="text-red-600">*</span></label><input value={v.referral_name || ''} onChange={e => set('referral_name', e.target.value)} placeholder="Name of the person or company" className={inputCls} /></div>
@@ -89,40 +91,38 @@ export function ClientIntakeFields({ value, onChange }) {
   );
 }
 
-const lineAmount = (sv, qty) => slabRate(sv, qty) * qty;
+// A typed amount (s.amount) overrides the catalogue price for that line.
+const lineAmount = (sv, qty, s) => (s && s.amount != null && s.amount !== '' ? Number(s.amount) || 0 : slabRate(sv, qty) * qty);
 /** One-time and monthly totals (before GST) of the services asked for. */
 export const estimateOf = (selected, services) => (selected || []).reduce((acc, s) => {
   const sv = services.find(x => x.id === s.id);
   if (!sv) return acc;
-  acc[sv.billing === 'monthly' ? 'monthly' : 'oneTime'] += lineAmount(sv, s.qty);
+  acc[sv.billing === 'monthly' ? 'monthly' : 'oneTime'] += lineAmount(sv, s.qty, s);
   return acc;
 }, { oneTime: 0, monthly: 0 });
 /** Expected value of the enquiry: one-time work plus a 6-month retainer (the quotation's default period). */
 export const RETAINER_MONTHS = 6;
+/** "Requirement in one line" written from the services picked, e.g. "ERP development (custom) – 5 modules + GMB management". */
+export const requirementLineOf = (selected, services) => (selected || []).map(s => {
+  const sv = services.find(x => x.id === s.id);
+  if (!sv) return '';
+  return s.qty > 1 && sv.unit ? `${sv.name} – ${s.qty} ${sv.unit}s` : sv.name;
+}).filter(Boolean).join(' + ');
 export const expectedValueOf = (selected, services) => { const e = estimateOf(selected, services); return Math.round(e.oneTime + e.monthly * RETAINER_MONTHS); };
 
 /** Pick the services the client asked for, with quantities; grouped like Sales Settings. */
 export function ServicePicker({ services, value, onChange }) {
   const selected = value || [];
-  const byCat = services.reduce((m, s) => { (m[s.category] = m[s.category] || []).push(s); return m; }, {});
-  const has = (id) => selected.some(x => x.id === id);
-  const toggle = (sv) => onChange(has(sv.id) ? selected.filter(x => x.id !== sv.id) : [...selected, { id: sv.id, qty: sv.defaultQty || 1 }]);
-  const setQty = (id, qty) => onChange(selected.map(x => (x.id === id ? { ...x, qty: Math.max(1, parseInt(qty, 10) || 1) } : x)));
+  const setQty = (id, qty) => onChange(selected.map(x => (x.id === id ? { id: x.id, qty: Math.max(1, parseInt(qty, 10) || 1) } : x))); // new quantity: back to the list price
+  const setAmount = (id, v) => onChange(selected.map(x => { if (x.id !== id) return x; const { amount, ...rest } = x; return v === '' ? rest : { ...rest, amount: Number(v) }; }));
   const est = estimateOf(selected, services);
   if (!services.length) return <div className="text-[12px] text-gray-500">No services in Sales Settings yet. Describe the requirement below.</div>;
   return (
     <div className="space-y-2.5">
-      {Object.entries(byCat).map(([cat, list]) => (
-        <div key={cat}>
-          <div className="text-[11px] font-semibold text-gray-500 mb-1">{cat}</div>
-          <div className="flex flex-wrap gap-1.5">
-            {list.map(sv => (
-              <button key={sv.id} type="button" onClick={() => toggle(sv)}
-                className={`h-7 px-2.5 text-xs rounded border cursor-pointer ${has(sv.id) ? 'bg-gray-900 text-white border-gray-900' : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'}`}>{sv.name}</button>
-            ))}
-          </div>
-        </div>
-      ))}
+      <MultiSelect className={inputCls} placeholder="Select services (search and tick several)"
+        options={services.map(sv => ({ value: sv.id, label: sv.name, group: sv.category }))}
+        value={selected.map(x => x.id)}
+        onChange={(ids) => onChange(ids.map(id => selected.find(x => x.id === id) || { id, qty: services.find(x => x.id === id)?.defaultQty || 1 }))} />
       {selected.length > 0 && (
         <div className="border border-gray-200 rounded divide-y divide-gray-100 bg-white">
           {selected.map(s => {
@@ -133,14 +133,14 @@ export function ServicePicker({ services, value, onChange }) {
                 <span className="flex-1 min-w-0 truncate">{sv.name}</span>
                 <input value={s.qty} onChange={e => setQty(s.id, e.target.value.replace(/\D/g, ''))} className="w-14 h-7 border border-gray-300 rounded px-2 text-right" aria-label={`Quantity of ${sv.name}`} />
                 <span className="w-24 text-[11px] text-gray-500 truncate">{sv.unit ? `${sv.unit}${s.qty === 1 ? '' : 's'}` : 'job'}{sv.billing === 'monthly' ? ' / month' : ''}</span>
-                <span className="w-24 text-right tabular-nums text-gray-700">{money(lineAmount(sv, s.qty))}</span>
+                <input value={s.amount != null ? s.amount : lineAmount(sv, s.qty, s)} onChange={e => setAmount(s.id, e.target.value.replace(/[^d.]/g, ''))} title="Edit the amount for this line" className={`w-28 h-7 border rounded px-2 text-right tabular-nums ${s.amount != null ? 'border-amber-400 bg-amber-50' : 'border-gray-300'}`} aria-label={`Amount for ${sv.name}`} />
               </div>
             );
           })}
           <div className="px-2.5 py-1.5 text-[11.5px] text-gray-600 flex flex-wrap justify-end gap-x-3 bg-gray-50">
             {est.oneTime > 0 && <span>One-time ≈ <b className="tabular-nums">{money(est.oneTime)}</b></span>}
             {est.monthly > 0 && <span>Monthly ≈ <b className="tabular-nums">{money(est.monthly)}</b></span>}
-            <span className="text-gray-400">list prices, before GST</span>
+            <span className="text-gray-400">list prices unless edited, before GST</span>
           </div>
         </div>
       )}
@@ -167,7 +167,7 @@ export const suggestFormat = (selected, services) => {
 export const itemsFromServices = (selected, services) => (selected || []).map(s => {
   const sv = services.find(x => x.id === s.id);
   if (!sv) return null;
-  return { ...itemFromService(sv), qty: s.qty, rate: slabRate(sv, s.qty) };
+  return { ...itemFromService(sv), qty: s.qty, rate: s.amount != null ? (Number(s.amount) || 0) / (s.qty || 1) : slabRate(sv, s.qty) };
 }).filter(Boolean);
 
 /**

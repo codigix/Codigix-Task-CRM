@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Download } from 'lucide-react';
 import { useSalesBase, money, money2, fmtDate, btn, inputCls, ymd, dayOf } from './salesShared';
 import { desk, Loading, PageHead, Kpi, Card, Chips, HBars, TrendBars, EmptyNote, downloadCsv } from './deskShared';
+import Select from './Select';
 
 /**
  * Sales reports from the records: the enquiry funnel, where enquiries come from and what they
@@ -46,7 +47,7 @@ export default function SalesReportsPage() {
     <div className="p-5 bg-[#F8FAFC] min-h-screen font-sans text-gray-900">
       <PageHead title="Sales reports" sub={`${fmtDate(data.range.from)} – ${fmtDate(data.range.to)}${data.isManager ? (data.owner ? ` · ${data.people.find(p => p.id === data.owner)?.name || ''}` : ' · whole team') : ' · your numbers'}`}>
         <Chips value={range} onChange={setRange} options={RANGES} />
-        {data.isManager && data.people.length > 1 && <select value={owner} onChange={e => setOwner(e.target.value)} className={`${inputCls} w-44`}><option value="">Whole team</option>{data.people.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select>}
+        {data.isManager && data.people.length > 1 && <Select value={owner} onChange={e => setOwner(e.target.value)} className={`${inputCls} w-44`}><option value="">Whole team</option>{data.people.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</Select>}
         <button onClick={exportCsv} className={btn.ghost}><Download size={13} /> Export</button>
       </PageHead>
 

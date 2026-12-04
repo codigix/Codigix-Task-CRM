@@ -5,6 +5,7 @@ import {
   ArrowRightLeft, FileText, Send, Receipt, Wallet, Trophy, ThumbsDown, RotateCcw, UserCheck, Clock, Video, AlertTriangle, PlusCircle, RefreshCw
 } from 'lucide-react';
 import { API_BASE_URL } from '../../../config/environment';
+import Select from './Select';
 
 /**
  * Shared pieces for the sales flow pages (pipeline, lead / deal workspaces, quotations,
@@ -113,6 +114,29 @@ export function Modal({ title, onClose, children, width = 'max-w-lg', footer }) 
   );
 }
 
+/** Same props as Modal, but opens as a panel sliding in from the right edge. */
+export function Drawer({ title, onClose, children, width = 'max-w-2xl', footer }) {
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+  return (
+    <div className="fixed inset-0 z-[1300] flex justify-end" role="dialog" aria-modal="true">
+      <div className="absolute inset-0 bg-black/30" onClick={onClose} aria-hidden="true" />
+      <div className={`relative w-full ${width} h-full flex flex-col bg-white shadow-2xl`} style={{ animation: 'drawerIn .2s ease-out' }}>
+        <style>{'@keyframes drawerIn{from{transform:translateX(100%)}to{transform:translateX(0)}}'}</style>
+        <div className="px-5 py-3.5 border-b border-gray-200 flex items-center justify-between">
+          <h2 className="text-[15px] font-semibold text-gray-900">{title}</h2>
+          <button onClick={onClose} className="p-1 rounded hover:bg-gray-100 text-gray-500 cursor-pointer" aria-label="Close"><X size={17} /></button>
+        </div>
+        <div className="p-5 overflow-y-auto flex-1">{children}</div>
+        {footer && <div className="px-5 py-3 border-t border-gray-200 flex justify-end gap-2">{footer}</div>}
+      </div>
+    </div>
+  );
+}
+
 export const ErrorNote = ({ text }) => (text ? <div className="text-xs text-red-700 bg-red-50 border border-red-200 rounded px-2.5 py-1.5">{text}</div> : null);
 
 /** Next follow-up fields, reused by "log communication", "complete follow-up" and new leads. */
@@ -122,13 +146,13 @@ export function NextStepFields({ value, onChange, types, people, compact }) {
   return (
     <div className={`grid ${compact ? 'grid-cols-2' : 'grid-cols-2 md:grid-cols-4'} gap-2`}>
       <div><label className={labelCls}>Type</label>
-        <select value={v.type || 'Call'} onChange={e => set('type', e.target.value)} className={inputCls}>{types.map(t => <option key={t}>{t}</option>)}</select></div>
+        <Select value={v.type || 'Call'} onChange={e => set('type', e.target.value)} className={inputCls}>{types.map(t => <option key={t}>{t}</option>)}</Select></div>
       <div><label className={labelCls}>Date</label><input type="date" value={v.date || ''} min={ymd()} onChange={e => set('date', e.target.value)} className={inputCls} /></div>
       <div><label className={labelCls}>Time</label><input type="time" value={v.time || '11:00'} onChange={e => set('time', e.target.value)} className={inputCls} /></div>
       <div><label className={labelCls}>Assign to</label>
-        <select value={v.assignedTo || ''} onChange={e => set('assignedTo', e.target.value)} className={inputCls}>
+        <Select value={v.assignedTo || ''} onChange={e => set('assignedTo', e.target.value)} className={inputCls}>
           <option value="">Me</option>{people.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
-        </select></div>
+        </Select></div>
       <div className={compact ? 'col-span-2' : 'col-span-2 md:col-span-4'}><label className={labelCls}>Purpose</label>
         <input value={v.subject || ''} onChange={e => set('subject', e.target.value)} placeholder="e.g. Share revised quotation, demo of the website" className={inputCls} /></div>
       {/meet|visit|demo/i.test(v.type || '') && (

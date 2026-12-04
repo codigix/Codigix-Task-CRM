@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Plus, Search, Loader2, FileText, Code2, Megaphone, Download } from 'lucide-react';
 import { api, useSalesBase, money, fmtDate, Badge, Modal, inputCls, labelCls, btn, ErrorNote } from './salesShared';
 import { proposalApi, proposalPdfUrl, Loading, PageHead, Segmented, Chips, PROPOSAL_STATUS_STYLE } from './deskShared';
+import Select from './Select';
 
 /**
  * Proposals: slide-style decks for a client (cover, about, summary, modules or services, priced
@@ -39,7 +40,7 @@ function NewProposalModal({ onClose, onCreated, preset }) {
           ))}
         </div>
         <div><label className={labelCls}>Deal</label>
-          <select value={dealId} onChange={e => setDealId(e.target.value)} className={inputCls}><option value="">{deals ? 'Choose…' : 'Loading…'}</option>{(deals || []).map(d => <option key={d.id} value={d.id}>{d.name}{d.company ? ` · ${d.company}` : ''}</option>)}</select>
+          <Select value={dealId} onChange={e => setDealId(e.target.value)} className={inputCls}><option value="">{deals ? 'Choose…' : 'Loading…'}</option>{(deals || []).map(d => <option key={d.id} value={d.id}>{d.name}{d.company ? ` · ${d.company}` : ''}</option>)}</Select>
           <p className="text-[11px] text-gray-500 mt-1">Create the deal first from an enquiry (Convert to deal) or from the customer's page.</p></div>
         <div><label className={labelCls}>Title (optional)</label><input value={title} onChange={e => setTitle(e.target.value)} placeholder="e.g. ERP proposal for Upase Process Equipments" className={inputCls} /></div>
         <ErrorNote text={error} />

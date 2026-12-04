@@ -99,7 +99,13 @@ const planProblem = (data) => {
 const fill = (tpl, vars) => String(tpl || '').replace(/\{(\w+)\}/g, (m, k) => (vars[k] != null ? vars[k] : m));
 /** Services asked for on an enquiry: [{ id, qty }] with ids from the Sales Settings catalog. */
 const cleanReqServices = (list) => (Array.isArray(list) ? list : [])
-  .map(x => ({ id: String(x?.id || '').slice(0, 40), qty: Math.max(1, Math.min(9999, parseInt(x?.qty, 10) || 1)) }))
+  .map(x => {
+    const out = { id: String(x?.id || '').slice(0, 40), qty: Math.max(1, Math.min(9999, parseInt(x?.qty, 10) || 1)) };
+    // An amount typed by the salesperson overrides the catalogue price for that line.
+    const amt = Number(x?.amount);
+    if (x?.amount != null && x.amount !== '' && Number.isFinite(amt) && amt >= 0) out.amount = Math.round(amt * 100) / 100;
+    return out;
+  })
   .filter(x => x.id).slice(0, 30);
 const GSTIN_RE = /^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]$/;
 /** Checks the intake fields shared by create and edit; returns an error message or null. */

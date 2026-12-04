@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronRight, Plus, Trash2 } from 'lucide-react';
 import { inputCls, labelCls, btn } from './salesShared';
+import Select from './Select';
 
 /**
  * The service catalogue managers keep in Sales Settings: what we sell, per unit rate, volume slabs
@@ -23,8 +24,8 @@ function Row({ sv, onChange, onRemove, canEdit }) {
       <tr className={sv.active === false ? 'opacity-50' : ''}>
         <td className="pl-3 py-1.5 w-6"><button onClick={() => setOpen(o => !o)} className="text-gray-400 hover:text-gray-800 cursor-pointer" aria-label="Details">{open ? <ChevronDown size={15} /> : <ChevronRight size={15} />}</button></td>
         <td className="px-1.5 py-1.5"><input disabled={!canEdit} value={sv.name} onChange={e => set({ name: e.target.value })} className={`${cell} font-medium`} /></td>
-        <td className="px-1.5 py-1.5 w-36"><select disabled={!canEdit} value={sv.category} onChange={e => set({ category: e.target.value })} className={cell}>{CATEGORIES.map(c => <option key={c}>{c}</option>)}</select></td>
-        <td className="px-1.5 py-1.5 w-28"><select disabled={!canEdit} value={sv.billing} onChange={e => set({ billing: e.target.value })} className={cell}><option value="monthly">Monthly</option><option value="one-time">One-time</option></select></td>
+        <td className="px-1.5 py-1.5 w-36"><Select disabled={!canEdit} value={sv.category} onChange={e => set({ category: e.target.value })} className={cell}>{CATEGORIES.map(c => <option key={c}>{c}</option>)}</Select></td>
+        <td className="px-1.5 py-1.5 w-28"><Select disabled={!canEdit} value={sv.billing} onChange={e => set({ billing: e.target.value })} className={cell}><option value="monthly">Monthly</option><option value="one-time">One-time</option></Select></td>
         <td className="px-1.5 py-1.5 w-24"><input disabled={!canEdit} value={sv.unit} onChange={e => set({ unit: e.target.value })} placeholder="keyword" className={cell} /></td>
         <td className="px-1.5 py-1.5 w-24"><input disabled={!canEdit} value={sv.rate} onChange={e => set({ rate: e.target.value.replace(/[^\d.]/g, '') })} className={`${cell} text-right`} /></td>
         <td className="px-1.5 py-1.5 w-16"><input disabled={!canEdit} value={sv.defaultQty} onChange={e => set({ defaultQty: e.target.value.replace(/[^\d.]/g, '') })} className={`${cell} text-right`} /></td>

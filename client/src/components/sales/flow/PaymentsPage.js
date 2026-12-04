@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Search, Wallet, Download, Trash2, Plus } from 'lucide-react';
 import { useSalesBase, money, money2, fmtDate, ymd, Modal, inputCls, labelCls, btn, ErrorNote, dayOf } from './salesShared';
 import { desk, Loading, PageHead, Segmented, Kpi, Card, HBars, downloadCsv, receiptPdfUrl, Chips } from './deskShared';
+import Select from './Select';
 
 /**
  * Payments received, newest first, with the receipt for each. Payments are recorded on the
@@ -27,7 +28,7 @@ function PickInvoiceModal({ onClose, onPicked }) {
     <Modal title="Record payment" onClose={onClose} width="max-w-md" footer={<><button onClick={onClose} className={btn.ghost}>Cancel</button><button disabled={!id} onClick={() => onPicked(id)} className={btn.primary}>Continue</button></>}>
       {!list ? <div className="text-sm text-gray-500">Loading…</div> : list.length === 0 ? <div className="text-[13px] text-gray-600">No invoice is waiting for payment. Issue an invoice first (send it or mark it as sent).</div> : (
         <div><label className={labelCls}>Which invoice was paid?</label>
-          <select value={id} onChange={e => setId(e.target.value)} className={inputCls}><option value="">Choose…</option>{list.map(i => <option key={i.id} value={i.id}>{i.number} · {i.company} · due {money2(i.balance)}</option>)}</select></div>
+          <Select value={id} onChange={e => setId(e.target.value)} className={inputCls}><option value="">Choose…</option>{list.map(i => <option key={i.id} value={i.id}>{i.number} · {i.company} · due {money2(i.balance)}</option>)}</Select></div>
       )}
     </Modal>
   );

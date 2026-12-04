@@ -3,6 +3,7 @@ import { Loader2, Save, Eye } from 'lucide-react';
 import { api, inputCls, labelCls, btn, ErrorNote } from './salesShared';
 import ServicesEditor from './ServicesEditor';
 import ProposalSettings from './ProposalSettings';
+import Select from './Select';
 
 /** Letterhead, GST, bank details, quotation and invoice defaults, commission and the client email text. */
 const STATES = ['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Delhi', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal', 'Jammu and Kashmir', 'Ladakh', 'Chandigarh', 'Puducherry'];
@@ -27,7 +28,7 @@ export default function SalesSettingsPage() {
     <div className={opts.wide ? 'md:col-span-2' : ''}>
       <label className={labelCls}>{l}</label>
       {opts.textarea ? <textarea disabled={!canEdit} value={s[group][k] ?? ''} onChange={e => set(group, k, e.target.value)} rows={opts.rows || 3} className="w-full text-[13px] border border-gray-300 rounded p-2.5 outline-none focus:border-blue-500 disabled:bg-gray-50" />
-        : opts.options ? <select disabled={!canEdit} value={s[group][k] ?? ''} onChange={e => set(group, k, e.target.value)} className={`${inputCls} disabled:bg-gray-50`}><option value="">—</option>{opts.options.map(o => <option key={o}>{o}</option>)}</select>
+        : opts.options ? <Select disabled={!canEdit} value={s[group][k] ?? ''} onChange={e => set(group, k, e.target.value)} className={`${inputCls} disabled:bg-gray-50`}><option value="">—</option>{opts.options.map(o => <option key={o}>{o}</option>)}</Select>
           : <input disabled={!canEdit} value={s[group][k] ?? ''} onChange={e => set(group, k, opts.upper ? e.target.value.toUpperCase() : e.target.value)} className={`${inputCls} disabled:bg-gray-50`} />}
       {opts.hint && <p className="text-[11px] text-gray-500 mt-1">{opts.hint}</p>}
     </div>
@@ -78,9 +79,9 @@ export default function SalesSettingsPage() {
           {field('team', 'commissionPct', 'Commission rate (%)', { hint: '0 turns commission off. Shown on the Commission page as a payroll worksheet.' })}
           <div>
             <label className={labelCls}>Paid on</label>
-            <select disabled={!canEdit} value={s.team?.commissionBasis || 'collected'} onChange={e => set('team', 'commissionBasis', e.target.value)} className={`${inputCls} disabled:bg-gray-50`}>
+            <Select disabled={!canEdit} value={s.team?.commissionBasis || 'collected'} onChange={e => set('team', 'commissionBasis', e.target.value)} className={`${inputCls} disabled:bg-gray-50`}>
               <option value="collected">Payments collected</option><option value="won">Deal value won</option>
-            </select>
+            </Select>
           </div>
         </Card>
         <Card title="Email to the client: quotations">

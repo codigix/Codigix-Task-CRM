@@ -6,9 +6,10 @@ import {
 } from 'lucide-react';
 import {
   api, useSalesBase, useSalesMeta, money, fmtDate, relDay, isOverdue, Badge, LEAD_STATUS_STYLE, QUOTE_STATUS_STYLE, stageTone,
-  Modal, inputCls, labelCls, btn, ErrorNote, ReasonModal, LOST_REASONS, HOLD_REASONS, NextStepFields, addDays
+  Modal, Drawer, inputCls, labelCls, btn, ErrorNote, ReasonModal, LOST_REASONS, HOLD_REASONS, NextStepFields, addDays
 } from './salesShared';
-import { SourceFields, ClientIntakeFields, ServicePicker, suggestFormat, FORMAT_INFO, estimateOf, expectedValueOf, RETAINER_MONTHS } from './enquiryShared';
+import { SourceFields, ClientIntakeFields, ServicePicker, requirementLineOf, suggestFormat, FORMAT_INFO, estimateOf, expectedValueOf, RETAINER_MONTHS } from './enquiryShared';
+import Select from './Select';
 
 /**
  * Sales pipeline: enquiries (leads) by status and deals by stage, with the figures that matter
@@ -40,6 +41,7 @@ function NewLeadModal({ meta, onClose, onSaved }) {
     services: [], project_name: '', notes: '', timeline: '', value: '', owner_id: ''
   });
   const [valueTouched, setValueTouched] = useState(false);
+  const [reqTouched, setReqTouched] = useState(false);
   const [first, setFirst] = useState({ type: 'Call', date: addDays(0), time: '16:00', subject: 'First call' });
   const [planFirst, setPlanFirst] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -47,7 +49,7 @@ function NewLeadModal({ meta, onClose, onSaved }) {
   const set = (k, v) => setF(x => ({ ...x, [k]: v }));
   const services = meta.services || [];
   // The expected value follows the services picked until it is typed by hand.
-  const setServices = (list) => setF(x => ({ ...x, services: list, ...(valueTouched ? {} : { value: list.length ? String(expectedValueOf(list, services)) : '' }) }));
+  const setServices = (list) => setF(x => ({ ...x, services: list, ...(reqTouched ? {} : { project_name: requirementLineOf(list, services) }), ...(valueTouched ? {} : { value: list.length ? String(expectedValueOf(list, services)) : '' }) }));
   const format = suggestFormat(f.services, services);
   const save = async () => {
     if (!f.lead_name.trim()) { setError('Enter the contact name.'); return; }
@@ -60,7 +62,7 @@ function NewLeadModal({ meta, onClose, onSaved }) {
     } catch (e) { setError(e.message); setSaving(false); }
   };
   return (
-    <Modal title="New enquiry" onClose={onClose} width="max-w-3xl"
+    <Drawer title="New enquiry" onClose={onClose} width="max-w-2xl"
       footer={<><button onClick={onClose} className={btn.ghost}>Cancel</button><button onClick={save} disabled={saving} className={btn.primary}>{saving && <Loader2 size={13} className="animate-spin" />} Save enquiry</button></>}>
       <div className="space-y-3">
         <Section n={1} title="Where did it come from?" hint="Be specific: a referral needs the referrer, an ad needs the campaign, a portal needs its enquiry ID.">
@@ -73,7 +75,7 @@ function NewLeadModal({ meta, onClose, onSaved }) {
           <ServicePicker services={services} value={f.services} onChange={setServices} />
           {f.services.length > 0 && <div className="mt-2 text-[11.5px] text-gray-600">Quotation format: <b>{FORMAT_INFO[format].label}</b> — {FORMAT_INFO[format].why}</div>}
           <div className="grid grid-cols-2 gap-3 mt-3">
-            <div><label className={labelCls}>Requirement in one line</label><input value={f.project_name} onChange={e => set('project_name', e.target.value)} placeholder="e.g. Website + GMB for their bakery" className={inputCls} /></div>
+            <div><label className={labelCls}>Requirement in one line</label><input value={f.project_name} onChange={e => { setReqTouched(true); set('project_name', e.target.value); }} placeholder="e.g. Website + GMB for their bakery" className={inputCls} /></div>
             <div><label className={labelCls}>When do they need it?</label><input value={f.timeline} onChange={e => set('timeline', e.target.value)} placeholder="e.g. Live before 1 Dec, start next month" className={inputCls} /></div>
             <div><label className={labelCls}>Expected value (₹)</label><input value={f.value} onChange={e => { setValueTouched(true); set('value', e.target.value.replace(/[^\d.]/g, '')); }} className={inputCls} />
               {!valueTouched && f.services.length > 0 && <p className="text-[10.5px] text-gray-500 mt-0.5">From list prices{estimateOf(f.services, services).monthly > 0 ? ` (monthly × ${RETAINER_MONTHS})` : ''}. Type to change.</p>}</div>
@@ -82,14 +84,14 @@ function NewLeadModal({ meta, onClose, onSaved }) {
         </Section>
         <Section n={4} title="Owner and first contact">
           <div className="grid grid-cols-2 gap-3 mb-3">
-            <div><label className={labelCls}>Owner</label><select value={f.owner_id} onChange={e => set('owner_id', e.target.value)} className={inputCls}><option value="">Me</option>{meta.people.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></div>
+            <div><label className={labelCls}>Owner</label><Select value={f.owner_id} onChange={e => set('owner_id', e.target.value)} className={inputCls}><option value="">Me</option>{meta.people.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</Select></div>
           </div>
           <label className="flex items-center gap-2 text-[13px] font-medium text-gray-800 cursor-pointer mb-2"><input type="checkbox" checked={planFirst} onChange={e => setPlanFirst(e.target.checked)} /> Schedule the first contact</label>
           {planFirst && <NextStepFields value={first} onChange={setFirst} types={meta.followupTypes} people={meta.people} />}
         </Section>
         <ErrorNote text={error} />
       </div>
-    </Modal>
+    </Drawer>
   );
 }
 

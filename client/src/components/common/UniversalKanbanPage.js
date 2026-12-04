@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { loadIssuesProgressively } from '../../utils/progressiveIssues';
 import { useParams } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import {
@@ -348,11 +349,7 @@ const UniversalKanbanPage = ({ department = 'IT' }) => {
   useLiveRefresh(['work'], () => fetchKanbanData());
 
   const fetchKanbanData = () => {
-    fetch(`${API_BASE_URL}/it-kanban/issues?_t=${Date.now()}`, { cache: 'no-store' })
-      .then(res => res.json())
-      .then(data => {
-        setAllRawIssues(Array.isArray(data) ? data : []);
-      })
+    loadIssuesProgressively(API_BASE_URL, (rows) => setAllRawIssues(rows))
       .catch(err => console.error('Error fetching kanban data:', err));
   };
 

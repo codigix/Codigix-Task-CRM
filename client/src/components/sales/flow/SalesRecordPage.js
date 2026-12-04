@@ -10,10 +10,11 @@ import {
 } from './salesShared';
 import { proposalApi, proposalPdfUrl } from './deskShared';
 import {
-  SourceFields, ClientIntakeFields, ServicePicker, originText, suggestFormat, FORMAT_INFO, estimateOf, expectedValueOf, FlowSteps, flowStepsFor
+  SourceFields, ClientIntakeFields, ServicePicker, requirementLineOf, originText, suggestFormat, FORMAT_INFO, estimateOf, expectedValueOf, FlowSteps, flowStepsFor
 } from './enquiryShared';
 import NewQuotationModal from './NewQuotationModal';
 import { WonModal } from './SalesPipelinePage';
+import Select from './Select';
 
 /**
  * One enquiry (kind="lead") or deal (kind="deal"): where it is in the sales flow and what to do
@@ -39,8 +40,8 @@ function ConvertModal({ lead, meta, onClose, onDone }) {
         <div className="grid grid-cols-2 gap-2">
           <div><label className={labelCls}>Deal value (₹)</label><input value={f.deal_value} onChange={e => set('deal_value', e.target.value.replace(/[^\d.]/g, ''))} className={inputCls} /></div>
           <div><label className={labelCls}>Expected close</label><input type="date" value={f.expected_close_date} onChange={e => set('expected_close_date', e.target.value)} className={inputCls} /></div>
-          <div><label className={labelCls}>Owner</label><select value={f.assignee_id} onChange={e => set('assignee_id', e.target.value)} className={inputCls}><option value="">Me</option>{meta.people.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></div>
-          <div><label className={labelCls}>Start at stage</label><select value={f.stage} onChange={e => set('stage', e.target.value)} className={inputCls}><option value="">{meta.stages[0]?.name || 'First stage'}</option>{meta.stages.filter(s => !/^(won|lost)$/i.test(s.name)).slice(1).map(s => <option key={s.id}>{s.name}</option>)}</select></div>
+          <div><label className={labelCls}>Owner</label><Select value={f.assignee_id} onChange={e => set('assignee_id', e.target.value)} className={inputCls}><option value="">Me</option>{meta.people.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</Select></div>
+          <div><label className={labelCls}>Start at stage</label><Select value={f.stage} onChange={e => set('stage', e.target.value)} className={inputCls}><option value="">{meta.stages[0]?.name || 'First stage'}</option>{meta.stages.filter(s => !/^(won|lost)$/i.test(s.name)).slice(1).map(s => <option key={s.id}>{s.name}</option>)}</Select></div>
         </div>
         <ErrorNote text={error} />
       </div>
@@ -154,7 +155,7 @@ function HandoverModal({ lead, meta, onClose, onDone }) {
       <div className="space-y-3">
         <p className="text-[12px] text-gray-600">They become the owner of this enquiry and its open follow-ups, and get a notification. Everything logged so far stays on the timeline.</p>
         <div><label className={labelCls}>Hand to</label>
-          <select value={to} onChange={e => setTo(e.target.value)} className={inputCls}><option value="">Choose…</option>{people.map(p => <option key={p.id} value={p.id}>{p.name}{p.department ? ` · ${p.department}` : ''}</option>)}</select></div>
+          <Select value={to} onChange={e => setTo(e.target.value)} className={inputCls}><option value="">Choose…</option>{people.map(p => <option key={p.id} value={p.id}>{p.name}{p.department ? ` · ${p.department}` : ''}</option>)}</Select></div>
         <div><label className={labelCls}>Note for them</label><textarea value={note} onChange={e => setNote(e.target.value)} rows={3} placeholder="What the client wants, budget, when they expect the quotation" className="w-full text-[13px] border border-gray-300 rounded p-2.5 outline-none focus:border-blue-500" /></div>
         <ErrorNote text={error} />
       </div>
@@ -190,14 +191,19 @@ function LeadDetailsCard({ record, meta, onSaved }) {
         <div><div className="text-[11px] font-semibold text-gray-500 uppercase mb-1.5">Where it came from</div><SourceFields value={f} onChange={setF} compact /></div>
         <div><div className="text-[11px] font-semibold text-gray-500 uppercase mb-1.5">Contact and billing</div><ClientIntakeFields value={f} onChange={setF} /></div>
         <div><div className="text-[11px] font-semibold text-gray-500 uppercase mb-1.5">Requirement</div>
-          <ServicePicker services={services} value={f.services} onChange={(list) => setF(x => ({ ...x, services: list }))} />
+          <ServicePicker services={services} value={f.services} onChange={(list) => setF(x => {
+            // The one-line requirement follows the services until someone has typed their own wording.
+            const was = requirementLineOf(x.services, services);
+            const follow = !x.project_name || x.project_name === was;
+            return { ...x, services: list, ...(follow ? { project_name: requirementLineOf(list, services) } : {}) };
+          })} />
           <div className="grid grid-cols-1 gap-2 mt-2">
             <div><label className={labelCls}>Requirement in one line</label><input value={f.project_name || ''} onChange={e => setF(x => ({ ...x, project_name: e.target.value }))} className={inputCls} /></div>
             <div><label className={labelCls}>When do they need it?</label><input value={f.timeline || ''} onChange={e => setF(x => ({ ...x, timeline: e.target.value }))} className={inputCls} /></div>
             <div><label className={labelCls}>Expected value (₹)</label><div className="flex gap-1.5"><input value={f.value || ''} onChange={e => setF(x => ({ ...x, value: e.target.value.replace(/[^\d.]/g, '') }))} className={inputCls} />
               {f.services?.length > 0 && <button type="button" onClick={() => setF(x => ({ ...x, value: String(expectedValueOf(x.services, services)) }))} className={`${btn.ghost} shrink-0`} title="Use list prices of the services picked">From services</button>}</div></div>
             <div><label className={labelCls}>Budget, scope, anything else</label><textarea value={f.notes || ''} onChange={e => setF(x => ({ ...x, notes: e.target.value }))} rows={3} className="w-full text-[13px] border border-gray-300 rounded p-2 outline-none focus:border-blue-500" /></div>
-            <div><label className={labelCls}>Owner</label><select value={f.owner_id || ''} onChange={e => setF(x => ({ ...x, owner_id: e.target.value }))} className={inputCls}>{meta.people.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></div>
+            <div><label className={labelCls}>Owner</label><Select value={f.owner_id || ''} onChange={e => setF(x => ({ ...x, owner_id: e.target.value }))} className={inputCls}>{meta.people.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</Select></div>
           </div>
         </div>
         <ErrorNote text={error} />
@@ -262,9 +268,9 @@ function DealDetailsCard({ record, meta, onSaved }) {
                   {k === 'assignee_id' ? ownerName(record[k]) : /value/.test(k) ? money(record[k]) : k === 'expected_close_date' ? fmtDate(record[k]) : (record[k] || '—')}
                 </span>
               ) : k === 'assignee_id' ? (
-                <select value={f[k] || ''} onChange={e => setF(x => ({ ...x, [k]: e.target.value }))} className={inputCls}>{meta.people.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
+                <Select value={f[k] || ''} onChange={e => setF(x => ({ ...x, [k]: e.target.value }))} className={inputCls}>{meta.people.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</Select>
               ) : k === 'priority' ? (
-                <select value={f[k] || 'Medium'} onChange={e => setF(x => ({ ...x, [k]: e.target.value }))} className={inputCls}>{['Low', 'Medium', 'High'].map(p => <option key={p}>{p}</option>)}</select>
+                <Select value={f[k] || 'Medium'} onChange={e => setF(x => ({ ...x, [k]: e.target.value }))} className={inputCls}>{['Low', 'Medium', 'High'].map(p => <option key={p}>{p}</option>)}</Select>
               ) : k === 'description' ? (
                 <textarea value={f[k] || ''} onChange={e => setF(x => ({ ...x, [k]: e.target.value }))} rows={3} className="w-full text-[13px] border border-gray-300 rounded p-2 outline-none focus:border-blue-500" />
               ) : (

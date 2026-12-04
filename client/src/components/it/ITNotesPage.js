@@ -158,7 +158,7 @@ const CopyField = ({ value, label, href }) => (
 );
 
 // ── Create / edit form ───────────────────────────────────────────────────
-function ItemForm({ initial, projects, categories, allUsers = [], defaultDepartment = 'All Departments', onSaved, onCancel }) {
+function ItemForm({ hideProjects, initial, projects, categories, allUsers = [], defaultDepartment = 'All Departments', onSaved, onCancel }) {
   const isNew = !initial.id;
   const [f, setF] = useState(() => ({
     type: initial.type || 'note', title: initial.title || '', body: initial.body || '', url: initial.url || '',
@@ -327,6 +327,7 @@ function ItemForm({ initial, projects, categories, allUsers = [], defaultDepartm
             {DEPARTMENTS_LIST.map(d => <option key={d} value={d}>{d}</option>)}
           </select>
         </div>
+        {!hideProjects && (
         <div>
           <label className={label}>Project</label>
           <select value={f.projectId || ''} onChange={e => set('projectId', e.target.value)} className={input}>
@@ -334,6 +335,7 @@ function ItemForm({ initial, projects, categories, allUsers = [], defaultDepartm
             {projects.map(p => <option key={p.id} value={p.id}>{p.name || p.title}</option>)}
           </select>
         </div>
+        )}
       </div>
 
       <div className="grid grid-cols-2 gap-3">
@@ -577,6 +579,9 @@ function ItemDetails({ item, onEdit, onChanged, isTrash }) {
 // ── Page ─────────────────────────────────────────────────────────────────
 export default function ITNotesPage() {
   const { user: currentUser } = useAuth();
+  // Sales staff work in Sales, not delivery projects: no project filter, list, field or project files here.
+  const hideProjects = currentUser?.role !== 'Super Admin' && !/admin/i.test(String(currentUser?.role || '')) &&
+    (/sales/i.test(String(currentUser?.department || '')) || /sales/i.test(String(currentUser?.role || '')));
   const [view, setView] = useState('all');
   const [type, setType] = useState('');          // note | link | credential | document | files
   const [departmentFilter, setDepartmentFilter] = useState('');
@@ -597,7 +602,7 @@ export default function ITNotesPage() {
   useEffect(() => { const t = setTimeout(() => setQ(search.trim()), 250); return () => clearTimeout(t); }, [search]);
 
   useEffect(() => {
-    fetch(`${API_BASE_URL}/projects`).then(r => r.json())
+    if (!hideProjects) fetch(`${API_BASE_URL}/projects`).then(r => r.json())
       .then(d => setProjects((Array.isArray(d?.data) ? d.data : Array.isArray(d) ? d : []).filter(p => p.name || p.title).sort((a, b) => String(a.name || a.title).localeCompare(String(b.name || b.title)))))
       .catch(() => { });
     fetch(`${API_BASE_URL}/users?limit=300&excludeSystem=true`).then(r => r.json())
@@ -720,11 +725,11 @@ export default function ITNotesPage() {
                 </button>
               );
             })}
-            <button onClick={() => { setType(type === 'files' ? '' : 'files'); setView('all'); }} className={navBtn(type === 'files')}>
+            {!hideProjects && <button onClick={() => { setType(type === 'files' ? '' : 'files'); setView('all'); }} className={navBtn(type === 'files')}>
               <span className="flex items-center gap-2"><FolderOpen size={14} /> Project files</span><span className="text-[11px] text-gray-400">{files?.total ?? ''}</span>
-            </button>
+            </button>}
           </div>
-          {data?.projects?.length > 0 && (
+          {!hideProjects && data?.projects?.length > 0 && (
             <div>
               <div className="px-2.5 pb-1 text-[11px] font-semibold text-gray-400 uppercase tracking-wide">Projects</div>
               {data.projects.map(p => (
@@ -899,7 +904,7 @@ export default function ITNotesPage() {
           <div className="flex-1 overflow-y-auto p-4">
             {panel.mode === 'view'
               ? <ItemDetails item={panel.item} isTrash={view === 'trash'} onEdit={() => setPanel({ mode: 'edit', item: panel.item })} onChanged={(it) => { setPanel(it ? { mode: 'view', item: it } : null); load(); }} />
-              : <ItemForm key={`${panel.mode}-${panel.item.id || panel.item.type}`} initial={panel.item} projects={projects} categories={data?.categories || []}
+              : <ItemForm hideProjects={hideProjects} key={`${panel.mode}-${panel.item.id || panel.item.type}`} initial={panel.item} projects={projects} categories={data?.categories || []}
                 allUsers={allUsers} defaultDepartment={departmentFilter || currentUser?.department || 'All Departments'}
                 onSaved={afterSave} onCancel={() => setPanel(panel.mode === 'edit' ? { mode: 'view', item: panel.item } : null)} />}
           </div>

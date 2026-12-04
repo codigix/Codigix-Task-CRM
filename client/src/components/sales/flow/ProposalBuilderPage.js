@@ -6,6 +6,7 @@ import {
 import { api, useSalesBase, useSalesMeta, money, money2, fmtWhen, Badge, Modal, ReasonModal, inputCls, labelCls, btn, ErrorNote } from './salesShared';
 import { proposalApi, proposalPdfUrl, Loading, Card, PROPOSAL_STATUS_STYLE } from './deskShared';
 import { findService, slabRate, slabText } from './LineItems';
+import Select from './Select';
 
 /**
  * Proposal builder: every slide of the deck is edited here per client, then previewed as the PDF.
@@ -40,7 +41,7 @@ function GroupsEditor({ groups, onChange, services, disabled }) {
       <div className="flex items-center justify-between">
         <span className="text-xs font-semibold text-gray-700">Headings and their points</span>
         {!disabled && <div className="flex gap-1.5">
-          <select value="" onChange={e => { const sv = services.find(x => x.id === e.target.value); if (sv) onChange([...groups, { title: sv.name, items: [...sv.scope] }]); }} className="h-7 text-[11.5px] border border-gray-300 rounded px-1.5 bg-white max-w-[190px]"><option value="">+ From a service…</option>{services.map(sv => <option key={sv.id} value={sv.id}>{sv.name}</option>)}</select>
+          <Select value="" onChange={e => { const sv = services.find(x => x.id === e.target.value); if (sv) onChange([...groups, { title: sv.name, items: [...sv.scope] }]); }} className="h-7 text-[11.5px] border border-gray-300 rounded px-1.5 bg-white max-w-[190px]"><option value="">+ From a service…</option>{services.map(sv => <option key={sv.id} value={sv.id}>{sv.name}</option>)}</Select>
           <button onClick={() => onChange([...groups, { title: '', items: [''] }])} className="h-7 px-2 text-[11.5px] border border-gray-300 rounded bg-white hover:bg-gray-50 cursor-pointer inline-flex items-center gap-1"><Plus size={11} /> Heading</button>
         </div>}
       </div>
@@ -80,8 +81,8 @@ function OptionCard({ option, onChange, onRemove, services, disabled }) {
       <textarea disabled={disabled} value={option.intro || ''} onChange={e => set({ intro: e.target.value })} rows={2} placeholder="Line under the heading (optional), e.g. what this option adds to the previous one" className={area} />
 
       <div className="grid md:grid-cols-4 gap-3">
-        <div><label className={labelCls}>Billing</label><select disabled={disabled} value={option.billing} onChange={e => set({ billing: e.target.value })} className={inputCls}><option value="one-time">One-time project</option><option value="monthly">Monthly (retainer)</option></select></div>
-        <div><label className={labelCls}>Price from</label><select disabled={disabled} value={option.priceMode} onChange={e => set({ priceMode: e.target.value })} className={inputCls}><option value="lines">Quantities × rates</option><option value="fixed">One fixed price</option></select></div>
+        <div><label className={labelCls}>Billing</label><Select disabled={disabled} value={option.billing} onChange={e => set({ billing: e.target.value })} className={inputCls}><option value="one-time">One-time project</option><option value="monthly">Monthly (retainer)</option></Select></div>
+        <div><label className={labelCls}>Price from</label><Select disabled={disabled} value={option.priceMode} onChange={e => set({ priceMode: e.target.value })} className={inputCls}><option value="lines">Quantities × rates</option><option value="fixed">One fixed price</option></Select></div>
         <div><label className={labelCls}>GST %</label><input disabled={disabled} value={option.gstPct} onChange={e => set({ gstPct: e.target.value.replace(/[^\d.]/g, '') })} className={inputCls} /></div>
         {monthly ? <div className="grid grid-cols-2 gap-2"><div><label className={labelCls}>Months</label><input disabled={disabled} value={option.months || ''} onChange={e => set({ months: e.target.value.replace(/\D/g, '') })} className={inputCls} /></div><div><label className={labelCls}>From</label><input type="month" disabled={disabled} value={option.startMonth || ''} onChange={e => set({ startMonth: e.target.value })} className={inputCls} /></div></div>
           : <div><label className={labelCls}>Deadline</label><input disabled={disabled} value={option.deadline || ''} onChange={e => set({ deadline: e.target.value })} placeholder="15th January 2027" className={inputCls} /></div>}
@@ -93,7 +94,7 @@ function OptionCard({ option, onChange, onRemove, services, disabled }) {
         <div className="bg-white border border-gray-200 rounded">
           <div className="px-3 py-2 border-b border-gray-100 flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-gray-700">What is delivered{monthly ? ' every month' : ''}, and the price</span>
-            {!disabled && <select value="" onChange={e => { const sv = services.find(x => x.id === e.target.value); if (sv) set({ lines: [...lines, { name: sv.name, unit: sv.unit, qty: sv.defaultQty || 1, rate: slabRate(sv, sv.defaultQty || 1), discountPct: 0, autoRate: true }] }); }} className="h-7 text-[11.5px] border border-gray-300 rounded px-1.5 bg-white max-w-[230px]"><option value="">+ Add a service…</option>{services.map(sv => <option key={sv.id} value={sv.id}>{sv.category} · {sv.name}</option>)}</select>}
+            {!disabled && <Select value="" onChange={e => { const sv = services.find(x => x.id === e.target.value); if (sv) set({ lines: [...lines, { name: sv.name, unit: sv.unit, qty: sv.defaultQty || 1, rate: slabRate(sv, sv.defaultQty || 1), discountPct: 0, autoRate: true }] }); }} className="h-7 text-[11.5px] border border-gray-300 rounded px-1.5 bg-white max-w-[230px]"><option value="">+ Add a service…</option>{services.map(sv => <option key={sv.id} value={sv.id}>{sv.category} · {sv.name}</option>)}</Select>}
           </div>
           <table className="w-full text-[12.5px]">
             <thead className="text-[11px] text-gray-500 bg-gray-50"><tr><th className="text-left font-medium px-2 py-1.5">Service</th><th className="w-16 text-right font-medium px-1">Qty</th><th className="w-20 text-left font-medium px-1">Unit</th><th className="w-24 text-right font-medium px-1">Rate ₹</th><th className="w-14 text-right font-medium px-1">Disc %</th><th className="w-24 text-right font-medium px-2">Amount</th><th className="w-7" /></tr></thead>
@@ -139,7 +140,7 @@ function MkGroups({ groups, onChange, services, disabled }) {
       <div className="flex items-center justify-between">
         <span className="text-xs font-semibold text-gray-700">What is delivered (printed in two columns under the table)</span>
         {!disabled && <div className="flex gap-1.5">
-          <select value="" onChange={e => { const sv = services.find(x => x.id === e.target.value); if (sv) onChange([...groups, { title: sv.name, text: '', items: [...sv.scope] }]); }} className="h-7 text-[11.5px] border border-gray-300 rounded px-1.5 bg-white max-w-[190px]"><option value="">+ From a service…</option>{services.map(sv => <option key={sv.id} value={sv.id}>{sv.name}</option>)}</select>
+          <Select value="" onChange={e => { const sv = services.find(x => x.id === e.target.value); if (sv) onChange([...groups, { title: sv.name, text: '', items: [...sv.scope] }]); }} className="h-7 text-[11.5px] border border-gray-300 rounded px-1.5 bg-white max-w-[190px]"><option value="">+ From a service…</option>{services.map(sv => <option key={sv.id} value={sv.id}>{sv.name}</option>)}</Select>
           <button onClick={() => onChange([...groups, { title: '', text: '', items: [] }])} className="h-7 px-2 text-[11.5px] border border-gray-300 rounded bg-white hover:bg-gray-50 cursor-pointer inline-flex items-center gap-1"><Plus size={11} /> Heading</button>
         </div>}
       </div>
@@ -170,7 +171,7 @@ function MkVariant({ v, onChange, onRemove, canRemove, services, disabled }) {
     <div className="border border-blue-200 rounded bg-blue-50/20 p-3 space-y-2.5">
       <div className="grid md:grid-cols-[1fr_130px_150px_auto] gap-2 items-end">
         <div><label className={labelCls}>Name of this price (optional)</label><input disabled={disabled} value={v.label || ''} onChange={e => set({ label: e.target.value })} placeholder="e.g. Basic" className={inputCls} /></div>
-        <div><label className={labelCls}>Price from</label><select disabled={disabled} value={v.priceMode} onChange={e => set({ priceMode: e.target.value })} className={inputCls}><option value="fixed">Typed price</option><option value="lines">Quantity × rate</option></select></div>
+        <div><label className={labelCls}>Price from</label><Select disabled={disabled} value={v.priceMode} onChange={e => set({ priceMode: e.target.value })} className={inputCls}><option value="fixed">Typed price</option><option value="lines">Quantity × rate</option></Select></div>
         <div><label className={labelCls}>Price per month (₹)</label><input disabled={disabled || lines} value={lines ? Math.round(base) : (v.price || '')} onChange={e => set({ price: e.target.value.replace(/[^\d.]/g, '') })} className={`${inputCls} disabled:bg-gray-100`} /></div>
         <div><label className={labelCls}>Shown as</label><input disabled={disabled} value={v.priceLabel || ''} onChange={e => set({ priceLabel: e.target.value })} placeholder="Per Month" className={`${inputCls} w-28`} /></div>
       </div>

@@ -199,6 +199,11 @@ module.exports = function setupKnowledgeRoutes(app, pool) {
     return true;
   };
 
+  // Sales staff work in Sales, not in delivery projects: they never get project-linked notes, project
+  // names or project / ticket files. Admins and super admins keep the full view.
+  const isSalesStaff = (req) => !req.user?.isAdmin && req.user?.role !== 'Super Admin' &&
+    (/sales/i.test(String(req.user?.department || '')) || /sales/i.test(String(req.user?.role || '')));
+
   // ── List ───────────────────────────────────────────────────────────────
   // view: all | pinned | mine | trash   type: note | link | credential | document
   app.get('/api/kb/items', async (req, res) => {
@@ -210,7 +215,7 @@ module.exports = function setupKnowledgeRoutes(app, pool) {
         LEFT JOIN projects p ON p.id = k.project_id
         WHERE ${view === 'trash' ? 'k.deleted_at IS NOT NULL' : 'k.deleted_at IS NULL'}
         ORDER BY k.pinned DESC, k.updated_at DESC`);
-      let list = rows.filter(r => canSee(r, req));
+      let list = rows.filter(r => canSee(r, req) && !(isSalesStaff(req) && r.project_id));
       if (view === 'trash') list = list.filter(r => canEdit(r, req));
       const all = list;
       if (view === 'pinned') list = list.filter(r => r.pinned);
@@ -398,6 +403,7 @@ module.exports = function setupKnowledgeRoutes(app, pool) {
   app.get('/api/kb/project-files', async (req, res) => {
     try {
       if (!needUser(req, res)) return;
+      if (isSalesStaff(req)) return res.json({ files: [], total: 0 });
       const projectFiles = await q(`SELECT f.id, f.name, f.file_type, f.mime_type, f.size_bytes, f.file_path, f.created_at, f.project_id,
           COALESCE(p.name, p.title) AS project_name, TRIM(CONCAT(COALESCE(u.first_name, ''), ' ', COALESCE(u.last_name, ''))) AS uploaded_by
         FROM files f LEFT JOIN projects p ON p.id = f.project_id LEFT JOIN users u ON u.id = f.user_id

@@ -45,7 +45,7 @@ module.exports = (app, pool) => {
   };
   const needUser = (req) => { if (!req.user?.id) throw new HttpError(401, 'Please log in'); return req.user; };
   const isMgr = (req) => !!(req.user?.isManager || req.user?.isAdmin);
-  const route = (fn) => async (req, res) => { try { await schema; await fn(req, res, needUser(req)); } catch (e) { fail(res, e); } };
+  const route = (fn) => async (req, res) => { try { await schemaRun.catch(() => { }); await fn(req, res, needUser(req)); } catch (e) { fail(res, e); } };
 
   const pad = (n) => String(n).padStart(2, '0');
   const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -139,7 +139,11 @@ module.exports = (app, pool) => {
       const rows = await q('SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?', [table, col]);
       return rows.length > 0;
     };
-    const addCol = async (table, col, def) => { if (!(await hasCol(table, col))) await q(`ALTER TABLE ${table} ADD COLUMN ${col} ${def}`); };
+    // One column that cannot be added (missing table, permissions) must not stop every meetings route.
+    const addCol = async (table, col, def) => {
+      try { if (!(await hasCol(table, col))) await q(`ALTER TABLE ${table} ADD COLUMN ${col} ${def}`); }
+      catch (e) { console.error(`[meetings] could not add ${table}.${col}:`, e.message); }
+    };
     await addCol('general_tasks', 'meeting_id', 'INT DEFAULT NULL');
     await addCol('google_oauth', 'scopes', 'TEXT DEFAULT NULL');
     await addCol('google_oauth', 'client_id', 'VARCHAR(150) DEFAULT NULL');
@@ -151,7 +155,9 @@ module.exports = (app, pool) => {
       ['meet_provider', 'VARCHAR(20) DEFAULT NULL'], ['google_owner', 'VARCHAR(40) DEFAULT NULL']
     ]) await addCol('meetings', col, def);
   })();
-  schema.catch((e) => console.error('[meetings] schema setup failed:', e.message));
+  // A failed set-up is logged and retried on the next request instead of leaving every route failing until restart.
+  let schemaRun = schema;
+  schema.catch((e) => { console.error('[meetings] schema setup failed:', e.message); });
 
   // ── data access ────────────────────────────────────────────────────────────
   const getMeeting = async (id) => {

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Loader2, FileText, Code2, Megaphone } from 'lucide-react';
 import { api, useSalesBase, Modal, inputCls, labelCls, btn, ErrorNote } from './salesShared';
 import { proposalApi } from './deskShared';
+import Select from './Select';
 
 /**
  * One way to start any quotation. A quotation is one document with two formats: a standard
@@ -43,7 +44,7 @@ export default function NewQuotationModal({ preset, onClose }) {
           ))}
         </div>
         <div><label className={labelCls}>Deal</label>
-          <select value={dealId} onChange={e => setDealId(e.target.value)} className={inputCls}><option value="">{deals ? 'Choose…' : 'Loading…'}</option>{(deals || []).map(d => <option key={d.id} value={d.id}>{d.name}{d.company ? ` · ${d.company}` : ''}</option>)}</select>
+          <Select value={dealId} onChange={e => setDealId(e.target.value)} className={inputCls}><option value="">{deals ? 'Choose…' : 'Loading…'}</option>{(deals || []).map(d => <option key={d.id} value={d.id}>{d.name}{d.company ? ` · ${d.company}` : ''}</option>)}</Select>
           <p className="text-[11px] text-gray-500 mt-1">Create the deal first from an enquiry (Convert to deal) or from the customer's page.</p></div>
         {format !== 'standard' && <div><label className={labelCls}>Title (optional)</label><input value={title} onChange={e => setTitle(e.target.value)} placeholder="e.g. ERP quotation for Upase Process Equipments" className={inputCls} /></div>}
         <ErrorNote text={error} />

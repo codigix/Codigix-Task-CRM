@@ -1,6 +1,7 @@
 import React from 'react';
 import { Plus, Trash2, ChevronUp, ChevronDown, MinusCircle } from 'lucide-react';
 import { money, money2, inputCls, btn } from './salesShared';
+import Select from './Select';
 
 /**
  * GST line items, shared by the quotation and invoice editors: the services catalogue (from Sales
@@ -58,12 +59,12 @@ export function ItemsTable({ items, onChange, editable, defaultTax = 18, discoun
         <span className="text-[13px] font-semibold">{title}</span>
         {editable && (
           <div className="flex flex-wrap gap-1.5">
-            <select value="" onChange={e => { const sv = services.find(x => x.id === e.target.value); if (sv) onChange([...items.filter(i => i.name || Number(i.rate)), itemFromService(sv)]); }} className="h-8 text-xs border border-gray-300 rounded px-2 bg-white max-w-[260px]">
+            <Select value="" onChange={e => { const sv = services.find(x => x.id === e.target.value); if (sv) onChange([...items.filter(i => i.name || Number(i.rate)), itemFromService(sv)]); }} className="h-8 text-xs border border-gray-300 rounded px-2 bg-white max-w-[260px]">
               <option value="">+ Add a service…</option>
               {Object.entries(groups).map(([cat, list]) => (
                 <optgroup key={cat} label={cat}>{list.map(sv => <option key={sv.id} value={sv.id}>{sv.name} · {money(sv.rate)}{sv.unit ? `/${sv.unit}` : ''}{sv.billing === 'monthly' ? ' · monthly' : ''}</option>)}</optgroup>
               ))}
-            </select>
+            </Select>
             <button onClick={() => onChange([...items, blankItem(defaultTax)])} className={btn.ghost}><Plus size={13} /> Blank line</button>
             {allowCredit && <button onClick={() => onChange([...items, { ...blankItem(defaultTax), name: 'Credit: ', qty: -1 }])} className={btn.ghost} title="Reduces the invoice, e.g. work not delivered last month"><MinusCircle size={13} /> Credit line</button>}
           </div>
@@ -96,7 +97,7 @@ export function ItemsTable({ items, onChange, editable, defaultTax = 18, discoun
                   <td className="px-1 py-2"><input disabled={!editable} value={it.rate} onChange={e => setItem(it.key, { rate: e.target.value.replace(/[^\d.]/g, ''), autoRate: false })} className={`${mini} text-right`} /></td>
                   <td className="px-1 py-2"><input disabled={!editable} value={it.discountPct} onChange={e => setItem(it.key, { discountPct: e.target.value.replace(/[^\d.]/g, '') })} className={`${mini} text-right ${over ? 'border-amber-400 bg-amber-50' : ''}`} title={over ? `Above ${discountLimit}%: needs a manager's approval` : ''} /></td>
                   <td className="px-1 py-2">
-                    <select disabled={!editable} value={it.taxPct} onChange={e => setItem(it.key, { taxPct: e.target.value })} className={`${mini} text-right pr-0`}>{[0, 5, 12, 18, 28].map(r => <option key={r} value={r}>{r}%</option>)}</select>
+                    <Select disabled={!editable} value={it.taxPct} onChange={e => setItem(it.key, { taxPct: e.target.value })} className={`${mini} text-right pr-0`}>{[0, 5, 12, 18, 28].map(r => <option key={r} value={r}>{r}%</option>)}</Select>
                   </td>
                   <td className={`px-2 py-2 text-right font-medium tabular-nums pt-4 ${credit ? 'text-red-700' : ''}`}>{money2(t.lines[idx]?.total)}</td>
                   <td className="py-2 pr-2 pt-3">{editable && items.length > 1 && <button onClick={() => onChange(items.filter(i => i.key !== it.key))} className="text-gray-400 hover:text-red-600 cursor-pointer" aria-label="Remove line"><Trash2 size={14} /></button>}</td>

@@ -1,166 +1,169 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, useNavigate, useLocation, Navigate, useParams } from 'react-router-dom';
 import './App.css';
 import { AuthProvider } from './context/AuthContext';
 import { useAuth } from './hooks/useAuth';
 import ChatNotifier from './components/common/ChatNotifier';
-import SalesPipelinePage from './components/sales/flow/SalesPipelinePage';
-import SalesRecordPage from './components/sales/flow/SalesRecordPage';
-import QuotationEditorPage from './components/sales/flow/QuotationEditorPage';
-import QuotationRegisterPage from './components/sales/flow/QuotationRegisterPage';
-import SalesAgendaPage from './components/sales/flow/SalesAgendaPage';
-import SalesSettingsPage from './components/sales/flow/SalesSettingsPage';
-import SalesHomePage from './components/sales/flow/SalesHomePage';
-import SalesCustomersPage from './components/sales/flow/CustomersPage';
-import CustomerRecordPage from './components/sales/flow/CustomerRecordPage';
-import SalesInvoiceListPage from './components/sales/flow/InvoiceListPage';
-import SalesInvoicePage from './components/sales/flow/InvoicePage';
-import SalesPaymentsPage from './components/sales/flow/PaymentsPage';
-import SalesTeamPage from './components/sales/flow/SalesTeamPage';
-import SalesDeskTargetsPage from './components/sales/flow/SalesTargetsPage';
-import SalesDeskReportsPage from './components/sales/flow/SalesReportsPage';
-import SalesDeskDistributionPage from './components/sales/flow/LeadDistributionPage';
-import SalesApprovalsPage from './components/sales/flow/SalesApprovalsPage';
-import SalesProposalListPage from './components/sales/flow/ProposalListPage';
-import ProposalBuilderPage from './components/sales/flow/ProposalBuilderPage';
 import ProtectedRoute from './components/common/ProtectedRoute';
 import DepartmentRoute from './components/common/DepartmentRoute';
 import LoginPage from './components/common/LoginPage';
 import SignupPage from './components/common/SignupPage';
-import SSOLogin from './components/common/SSOLogin';
 import Layout from './components/common/Layout';
-import SalesDashboard from './components/sales/SalesDashboard';
-import ProjectsDashboard from './components/common/ProjectsDashboard';
-import ProjectDetailsPage from './components/common/ProjectDetailsPage';
-import ContactsPage from './components/common/ContactsPage';
-import LandingPage from './components/landing/LandingPage';
-import PrivacyPolicyPage from './components/landing/PrivacyPolicyPage';
-import OpenTaskRedirect from './components/common/OpenTaskRedirect';
-import CrmCompaniesPage from './components/common/CrmCompaniesPage';
-import AddCompanyPage from './components/common/AddCompanyPage';
-import CrmDealsPage from './components/sales/CrmDealsPage';
-import CrmLeadsPage from './components/sales/CrmLeadsPage';
-import CrmPipelinePage from './components/sales/CrmPipelinePage';
-import CrmCampaignPage from './components/common/CrmCampaignPage';
-import CrmProjectsPage from './components/common/CrmProjectsPage';
-import CompanyDetailsPage from './components/common/CompanyDetailsPage';
-import VideoCallPage from './components/common/VideoCallPage';
-import ITTasksPage from './components/it/ITTasksPage';
-import ITKanbanPage from './components/it/ITKanbanPage';
-import MarketingKanbanPage from './components/marketing/MarketingKanbanPage';
-import ITAnalyticsPage from './components/it/ITAnalyticsPage';
-import ITActivitiesPage from './components/it/ITActivitiesPage';
-import ITUploadDocumentPage from './components/it/ITUploadDocumentPage';
-import ITFileManagerPage from './components/it/ITFileManagerPage';
 // The IT and all other department calendars share one implementation.
-import ITCalendarPage from './components/common/TeamCalendar';
-import ITNotesPage from './components/it/ITNotesPage';
-import ITTesterDashboard from './components/it/ITTesterDashboard';
-import ITEmployeeDashboard from './components/it/ITEmployeeDashboard';
 import { isManagerUser, canSeeEffort } from './utils/access';
-import CreateNotePage from './components/common/CreateNotePage';
-import HRAttendance from './components/hr/HRAttendance';
+
+// Pages load on demand: only the page being opened is downloaded, not the whole app.
+const SalesPipelinePage = lazy(() => import('./components/sales/flow/SalesPipelinePage'));
+const SalesRecordPage = lazy(() => import('./components/sales/flow/SalesRecordPage'));
+const QuotationEditorPage = lazy(() => import('./components/sales/flow/QuotationEditorPage'));
+const QuotationRegisterPage = lazy(() => import('./components/sales/flow/QuotationRegisterPage'));
+const SalesAgendaPage = lazy(() => import('./components/sales/flow/SalesAgendaPage'));
+const SalesSettingsPage = lazy(() => import('./components/sales/flow/SalesSettingsPage'));
+const SalesHomePage = lazy(() => import('./components/sales/flow/SalesHomePage'));
+const SalesCustomersPage = lazy(() => import('./components/sales/flow/CustomersPage'));
+const CustomerRecordPage = lazy(() => import('./components/sales/flow/CustomerRecordPage'));
+const SalesInvoiceListPage = lazy(() => import('./components/sales/flow/InvoiceListPage'));
+const SalesInvoicePage = lazy(() => import('./components/sales/flow/InvoicePage'));
+const SalesPaymentsPage = lazy(() => import('./components/sales/flow/PaymentsPage'));
+const SalesTeamPage = lazy(() => import('./components/sales/flow/SalesTeamPage'));
+const SalesDeskTargetsPage = lazy(() => import('./components/sales/flow/SalesTargetsPage'));
+const SalesDeskReportsPage = lazy(() => import('./components/sales/flow/SalesReportsPage'));
+const SalesDeskDistributionPage = lazy(() => import('./components/sales/flow/LeadDistributionPage'));
+const SalesApprovalsPage = lazy(() => import('./components/sales/flow/SalesApprovalsPage'));
+const SalesProposalListPage = lazy(() => import('./components/sales/flow/ProposalListPage'));
+const ProposalBuilderPage = lazy(() => import('./components/sales/flow/ProposalBuilderPage'));
+const SSOLogin = lazy(() => import('./components/common/SSOLogin'));
+const SalesDashboard = lazy(() => import('./components/sales/SalesDashboard'));
+const ProjectsDashboard = lazy(() => import('./components/common/ProjectsDashboard'));
+const ProjectDetailsPage = lazy(() => import('./components/common/ProjectDetailsPage'));
+const ContactsPage = lazy(() => import('./components/common/ContactsPage'));
+const LandingPage = lazy(() => import('./components/landing/LandingPage'));
+const PrivacyPolicyPage = lazy(() => import('./components/landing/PrivacyPolicyPage'));
+const OpenTaskRedirect = lazy(() => import('./components/common/OpenTaskRedirect'));
+const CrmCompaniesPage = lazy(() => import('./components/common/CrmCompaniesPage'));
+const AddCompanyPage = lazy(() => import('./components/common/AddCompanyPage'));
+const CrmDealsPage = lazy(() => import('./components/sales/CrmDealsPage'));
+const CrmLeadsPage = lazy(() => import('./components/sales/CrmLeadsPage'));
+const CrmPipelinePage = lazy(() => import('./components/sales/CrmPipelinePage'));
+const CrmCampaignPage = lazy(() => import('./components/common/CrmCampaignPage'));
+const CrmProjectsPage = lazy(() => import('./components/common/CrmProjectsPage'));
+const CompanyDetailsPage = lazy(() => import('./components/common/CompanyDetailsPage'));
+const VideoCallPage = lazy(() => import('./components/common/VideoCallPage'));
+const ITTasksPage = lazy(() => import('./components/it/ITTasksPage'));
+const ITKanbanPage = lazy(() => import('./components/it/ITKanbanPage'));
+const MarketingKanbanPage = lazy(() => import('./components/marketing/MarketingKanbanPage'));
+const ITAnalyticsPage = lazy(() => import('./components/it/ITAnalyticsPage'));
+const ITActivitiesPage = lazy(() => import('./components/it/ITActivitiesPage'));
+const ITUploadDocumentPage = lazy(() => import('./components/it/ITUploadDocumentPage'));
+const ITFileManagerPage = lazy(() => import('./components/it/ITFileManagerPage'));
+const ITCalendarPage = lazy(() => import('./components/common/TeamCalendar'));
+const ITNotesPage = lazy(() => import('./components/it/ITNotesPage'));
+const ITTesterDashboard = lazy(() => import('./components/it/ITTesterDashboard'));
+const ITEmployeeDashboard = lazy(() => import('./components/it/ITEmployeeDashboard'));
+const CreateNotePage = lazy(() => import('./components/common/CreateNotePage'));
+const HRAttendance = lazy(() => import('./components/hr/HRAttendance'));
+const ITChatPage = lazy(() => import('./components/it/ITChatPage'));
+const AudioCallPage = lazy(() => import('./components/common/AudioCallPage'));
+const CallHistoryPage = lazy(() => import('./components/common/CallHistoryPage'));
+const CalendarPage = lazy(() => import('./components/common/TeamCalendar'));
+const EmailPage = lazy(() => import('./components/common/EmailPage'));
+const TodoPage = lazy(() => import('./components/common/TodoPage'));
+const TasksPage = lazy(() => import('./components/common/TasksPage'));
+const ProposalsPage = lazy(() => import('./components/common/ProposalsPage'));
+const ContractsPage = lazy(() => import('./components/common/ContractsPage'));
+const NotesPage = lazy(() => import('./components/it/ITNotesPage'));
+const FileManagerPage = lazy(() => import('./components/common/FileManagerPage'));
+const SocialFeedPage = lazy(() => import('./components/common/SocialFeedPage'));
+const KanbanPage = lazy(() => import('./components/common/KanbanPage'));
+const InvoicesPage = lazy(() => import('./components/common/InvoicesPage'));
+const PaymentsPage = lazy(() => import('./components/common/PaymentsPage'));
+const PaymentDetailsPage = lazy(() => import('./components/common/PaymentDetailsPage'));
+const SuperAdminDashboard = lazy(() => import('./components/super-admin/SuperAdminDashboard'));
+const Companies = lazy(() => import('./components/common/Companies'));
+const Subscriptions = lazy(() => import('./components/super-admin/Subscriptions'));
+const Packages = lazy(() => import('./components/super-admin/Packages'));
+const Domain = lazy(() => import('./components/super-admin/Domain'));
+const PurchaseTransaction = lazy(() => import('./components/super-admin/PurchaseTransaction'));
+const EstimationsPage = lazy(() => import('./components/common/EstimationsPage'));
+const ActivitiesPage = lazy(() => import('./components/common/ActivitiesPage'));
+const FollowupsPage = lazy(() => import('./components/common/FollowupsPage'));
+const MeetingsPage = lazy(() => import('./components/meetings/MeetingsPage'));
+const AnalyticsPage = lazy(() => import('./components/common/AnalyticsPage'));
+const WorkloadReportPage = lazy(() => import('./components/common/WorkloadReportPage'));
+const UniversalKanbanPage = lazy(() => import('./components/common/UniversalKanbanPage'));
+const LeadReport = lazy(() => import('./components/sales/LeadReport'));
+const DealReport = lazy(() => import('./components/sales/DealReport'));
+const ContactReportsPage = lazy(() => import('./components/common/ContactReportsPage'));
+const CompanyReportsPage = lazy(() => import('./components/common/CompanyReportsPage'));
+const ProjectReportsPage = lazy(() => import('./components/common/ProjectReportsPage'));
+const TaskReportsPage = lazy(() => import('./components/common/TaskReportsPage'));
+const ContactDetailsPage = lazy(() => import('./components/common/ContactDetailsPage'));
+const RolesPermissionsPage = lazy(() => import('./components/common/RolesPermissionsPage'));
+const DeleteAccountRequestPage = lazy(() => import('./components/common/DeleteAccountRequestPage'));
+const MembershipPlansPage = lazy(() => import('./components/super-admin/MembershipPlansPage'));
+const MembershipAddonsPage = lazy(() => import('./components/super-admin/MembershipAddonsPage'));
+const MembershipTransactionsPage = lazy(() => import('./components/super-admin/MembershipTransactionsPage'));
+const PagesPage = lazy(() => import('./components/common/PagesPage'));
+const AllBlogsPage = lazy(() => import('./components/marketing/AllBlogsPage'));
+const BlogCategoriesPage = lazy(() => import('./components/marketing/BlogCategoriesPage'));
+const BlogCommentsPage = lazy(() => import('./components/marketing/BlogCommentsPage'));
+const BlogTagsPage = lazy(() => import('./components/marketing/BlogTagsPage'));
+const ManageUsersPage = lazy(() => import('./components/common/ManageUsersPage'));
+const RolePermissionsDetailPage = lazy(() => import('./components/common/RolePermissionsDetailPage'));
+const TaskDetailsPage = lazy(() => import('./components/common/TaskDetailsPage'));
+const LeadDetailsPage = lazy(() => import('./components/sales/LeadDetailsPage'));
+const LeadDistributionPage = lazy(() => import('./components/sales/LeadDistributionPage'));
+const DealsKanbanBoard = lazy(() => import('./components/sales/DealsKanbanBoard'));
+const DealDetailsPage = lazy(() => import('./components/sales/DealDetailsPage'));
+const QuotationsPage = lazy(() => import('./components/sales/QuotationsPage'));
+const CustomersPage = lazy(() => import('./components/common/CustomersPage'));
+const SalesTargetsPage = lazy(() => import('./components/sales/SalesTargetsPage'));
+const PerformancePage = lazy(() => import('./components/sales/PerformancePage'));
+const CommissionPage = lazy(() => import('./components/sales/CommissionPage'));
+const NotificationsPage = lazy(() => import('./components/common/NotificationsPage'));
+const BacklogPage = lazy(() => import('./components/common/BacklogPage'));
+const AdminDashboard = lazy(() => import('./components/common/AdminDashboard'));
+const ProfileSettingsPage = lazy(() => import('./components/common/ProfileSettingsPage'));
+const DepartmentsPage = lazy(() => import('./components/common/DepartmentsPage'));
+const AutomationRulesPage = lazy(() => import('./components/common/AutomationRulesPage'));
+const SeoGmbPage = lazy(() => import('./components/seo-gmb/SeoGmbPage'));
+const RevenueForecastPage = lazy(() => import('./components/sales/RevenueForecastPage'));
+const MarketingDashboard = lazy(() => import('./components/marketing/MarketingDashboard'));
+const SeoGmbProjectsPage = lazy(() => import('./components/seo-gmb/SeoGmbProjectsPage'));
+const SeoGmbProjectSetupPage = lazy(() => import('./components/seo-gmb/SeoGmbProjectSetupPage'));
+const SeoGmbWebsiteAuditPage = lazy(() => import('./components/seo-gmb/SeoGmbWebsiteAuditPage'));
+const SeoGmbKeywordManagementPage = lazy(() => import('./components/seo-gmb/SeoGmbKeywordManagementPage'));
+const SeoGmbOnPageSeoPage = lazy(() => import('./components/seo-gmb/SeoGmbOnPageSeoPage'));
+const SeoGmbContentMarketingPage = lazy(() => import('./components/seo-gmb/SeoGmbContentMarketingPage'));
+const SeoGmbOffPageSeoPage = lazy(() => import('./components/seo-gmb/SeoGmbOffPageSeoPage'));
+const SeoGmbGmbProfilePage = lazy(() => import('./components/seo-gmb/SeoGmbGmbProfilePage'));
+const SeoGmbGoogleIntegrationsPage = lazy(() => import('./components/seo-gmb/SeoGmbGoogleIntegrationsPage'));
+const SeoGmbRankTrackingPage = lazy(() => import('./components/seo-gmb/SeoGmbRankTrackingPage'));
+const SeoGmbReportsPage = lazy(() => import('./components/seo-gmb/SeoGmbReportsPage'));
+const SeoGmbDocumentsPage = lazy(() => import('./components/seo-gmb/SeoGmbDocumentsPage'));
+const SeoGmbAutomationPage = lazy(() => import('./components/seo-gmb/SeoGmbAutomationPage'));
+const SeoGmbGeoOptimizationPage = lazy(() => import('./components/seo-gmb/SeoGmbGeoOptimizationPage'));
+const SeoGmbAiContentGenerationPage = lazy(() => import('./components/seo-gmb/SeoGmbAiContentGenerationPage'));
+const SeoGmbPredictiveAnalysisPage = lazy(() => import('./components/seo-gmb/SeoGmbPredictiveAnalysisPage'));
+const SeoGmbLocationIntelligencePage = lazy(() => import('./components/seo-gmb/SeoGmbLocationIntelligencePage'));
+const ITTeamsPage = lazy(() => import('./components/it/ITTeamsPage'));
+const ITManagerDashboard = lazy(() => import('./components/it/ITManagerDashboard'));
+const ITTicketAssignmentsPage = lazy(() => import('./components/it/ITTicketAssignmentsPage'));
+const ITBugTrackingPage = lazy(() => import('./components/it/ITBugTrackingPage'));
+const ITTestCasesPage = lazy(() => import('./components/it/ITTestCasesPage'));
+const ITRepositoriesPage = lazy(() => import('./components/it/ITRepositoriesPage'));
+const HRDashboard = lazy(() => import('./components/hr/HRDashboard'));
+const HREmployees = lazy(() => import('./components/hr/HREmployees'));
+const HRRecruitment = lazy(() => import('./components/hr/HRRecruitment'));
+const HRPerformance = lazy(() => import('./components/hr/HRPerformance'));
+const HRPayroll = lazy(() => import('./components/hr/HRPayroll'));
+const EmployeeMonthlyReport = lazy(() => import('./components/common/EmployeeMonthlyReport'));
+const RegistrationRequestsPage = lazy(() => import('./components/hr/RegistrationRequestsPage'));
+const PageLoading = () => (<div style={{ padding: 32, color: '#64748b', fontSize: 14 }}>Loading…</div>);
 
 
 
-import ITChatPage from './components/it/ITChatPage';
-import AudioCallPage from './components/common/AudioCallPage';
-import CallHistoryPage from './components/common/CallHistoryPage';
-import CalendarPage from './components/common/TeamCalendar';
-import EmailPage from './components/common/EmailPage';
-import TodoPage from './components/common/TodoPage';
-import TasksPage from './components/common/TasksPage';
-import ProposalsPage from './components/common/ProposalsPage';
-import ContractsPage from './components/common/ContractsPage';
-import NotesPage from './components/it/ITNotesPage';
-import FileManagerPage from './components/common/FileManagerPage';
-import SocialFeedPage from './components/common/SocialFeedPage';
-import KanbanPage from './components/common/KanbanPage';
-import InvoicesPage from './components/common/InvoicesPage';
-import PaymentsPage from './components/common/PaymentsPage';
-import PaymentDetailsPage from './components/common/PaymentDetailsPage';
-import SuperAdminDashboard from './components/super-admin/SuperAdminDashboard';
-import Companies from './components/common/Companies';
-import Subscriptions from './components/super-admin/Subscriptions';
-import Packages from './components/super-admin/Packages';
-import Domain from './components/super-admin/Domain';
-import PurchaseTransaction from './components/super-admin/PurchaseTransaction';
-import EstimationsPage from './components/common/EstimationsPage';
-import ActivitiesPage from './components/common/ActivitiesPage';
-import FollowupsPage from './components/common/FollowupsPage';
-import MeetingsPage from './components/meetings/MeetingsPage';
-import AnalyticsPage from './components/common/AnalyticsPage';
-import WorkloadReportPage from './components/common/WorkloadReportPage';
-import UniversalKanbanPage from './components/common/UniversalKanbanPage';
-import LeadReport from './components/sales/LeadReport';
-import DealReport from './components/sales/DealReport';
-import ContactReportsPage from './components/common/ContactReportsPage';
-import CompanyReportsPage from './components/common/CompanyReportsPage';
-import ProjectReportsPage from './components/common/ProjectReportsPage';
-import TaskReportsPage from './components/common/TaskReportsPage';
-import ContactDetailsPage from './components/common/ContactDetailsPage';
-import RolesPermissionsPage from './components/common/RolesPermissionsPage';
-import DeleteAccountRequestPage from './components/common/DeleteAccountRequestPage';
-import MembershipPlansPage from './components/super-admin/MembershipPlansPage';
-import MembershipAddonsPage from './components/super-admin/MembershipAddonsPage';
-import MembershipTransactionsPage from './components/super-admin/MembershipTransactionsPage';
-import PagesPage from './components/common/PagesPage';
-import AllBlogsPage from './components/marketing/AllBlogsPage';
-import BlogCategoriesPage from './components/marketing/BlogCategoriesPage';
-import BlogCommentsPage from './components/marketing/BlogCommentsPage';
-import BlogTagsPage from './components/marketing/BlogTagsPage';
-import ManageUsersPage from './components/common/ManageUsersPage';
-import RolePermissionsDetailPage from './components/common/RolePermissionsDetailPage';
-import TaskDetailsPage from './components/common/TaskDetailsPage';
-import LeadDetailsPage from './components/sales/LeadDetailsPage';
-import LeadDistributionPage from './components/sales/LeadDistributionPage';
-import DealsKanbanBoard from './components/sales/DealsKanbanBoard';
-import DealDetailsPage from './components/sales/DealDetailsPage';
-import QuotationsPage from './components/sales/QuotationsPage';
-import CustomersPage from './components/common/CustomersPage';
-import SalesTargetsPage from './components/sales/SalesTargetsPage';
-import PerformancePage from './components/sales/PerformancePage';
-import CommissionPage from './components/sales/CommissionPage';
-import NotificationsPage from './components/common/NotificationsPage';
-import BacklogPage from './components/common/BacklogPage';
-import AdminDashboard from './components/common/AdminDashboard';
-import ProfileSettingsPage from './components/common/ProfileSettingsPage';
-import DepartmentsPage from './components/common/DepartmentsPage';
-import AutomationRulesPage from './components/common/AutomationRulesPage';
-import SeoGmbPage from './components/seo-gmb/SeoGmbPage';
-import RevenueForecastPage from './components/sales/RevenueForecastPage';
-import MarketingDashboard from './components/marketing/MarketingDashboard';
-import SeoGmbProjectsPage from './components/seo-gmb/SeoGmbProjectsPage';
-import SeoGmbProjectSetupPage from './components/seo-gmb/SeoGmbProjectSetupPage';
-import SeoGmbWebsiteAuditPage from './components/seo-gmb/SeoGmbWebsiteAuditPage';
-import SeoGmbKeywordManagementPage from './components/seo-gmb/SeoGmbKeywordManagementPage';
-import SeoGmbOnPageSeoPage from './components/seo-gmb/SeoGmbOnPageSeoPage';
-import SeoGmbContentMarketingPage from './components/seo-gmb/SeoGmbContentMarketingPage';
-import SeoGmbOffPageSeoPage from './components/seo-gmb/SeoGmbOffPageSeoPage';
-import SeoGmbGmbProfilePage from './components/seo-gmb/SeoGmbGmbProfilePage';
-import SeoGmbGoogleIntegrationsPage from './components/seo-gmb/SeoGmbGoogleIntegrationsPage';
-import SeoGmbRankTrackingPage from './components/seo-gmb/SeoGmbRankTrackingPage';
-import SeoGmbReportsPage from './components/seo-gmb/SeoGmbReportsPage';
-import SeoGmbDocumentsPage from './components/seo-gmb/SeoGmbDocumentsPage';
-import SeoGmbAutomationPage from './components/seo-gmb/SeoGmbAutomationPage';
-import SeoGmbGeoOptimizationPage from './components/seo-gmb/SeoGmbGeoOptimizationPage';
-import SeoGmbAiContentGenerationPage from './components/seo-gmb/SeoGmbAiContentGenerationPage';
-import SeoGmbPredictiveAnalysisPage from './components/seo-gmb/SeoGmbPredictiveAnalysisPage';
-import SeoGmbLocationIntelligencePage from './components/seo-gmb/SeoGmbLocationIntelligencePage';
 
-import ITTeamsPage from './components/it/ITTeamsPage';
-import ITManagerDashboard from './components/it/ITManagerDashboard';
-import ITTicketAssignmentsPage from './components/it/ITTicketAssignmentsPage';
-import ITBugTrackingPage from './components/it/ITBugTrackingPage';
-import ITTestCasesPage from './components/it/ITTestCasesPage';
-import ITRepositoriesPage from './components/it/ITRepositoriesPage';
-import HRDashboard from './components/hr/HRDashboard';
-import HREmployees from './components/hr/HREmployees';
-import HRRecruitment from './components/hr/HRRecruitment';
-import HRPerformance from './components/hr/HRPerformance';
-import HRPayroll from './components/hr/HRPayroll';
-import EmployeeMonthlyReport from './components/common/EmployeeMonthlyReport';
-import RegistrationRequestsPage from './components/hr/RegistrationRequestsPage';
 
 // Shared modules across departments
 const SHARED_MODULES = [
@@ -471,7 +474,7 @@ function AppContent() {
       hideSidebar={isVideoCall}
       hideHeader={isVideoCall}
     >
-      <Routes>
+      <Suspense fallback={<PageLoading />}><Routes>
         <Route path="/" element={<DashboardRouter />} />
         <Route path="/dashboard" element={<DashboardRouter />} />
         <Route path="/deals/:designation/:username/dashboard" element={<SalesDashboard />} />
@@ -685,7 +688,7 @@ function AppContent() {
         {DEPARTMENTS.map(dept => (
           <React.Fragment key={dept}>
             <Route path={`/${dept}/:designation/:username/*`} element={<DepartmentRoute>
-              <Routes>
+              <Suspense fallback={<PageLoading />}><Routes>
                 <Route path="contacts" element={<ContactsPage />} />
                 <Route path="companies" element={<CrmCompaniesPage />} />
                 <Route path="campaign" element={<CrmCampaignPage />} />
@@ -717,7 +720,7 @@ function AppContent() {
                 <Route path="performance" element={<PerformancePage />} />
                 <Route path="commission" element={<CommissionPage />} />
                 <Route path="distribution" element={<LeadDistributionPage />} />
-              </Routes>
+              </Routes></Suspense>
             </DepartmentRoute>} />
           </React.Fragment>
         ))}
@@ -771,7 +774,7 @@ function AppContent() {
         <Route path="/super-admin/purchase-transaction" element={<ProtectedRoute requiredRoles="Super Admin"><PurchaseTransaction /></ProtectedRoute>} />
         <Route path="/super-admin/registration-requests" element={<ProtectedRoute requiredRoles={['Super Admin', 'Admin']}><RegistrationRequestsPage /></ProtectedRoute>} />
         <Route path="/registration-requests" element={<RegistrationRequestsPage />} />
-      </Routes>
+      </Routes></Suspense>
     </Layout>
     </>
   );
@@ -781,7 +784,7 @@ function App() {
   return (
     <Router>
       <AuthProvider>
-        <Routes>
+        <Suspense fallback={<PageLoading />}><Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/landing" element={<LandingPage />} />
           <Route path="/privacy" element={<PrivacyPolicyPage />} />
@@ -799,7 +802,7 @@ function App() {
               </ProtectedRoute>
             }
           />
-        </Routes>
+        </Routes></Suspense>
       </AuthProvider>
     </Router>
   );

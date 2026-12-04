@@ -4,6 +4,7 @@ import { ArrowLeft, Loader2, Save, Download, Eye, Mail, MessageCircle, Wallet, T
 import { useSalesBase, useSalesMeta, money2, fmtDate, fmtWhen, Badge, Modal, inputCls, labelCls, btn, ErrorNote, ymd, addDays, dayOf } from './salesShared';
 import { ItemsTable, TotalsCard, ClientFields, totalsOf, blankItem } from './LineItems';
 import { desk, Loading, Card, INVOICE_STATUS_STYLE, invoicePdfUrl, receiptPdfUrl, monthLabel } from './deskShared';
+import Select from './Select';
 
 /**
  * Invoice: edit while Draft, then send (email with PDF, or mark as sent) and record payments.
@@ -52,7 +53,7 @@ function PaymentModal({ invoice, modes, onClose, onDone }) {
         <div className="grid grid-cols-2 gap-3">
           <div><label className={labelCls}>Amount received (₹) <span className="text-red-600">*</span></label><input autoFocus value={f.amount} onChange={e => set('amount', e.target.value.replace(/[^\d.]/g, ''))} className={inputCls} /></div>
           <div><label className={labelCls}>Received on</label><input type="date" max={ymd()} value={f.date} onChange={e => set('date', e.target.value)} className={inputCls} /></div>
-          <div><label className={labelCls}>Mode</label><select value={f.mode} onChange={e => set('mode', e.target.value)} className={inputCls}>{modes.map(m => <option key={m}>{m}</option>)}</select></div>
+          <div><label className={labelCls}>Mode</label><Select value={f.mode} onChange={e => set('mode', e.target.value)} className={inputCls}>{modes.map(m => <option key={m}>{m}</option>)}</Select></div>
           <div><label className={labelCls}>{f.mode === 'Cheque' ? 'Cheque number' : 'Reference / UTR'}{needRef && <span className="text-red-600"> *</span>}</label><input value={f.reference} onChange={e => set('reference', e.target.value)} className={inputCls} /></div>
         </div>
         <div><label className={labelCls}>Notes</label><input value={f.notes} onChange={e => set('notes', e.target.value)} placeholder="Optional" className={inputCls} /></div>
@@ -184,7 +185,7 @@ export default function InvoicePage() {
               <div className="grid grid-cols-[110px_1fr] items-center gap-2"><label className="text-[12px] text-gray-500">Invoice date</label><input type="date" disabled={!draft} value={form.date} onChange={e => setF('date', e.target.value)} className={`${inputCls} disabled:bg-gray-50`} /></div>
               <div className="grid grid-cols-[110px_1fr] items-center gap-2"><label className="text-[12px] text-gray-500">Due date</label><input type="date" disabled={status === 'Paid'} value={form.dueDate} onChange={e => setF('dueDate', e.target.value)} className={`${inputCls} disabled:bg-gray-50`} /></div>
               <div className="grid grid-cols-[110px_1fr] items-center gap-2"><label className="text-[12px] text-gray-500">GST</label>
-                <select disabled={!draft} value={form.gstMode} onChange={e => setF('gstMode', e.target.value)} className={`${inputCls} disabled:bg-gray-50`}><option value="intra">CGST + SGST (same state)</option><option value="inter">IGST (other state)</option></select></div>
+                <Select disabled={!draft} value={form.gstMode} onChange={e => setF('gstMode', e.target.value)} className={`${inputCls} disabled:bg-gray-50`}><option value="intra">CGST + SGST (same state)</option><option value="inter">IGST (other state)</option></Select></div>
               {!draft && dirty && <button onClick={save} className={btn.ghost}><Save size={13} /> Save due date</button>}
             </div>
           </div>

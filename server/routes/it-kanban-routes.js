@@ -1333,6 +1333,20 @@ app.get('/api/it-kanban/labels', async (req, res) => {
     }
   });
 
+  // name (username, "First Last" or first name, lower case) -> department; refreshed at most once a minute.
+  let deptNameCache = { at: 0, map: new Map() };
+  async function userDepartmentsByName(conn) {
+    if (Date.now() - deptNameCache.at < 60 * 1000) return deptNameCache.map;
+    const [users] = await conn.query('SELECT username, first_name, last_name, department FROM users ORDER BY id');
+    const map = new Map();
+    const put = (k, d) => { k = String(k || '').trim().toLowerCase(); if (k && !map.has(k)) map.set(k, d); };
+    users.forEach(u => put(u.username, u.department));
+    users.forEach(u => put(`${String(u.first_name || '').trim()} ${String(u.last_name || '').trim()}`, u.department));
+    users.forEach(u => put(u.first_name, u.department));
+    deptNameCache = { at: Date.now(), map };
+    return map;
+  }
+
   app.get('/api/it-kanban/issues', async (req, res) => {
     try {
       res.set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
@@ -1349,47 +1363,17 @@ app.get('/api/it-kanban/labels', async (req, res) => {
                -- label and goes stale the moment an item moves, so anything showing a sprint
                -- should read this instead.
                s.name AS sprint_name,
-               s.status AS sprint_status,
-               u_assignee.department AS assignee_department,
-               u_reporter.department AS reporter_department
+               s.status AS sprint_status
         FROM it_kanban_issues i
         LEFT JOIN projects p ON p.id = COALESCE(i.parent_id, i.project_id)
         LEFT JOIN sprints s ON s.id = i.sprint_id
-        LEFT JOIN users u_assignee ON (
-          u_assignee.id = (
-            SELECT id FROM users u
-            WHERE u.username COLLATE utf8mb4_unicode_ci = TRIM(i.assignee) COLLATE utf8mb4_unicode_ci
-               OR CONCAT(TRIM(COALESCE(u.first_name, '')), ' ', TRIM(COALESCE(u.last_name, ''))) COLLATE utf8mb4_unicode_ci = TRIM(i.assignee) COLLATE utf8mb4_unicode_ci
-               OR u.first_name COLLATE utf8mb4_unicode_ci = TRIM(i.assignee) COLLATE utf8mb4_unicode_ci
-            LIMIT 1
-          )
-        )
-        LEFT JOIN users u_reporter ON (
-          u_reporter.id = (
-            SELECT id FROM users u
-            WHERE u.username COLLATE utf8mb4_unicode_ci = TRIM(i.reporter) COLLATE utf8mb4_unicode_ci
-               OR CONCAT(TRIM(COALESCE(u.first_name, '')), ' ', TRIM(COALESCE(u.last_name, ''))) COLLATE utf8mb4_unicode_ci = TRIM(i.reporter) COLLATE utf8mb4_unicode_ci
-               OR u.first_name COLLATE utf8mb4_unicode_ci = TRIM(i.reporter) COLLATE utf8mb4_unicode_ci
-            LIMIT 1
-          )
-        )
       `;
       const params = [];
-
-      // Full transparency everywhere: tasks across all departments are visible without department restrictions
-      if (department && req.query.strict === 'true') {
-        const deptNorm = department.toLowerCase().trim();
-        const deptPattern = `%${deptNorm}%`;
-        query += `
-          WHERE (
-            LOWER(i.department) LIKE ?
-            OR (i.department IS NULL AND ? = 'it')
-            OR LOWER(COALESCE(u_assignee.department, '')) LIKE ?
-            OR LOWER(COALESCE(u_reporter.department, '')) LIKE ?
-          )
-        `;
-        params.push(deptPattern, deptNorm, deptPattern, deptPattern);
-      }
+      // Assignee/reporter departments come from one small in-memory name map instead of two
+      // correlated user look-ups per ticket (which made this query scan users thousands of times).
+      const deptByName = await userDepartmentsByName(db);
+      const deptOf = (name) => deptByName.get(String(name || '').trim().toLowerCase()) || null;
+      const strictDept = department && req.query.strict === 'true' ? String(department).toLowerCase().trim() : null;
       // Sales staff work in Sales, not in IT/Marketing task boards: they see Sales tasks and work
       // assigned to them. Managers and admins keep the full view.
       // Tickets store people by name, and names collide (a sales executive can share a name with
@@ -1407,7 +1391,7 @@ app.get('/api/it-kanban/labels', async (req, res) => {
           if (Number(n) <= 1) myNames.push(fullName);
         }
         const mine = myNames.filter(Boolean);
-        query += ((department && req.query.strict === 'true') ? ' AND ' : ' WHERE ') +
+        query += ' WHERE ' +
           `(LOWER(COALESCE(i.department, '')) LIKE '%sales%'${mine.length ? ' OR LOWER(TRIM(i.assignee)) IN (?)' : ''})`;
         if (mine.length) params.push(mine);
       }
@@ -1415,7 +1399,25 @@ app.get('/api/it-kanban/labels', async (req, res) => {
       // Backlog. Unranked rows keep the old newest-first behaviour at the end.
       query += ' ORDER BY i.rank_order IS NULL, i.rank_order ASC, i.created_at DESC';
 
-      const [issues] = await db.query(query, params);
+      // Optional paging so the screens can show the first rows at once and load the rest behind them.
+      const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 0, 0), 5000);
+      const offset = Math.max(parseInt(req.query.offset, 10) || 0, 0);
+      if (limit && !strictDept) { query += ' LIMIT ? OFFSET ?'; params.push(limit, offset); }
+      let [issues] = await db.query(query, params);
+      if (limit) {
+        const [[{ total }]] = await db.query('SELECT COUNT(*) AS total FROM it_kanban_issues');
+        res.set('X-Total-Count', String(total));
+        res.set('Access-Control-Expose-Headers', 'X-Total-Count');
+      }
+      issues = issues.map(i => ({ ...i, assignee_department: deptOf(i.assignee), reporter_department: deptOf(i.reporter) }));
+      if (strictDept) {
+        issues = issues.filter(i =>
+          String(i.department || '').toLowerCase().includes(strictDept) ||
+          (i.department == null && strictDept === 'it') ||
+          String(i.assignee_department || '').toLowerCase().includes(strictDept) ||
+          String(i.reporter_department || '').toLowerCase().includes(strictDept));
+        if (limit) issues = issues.slice(offset, offset + limit);
+      }
 
       // Parse JSON fields back to objects for the frontend
       const formattedIssues = issues.map(issue => ({
