@@ -37,6 +37,19 @@ const isPublic = (req) => {
   return req.method === 'OPTIONS' || PUBLIC_API.some(p => p.method === req.method && p.path.test(url));
 };
 
+// Lets one trusted server (the Employee Tracking system) read data here with a single
+// shared secret instead of a real login -- no password to store or rotate on its side,
+// and no fake person needing an account in `users`. Unset by default, so this does
+// nothing until deliberately configured.
+const INTEGRATION_API_KEY = process.env.INTEGRATION_API_KEY || null;
+
+const isValidIntegrationKey = (key) => {
+  if (!INTEGRATION_API_KEY || !key) return false;
+  const a = Buffer.from(String(key));
+  const b = Buffer.from(INTEGRATION_API_KEY);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+};
+
 const parseCookies = (header) => {
   const out = {};
   String(header || '').split(';').forEach(part => {
@@ -80,6 +93,19 @@ const roleIsAdmin = (role) => String(role || '').toLowerCase().includes('admin')
 const createSessionMiddleware = (pool) => async (req, res, next) => {
   if (!req.path.startsWith('/api') && !(req.originalUrl || '').startsWith('/api')) return next();
   if (isPublic(req)) return next();
+
+  const integrationKey = req.headers['x-integration-api-key'];
+  if (integrationKey) {
+    if (!isValidIntegrationKey(integrationKey)) {
+      return res.status(401).json({ error: 'Invalid integration API key', code: 'INVALID_API_KEY' });
+    }
+    req.user = {
+      id: null, role: 'Integration', department_role: null, job_title: null,
+      name: 'Employee Tracking Integration', username: 'emp-tracking-integration',
+      email: null, department: null, isManager: true, isAdmin: true
+    };
+    return next();
+  }
 
   const token = readToken(req);
   if (!token) return res.status(401).json({ error: 'Please log in', code: 'NOT_AUTHENTICATED' });

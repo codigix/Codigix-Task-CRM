@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
 import { getDataAccessLevel } from '../utils/roleBasedAccess';
 import { API_BASE_URL } from '../config/environment';
+import { reportDeviceToTracking } from '../utils/reportDeviceToTracking';
 import { forgetPushOnLogout } from '../utils/push';
 
 export const AuthContext = createContext();
@@ -343,6 +344,7 @@ export const AuthProvider = ({ children }) => {
       userData.role = userData.role_name;
     }
     setUser(userData);
+    reportDeviceToTracking();
   }, []);
 
   const hasPermission = useCallback((module, action) => {

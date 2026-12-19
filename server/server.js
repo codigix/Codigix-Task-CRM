@@ -5,6 +5,7 @@ const bodyParser = require('body-parser');
 const path = require('path');
 const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
+const axios = require('axios');
 
 dotenv.config({ path: path.join(__dirname, '.env') });
 const NODE_ENV = process.env.NODE_ENV || 'development';
@@ -207,6 +208,27 @@ authRouter.get('/me', async (req, res) => {
     res.json(publicUser(rows[0]));
   } catch (error) {
     res.status(500).json({ error: 'Failed to load user' });
+  }
+});
+
+// Tells the Employee Tracking system which device this user is on, right after login,
+// so that device gets assigned to them there. Uses the verified session's own email --
+// never one the client could send -- so this can only ever report who really logged in.
+authRouter.post('/report-device', async (req, res) => {
+  const { device_id } = req.body || {};
+  if (!device_id) return res.status(400).json({ error: 'device_id is required' });
+  if (!process.env.WORK_TRACKING_URL || !process.env.WORK_TRACKING_TASK_APP_KEY) {
+    return res.json({ skipped: true }); // integration not configured yet; not an error for the user
+  }
+  try {
+    await axios.post(`${process.env.WORK_TRACKING_URL}/api/v1/integrations/task-app/login`, {
+      employee_email: req.user.email, employee_name: req.user.name, device_id,
+    }, { headers: { 'X-Task-App-Api-Key': process.env.WORK_TRACKING_TASK_APP_KEY }, timeout: 5000 });
+    res.json({ success: true });
+  } catch (err) {
+    // Never block the user's login over this -- just log it.
+    console.error('report-device failed:', err.response?.data || err.message);
+    res.json({ success: false });
   }
 });
 
