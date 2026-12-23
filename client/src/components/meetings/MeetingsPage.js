@@ -48,7 +48,7 @@ const fmtDt = (dt) => {
   if (!dt) return '—';
   const d = new Date(dt);
   return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) +
-    ' · ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    ' · ' + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
 };
 const fmtDate = (d) => d ? new Date(d).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
 const isValidEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(e).trim());
@@ -604,7 +604,7 @@ function MeetingDetail({ meetingId, me, onClose, onRefresh, onFlash }) {
   const copyInvite = async () => {
     const start = new Date(m.scheduled_at);
     const end = new Date(start.getTime() + (m.duration_min || 60) * 60000);
-    const time = (d) => d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    const time = (d) => d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
     const text = [
       m.title,
       `Host: ${m.host_name || '—'}`,

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import {
   X, Loader2, Phone, Mail, MessageCircle, Users, MapPin, StickyNote, CalendarClock, CheckCircle2, XCircle, PauseCircle,
-  ArrowRightLeft, FileText, Send, Receipt, Wallet, Trophy, ThumbsDown, RotateCcw, UserCheck, Clock, Video, AlertTriangle, PlusCircle, RefreshCw
+  ArrowRightLeft, FileText, Send, Receipt, Wallet, Trophy, ThumbsDown, RotateCcw, UserCheck, Clock, Video, AlertTriangle, PlusCircle, RefreshCw, Eye
 } from 'lucide-react';
 import { API_BASE_URL } from '../../../config/environment';
 import Select from './Select';
@@ -38,7 +38,7 @@ export const ymd = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth()
 export const dayOf = (v) => { if (!v) return ''; const s = String(v); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : ymd(new Date(v)); };
 export const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
 export const fmtDate = (v) => (v ? new Date(String(v).length === 10 ? `${v}T12:00:00` : v).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '—');
-export const fmtWhen = (v) => (v ? new Date(v).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—');
+export const fmtWhen = (v) => { if (!v) return '—'; const d = new Date(v); return `${d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })}, ${d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })}`; };
 export const relDay = (v) => {
   if (!v) return '';
   const d = new Date(String(v).replace(' ', 'T'));
@@ -267,6 +267,14 @@ const BAD_OUTCOME = /not interested|not reachable|not a fit|no reply|no response
 const OUTCOME_NEXT = [[/asked for quotation/i, 'Send quotation'], [/call back later|not reachable|no reply|no response/i, 'Call again'], [/negotiat|price discussed/i, 'Negotiate price'], [/demo done/i, 'Send proposal'], [/^interested$/i, 'Schedule demo'], [/requirement understood/i, 'Send proposal']];
 const QUICK_DAYS = [['Tomorrow', 1], ['In 3 days', 3], ['Next week', 7], ['In 2 weeks', 14]];
 
+// Module-scope so its identity is stable: defining it inside the component remounts the textarea on every keystroke (caret jumps to 0 → reversed typing).
+const Step = ({ n, title, hint, children }) => (
+  <section>
+    <div className="flex items-baseline gap-2 mb-2"><span className="w-5 h-5 rounded-full bg-gray-900 text-white text-[11px] font-semibold inline-flex items-center justify-center shrink-0">{n}</span><h3 className="text-[13px] font-semibold text-gray-900">{title}</h3>{hint && <span className="text-[11.5px] text-gray-500">{hint}</span>}</div>
+    {children}
+  </section>
+);
+
 export function CompleteFollowupModal({ meta, followup, onClose, onSaved }) {
   const [nextAction, setNextAction] = useState('');
   const [nextTouched, setNextTouched] = useState(false);
@@ -289,12 +297,6 @@ export function CompleteFollowupModal({ meta, followup, onClose, onSaved }) {
     try { await api('/followups/' + followup.id + '/complete', { method: 'POST', body: { outcome, notes, nextAction, next: planNext ? { ...next, subject: next.subject || nextAction || undefined } : null } }); onSaved({ outcome }); } catch (e) { setError(e.message); setSaving(false); }
   };
   const when = [followup.date && fmtDate(followup.date), followup.time].filter(Boolean).join(' · ');
-  const Step = ({ n, title, hint, children }) => (
-    <section>
-      <div className="flex items-baseline gap-2 mb-2"><span className="w-5 h-5 rounded-full bg-gray-900 text-white text-[11px] font-semibold inline-flex items-center justify-center shrink-0">{n}</span><h3 className="text-[13px] font-semibold text-gray-900">{title}</h3>{hint && <span className="text-[11.5px] text-gray-500">{hint}</span>}</div>
-      {children}
-    </section>
-  );
   return (
     <Drawer title="Mark follow-up done" onClose={onClose} width="max-w-xl"
       footer={<><button onClick={onClose} className={btn.ghost}>Cancel</button><button onClick={save} disabled={saving} className={btn.green}>{saving && <Loader2 size={13} className="animate-spin" />} {planNext ? 'Mark done & schedule next' : 'Mark done'}</button></>}>
@@ -415,44 +417,140 @@ export function RescheduleModal({ followup, onClose, onSaved }) {
   );
 }
 
-/** Follow-ups and meetings list with done / reschedule / cancel. onChanged gets { outcome } when one is marked done. */
-export function FollowupList({ items, meta, onChanged, emptyText = 'Nothing scheduled.' }) {
+/** 12-hour time from a stored "HH:mm". */
+const time12 = (hm) => { if (!hm) return ''; const [h, m] = String(hm).split(':'); const H = Number(h); return `${((H + 11) % 12) + 1}:${m} ${H < 12 ? 'AM' : 'PM'}`; };
+const FU_OPEN = (f) => ['Scheduled', 'Pending', 'Overdue'].includes(f.status);
+const fuIcon = (t) => (/meet/i.test(t) ? Video : /visit|demo/i.test(t) ? MapPin : /mail/i.test(t) ? Mail : /whats/i.test(t) ? MessageCircle : Phone);
+/** "Tomorrow / Today / 3d overdue" pill tone + text for an open follow-up's date. */
+const fuDay = (date) => {
+  const d = new Date(`${String(date).slice(0, 10)}T00:00:00`); const t = new Date(); t.setHours(0, 0, 0, 0);
+  const n = Math.round((d - t) / 86400000);
+  if (n < 0) return ['bg-red-50 text-red-700 ring-red-200', `${-n}d overdue`];
+  if (n === 0) return ['bg-blue-50 text-blue-700 ring-blue-200', 'Today'];
+  if (n === 1) return ['bg-amber-50 text-amber-700 ring-amber-200', 'Tomorrow'];
+  return ['bg-gray-100 text-gray-600 ring-gray-200', `in ${n}d`];
+};
+
+/** Follow-ups of a lead/deal with done / reschedule / cancel. onChanged gets { outcome } when one is marked done.
+ *  Default: compact cards of the open ones. table=true: a full table of every follow-up (used on the lead page). */
+// Read-only details of one follow-up (or a logged contact), opened from the eye button.
+function FollowupView({ followup: f, onClose }) {
+  const Icon = fuIcon(f.type);
+  const done = f.status === 'Completed'; const cancelled = f.status === 'Cancelled';
+  const Row = ({ label, children }) => children ? (
+    <div className="grid grid-cols-[110px_1fr] gap-2 py-1.5 border-b border-gray-50 text-[13px]"><span className="text-gray-500 text-xs pt-0.5">{label}</span><span className="text-gray-900 break-words">{children}</span></div>
+  ) : null;
+  return (
+    <Modal title="Follow-up details" onClose={onClose} width="max-w-md"
+      footer={<button onClick={onClose} className={btn.ghost}>Close</button>}>
+      <div className="space-y-1">
+        <div className="flex items-center gap-2 mb-2"><span className="w-8 h-8 rounded bg-gray-100 text-gray-600 flex items-center justify-center shrink-0"><Icon size={15} /></span>
+          <div><div className="text-[14px] font-semibold text-gray-900">{f.subject || f.type}</div><div className={`text-[11.5px] ${done ? 'text-emerald-700' : cancelled ? 'text-gray-400' : 'text-gray-500'}`}>{f.status || 'Open'}</div></div></div>
+        <Row label="Type">{f.type}</Row>
+        <Row label="When">{[f.date && fmtDate(f.date), time12(f.time)].filter(Boolean).join(' · ')}</Row>
+        <Row label="Assigned to">{f.assignedName}</Row>
+        <Row label="Priority">{f.priority}</Row>
+        <Row label="Location">{f.location}</Row>
+        <Row label="Duration">{f.duration}</Row>
+        <Row label="Meeting link">{f.meetingLink && <a href={f.meetingLink} target="_blank" rel="noopener noreferrer" className="text-blue-700 hover:underline break-all">{f.meetingLink}</a>}</Row>
+        <Row label="Outcome">{f.outcome}</Row>
+        <Row label={done ? 'What happened' : 'Notes'}>{f.remarks || f.notes}</Row>
+      </div>
+    </Modal>
+  );
+}
+
+export function FollowupList({ items, meta, onChanged, emptyText = 'Nothing scheduled.', table = false }) {
   const [completing, setCompleting] = useState(null);
   const [moving, setMoving] = useState(null);
-  const open = items.filter(f => ['Scheduled', 'Pending', 'Overdue'].includes(f.status));
+  const [viewing, setViewing] = useState(null);
   const cancel = async (f) => {
     const reason = window.prompt(`Cancel this ${f.type.toLowerCase()}? Reason (optional):`, '');
     if (reason === null) return;
     await api(`/followups/${f.id}/cancel`, { method: 'POST', body: { reason } }).catch(() => { });
     onChanged();
   };
-  if (!open.length) return <div className="text-xs text-gray-500 py-2">{emptyText}</div>;
-  return (
-    <div className="space-y-2">
-      {open.map(f => (
-        <div key={f.id} className={`p-3 rounded border ${f.overdue ? 'border-red-200 bg-red-50/40' : 'border-gray-200 bg-white'}`}>
-          <div className="flex items-start gap-2">
-            <span className={`w-7 h-7 rounded flex items-center justify-center shrink-0 ${f.overdue ? 'bg-red-100 text-red-700' : ' text-blue-700'}`}>
-              {/meet/i.test(f.type) ? <Video size={13} /> : /visit|demo/i.test(f.type) ? <MapPin size={13} /> : /mail/i.test(f.type) ? <Mail size={13} /> : /whats/i.test(f.type) ? <MessageCircle size={13} /> : <Phone size={13} />}
-            </span>
-            <div className="min-w-0 flex-1">
-              <div className="text-[13px] font-medium text-gray-900">{f.type}{f.subject ? ` · ${f.subject}` : ''}</div>
-              <div className={`text-[11px] ${f.overdue ? 'text-red-700 font-medium' : 'text-gray-500'}`}>
-                {f.overdue && <AlertTriangle size={11} className="inline -mt-0.5 mr-0.5" />}{fmtDate(f.date)} {f.time} · {f.assignedName || 'Unassigned'}
-                {f.meetingLink && <> · <a href={f.meetingLink} target="_blank" rel="noopener noreferrer" className="text-blue-700 hover:underline">Join</a></>}{f.location ? ` · ${f.location}` : ''}
+  const modals = <>{completing && <CompleteFollowupModal meta={meta} followup={completing} onClose={() => setCompleting(null)} onSaved={(r) => { setCompleting(null); onChanged(r); }} />}{moving && <RescheduleModal followup={moving} onClose={() => setMoving(null)} onSaved={() => { setMoving(null); onChanged(); }} />}{viewing && <FollowupView followup={viewing} onClose={() => setViewing(null)} />}</>;
+  if (!table) {
+    const open = items.filter(FU_OPEN);
+    if (!open.length) return <div className="text-xs text-gray-500 py-2">{emptyText}</div>;
+    return (
+      <div className="space-y-2">
+        {open.map(f => {
+          const Icon = fuIcon(f.type);
+          return (
+            <div key={f.id} className={`p-3 rounded border ${f.overdue ? 'border-red-200 bg-red-50/40' : 'border-gray-200 bg-white'}`}>
+              <div className="flex items-start gap-2">
+                <span className={`w-7 h-7 rounded flex items-center justify-center shrink-0 ${f.overdue ? 'bg-red-100 text-red-700' : ' text-blue-700'}`}><Icon size={13} /></span>
+                <div className="min-w-0 flex-1">
+                  <div className="text-[13px] font-medium text-gray-900">{f.type}{f.subject ? ` · ${f.subject}` : ''}</div>
+                  <div className={`text-[11px] ${f.overdue ? 'text-red-700 font-medium' : 'text-gray-500'}`}>
+                    {f.overdue && <AlertTriangle size={11} className="inline -mt-0.5 mr-0.5" />}{fmtDate(f.date)} {f.time} · {f.assignedName || 'Unassigned'}
+                    {f.meetingLink && <> · <a href={f.meetingLink} target="_blank" rel="noopener noreferrer" className="text-blue-700 hover:underline">Join</a></>}{f.location ? ` · ${f.location}` : ''}
+                  </div>
+                  {f.notes && <div className="text-[12px] text-gray-600 mt-0.5">{f.notes}</div>}
+                </div>
               </div>
-              {f.notes && <div className="text-[12px] text-gray-600 mt-0.5">{f.notes}</div>}
+              <div className="flex gap-1.5 mt-2 pl-9">
+                <button onClick={() => setCompleting(f)} className={btn.green}><CheckCircle2 size={13} /> Done</button>
+                <button onClick={() => setMoving(f)} className={btn.ghost}><CalendarClock size={13} /> Reschedule</button>
+                <button onClick={() => cancel(f)} className={btn.ghost}><XCircle size={13} /> Cancel</button>
+              </div>
             </div>
-          </div>
-          <div className="flex gap-1.5 mt-2 pl-9">
-            <button onClick={() => setCompleting(f)} className={btn.green}><CheckCircle2 size={13} /> Done</button>
-            <button onClick={() => setMoving(f)} className={btn.ghost}><CalendarClock size={13} /> Reschedule</button>
-            <button onClick={() => cancel(f)} className={btn.ghost}><XCircle size={13} /> Cancel</button>
-          </div>
-        </div>
-      ))}
-      {completing && <CompleteFollowupModal meta={meta} followup={completing} onClose={() => setCompleting(null)} onSaved={(r) => { setCompleting(null); onChanged(r); }} />}
-      {moving && <RescheduleModal followup={moving} onClose={() => setMoving(null)} onSaved={() => { setMoving(null); onChanged(); }} />}
+          );
+        })}
+        {modals}
+      </div>
+    );
+  }
+  if (!items.length) return <div className="text-xs text-gray-500 py-2">{emptyText}</div>;
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full text-[12.5px] border-collapse">
+        <thead><tr className="text-left text-[10.5px] uppercase tracking-wide text-gray-400 border-b border-gray-200">
+          <th className="font-medium py-2 px-2">Follow-up</th><th className="font-medium py-2 px-2">Type</th><th className="font-medium py-2 px-2">When</th><th className="font-medium py-2 px-2">Discussion / outcome</th><th className="font-medium py-2 px-2 text-right">Actions</th>
+        </tr></thead>
+        <tbody>
+          {items.map(f => {
+            const Icon = fuIcon(f.type); const open = FU_OPEN(f);
+            const done = f.status === 'Completed'; const cancelled = f.status === 'Cancelled';
+            const [pillCls, pillText] = fuDay(f.date);
+            return (
+              <tr key={f.id} className={`border-b border-gray-100 align-top ${f.overdue ? 'bg-red-50/40' : 'hover:bg-gray-50/60'}`}>
+                <td className="py-2.5 px-2">
+                  <div className="font-medium text-gray-900">{f.subject || 'Follow-up'}</div>
+                  <div className="text-[11px] text-gray-400">{done ? 'Completed' : cancelled ? 'Cancelled' : 'Open'}</div>
+                </td>
+                <td className="py-2.5 px-2">
+                  <span className="inline-flex items-center gap-1 font-medium text-gray-700"><Icon size={13} className="text-gray-400 shrink-0" />{f.type}</span>
+                  {f.assignedName && <div className="text-[11px] text-gray-400">By {f.assignedName}</div>}
+                </td>
+                <td className="py-2.5 px-2 whitespace-nowrap">
+                  <div className="font-semibold text-gray-900 tabular-nums">{fmtDate(f.date)} <span className="font-normal text-gray-500">· {time12(f.time) || '—'}</span></div>
+                  {open && <span className={`inline-block mt-1 px-1.5 py-0.5 rounded-full text-[10.5px] font-medium ring-1 ring-inset ${pillCls}`}>{pillText}</span>}
+                </td>
+                <td className="py-2.5 px-2">
+                  {done ? (<><span className="text-emerald-700 font-medium">{f.outcome || 'No outcome noted'}</span>{f.remarks && <div className="text-[11.5px] text-gray-500 mt-0.5">{f.remarks}</div>}</>)
+                    : cancelled ? <span className="text-gray-400">Cancelled</span>
+                    : <span className="text-gray-700">{f.notes || <span className="text-gray-400">Pending</span>}</span>}
+                </td>
+                <td className="py-2.5 px-2 text-right whitespace-nowrap">
+                  <div className="inline-flex items-center justify-end gap-0.5">
+                    <button title="View details" onClick={() => setViewing(f)} className="p-1 rounded text-gray-500 hover:bg-gray-100 cursor-pointer"><Eye size={15} /></button>
+                    {open ? (<>
+                      <button title="Mark done" onClick={() => setCompleting(f)} className="p-1 rounded text-white bg-emerald-600 hover:bg-emerald-700 cursor-pointer"><CheckCircle2 size={15} /></button>
+                      {f.meetingLink && <a title="Join meeting" href={f.meetingLink} target="_blank" rel="noopener noreferrer" className="p-1 rounded text-violet-700 hover:bg-violet-100 inline-flex"><Video size={15} /></a>}
+                      <button title="Reschedule" onClick={() => setMoving(f)} className="p-1 rounded text-gray-500 hover:bg-gray-100 cursor-pointer"><CalendarClock size={15} /></button>
+                      <button title="Cancel" onClick={() => cancel(f)} className="p-1 rounded text-gray-400 hover:text-red-600 hover:bg-red-50 cursor-pointer"><XCircle size={15} /></button>
+                    </>) : done ? <span className="inline-flex items-center gap-1 text-[12px] text-emerald-700"><CheckCircle2 size={14} /> Done</span> : null}
+                  </div>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      {modals}
     </div>
   );
 }

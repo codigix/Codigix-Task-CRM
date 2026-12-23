@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate, useParams, useLocation } from 'react-router-dom';
 import {
   ArrowLeft, Loader2, Save, Eye, Download, Mail, MessageCircle, CheckCircle2, XCircle, Trash2, Plus, FileText, ChevronDown, ChevronRight, SendHorizontal, Receipt
 } from 'lucide-react';
@@ -317,6 +317,16 @@ export default function ProposalBuilderPage() {
   const [error, setError] = useState('');
   const [modal, setModal] = useState(null);
   const [notice, setNotice] = useState('');
+  // A deck the New-quotation dialog just created: it must leave no row unless the user saves it.
+  const fresh = !!useLocation().state?.fresh;
+  const savedOnce = useRef(false);
+  const delTimer = useRef(null);
+  useEffect(() => {
+    if (!fresh) return undefined;
+    if (delTimer.current) { clearTimeout(delTimer.current); delTimer.current = null; } // StrictMode remount: cancel a pending delete
+    // Delete on the real unmount, one tick late so dev's mount→unmount→mount doesn't fire it.
+    return () => { delTimer.current = setTimeout(() => { if (!savedOnce.current) proposalApi(`/${id}`, { method: 'DELETE' }).catch(() => {}); }, 0); };
+  }, [fresh, id]);
 
   const load = useCallback(async () => {
     try { const d = await proposalApi(`/${id}`); setData(d); setC(d.proposal.content); setTitle(d.proposal.title || ''); setDirty(false); setError(''); } catch (e) { setError(e.message); }
@@ -332,7 +342,7 @@ export default function ProposalBuilderPage() {
 
   const save = async () => {
     setBusy('save'); setError('');
-    try { await proposalApi(`/${id}`, { method: 'PUT', body: { title, content: c } }); setDirty(false); setNotice('Saved'); setTimeout(() => setNotice(''), 1800); return true; } catch (e) { setError(e.message); return false; } finally { setBusy(''); }
+    try { await proposalApi(`/${id}`, { method: 'PUT', body: { title, content: c } }); savedOnce.current = true; setDirty(false); setNotice('Saved'); setTimeout(() => setNotice(''), 1800); return true; } catch (e) { setError(e.message); return false; } finally { setBusy(''); }
   };
   const ensureSaved = async () => (dirty ? save() : true);
   const preview = async (download) => { if (await ensureSaved()) window.open(`${proposalPdfUrl(id, download)}${download ? '&' : '?'}t=${Date.now()}`, '_blank', 'noopener'); };

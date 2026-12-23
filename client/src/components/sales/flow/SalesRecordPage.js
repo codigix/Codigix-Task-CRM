@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft, Loader2, MessageSquarePlus, CalendarPlus, PauseCircle, PlayCircle, XCircle, CheckCircle2, ArrowRightCircle, Trophy, Phone, Mail,
-  FilePlus2, FileText, Download, Pencil, ChevronRight, AlertTriangle, Building2, User, Presentation, RotateCcw, Sparkles, Code2, Megaphone, ArrowRight
+  FilePlus2, FileText, Download, Pencil, ChevronRight, ChevronDown, AlertTriangle, Building2, User, Presentation, RotateCcw, Sparkles, Code2, Megaphone, ArrowRight
 } from 'lucide-react';
 import {
   api, pdfUrl, useSalesBase, useSalesMeta, money, fmtDate, Badge, LEAD_STATUS_STYLE, QUOTE_STATUS_STYLE, stageTone, Modal, inputCls, labelCls,
@@ -60,8 +60,6 @@ function QuoteFromEnquiryModal({ lead, meta, onClose }) {
   const services = meta.services || [];
   const suggested = suggestFormat(lead.services, services);
   const [format, setFormat] = useState(suggested);
-  const [value, setValue] = useState(String(Math.round(Number(lead.value) || expectedValueOf(lead.services, services) || 0)));
-  const [closeBy, setCloseBy] = useState(addDays(30));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const picked = (lead.services || []).map(s => ({ ...s, sv: services.find(x => x.id === s.id) })).filter(s => s.sv);
@@ -75,14 +73,15 @@ function QuoteFromEnquiryModal({ lead, meta, onClose }) {
   const go = async () => {
     setSaving(true); setError('');
     try {
-      let dealId = lead.converted_deal_id;
-      if (!dealId) {
-        const name = lead.project_name ? `${lead.company || lead.lead_name} – ${lead.project_name}` : (lead.company || lead.lead_name);
-        dealId = (await api(`/leads/${lead.id}/convert`, { method: 'POST', body: { deal_name: name, deal_value: value, expected_close_date: closeBy } })).dealId;
+      // Quote the lead where it stands — it stays on the Leads board. Only an already-converted lead quotes against its deal; converting is a separate, explicit action.
+      const dealId = lead.converted_deal_id;
+      if (['retainer', 'project', 'general'].includes(format)) {
+        navigate(`${base}/quotation/new?${dealId ? `deal=${dealId}` : `lead=${lead.id}`}&type=${format}`);
+        return;
       }
-      if (['retainer', 'project', 'general'].includes(format)) { navigate(`${base}/quotation/new?deal=${dealId}&type=${format}`); return; }
-      const r = await proposalApi('', { method: 'POST', body: { dealId, kind: format, title: lead.project_name || '' } });
-      navigate(`${base}/proposal/${r.id}`);
+      const r = await proposalApi('', { method: 'POST', body: { ...(dealId ? { dealId } : { leadId: lead.id }), kind: format, title: lead.project_name || '' } });
+      // Mark it fresh: if the user leaves the builder without saving, the draft deletes itself, so an abandoned proposal never lingers and the strip keeps "Create quotation".
+      navigate(`${base}/proposal/${r.id}`, { state: { fresh: true } });
     } catch (e) { setError(e.message); setSaving(false); }
   };
   const Choice = ({ v, label, desc, Icon }) => (
@@ -124,13 +123,7 @@ function QuoteFromEnquiryModal({ lead, meta, onClose }) {
             <Choice v="marketing" label="Presentation · Digital marketing" desc="Slide-style: services with plan choices, 3-month plan, commitments." Icon={Megaphone} />
           </div>
         </div>
-        {!lead.converted_deal_id && (
-          <div className="grid grid-cols-2 gap-3">
-            <div><label className={labelCls}>Deal value (₹)</label><input value={value} onChange={e => setValue(e.target.value.replace(/[^\d.]/g, ''))} className={inputCls} /></div>
-            <div><label className={labelCls}>Expected close</label><input type="date" value={closeBy} onChange={e => setCloseBy(e.target.value)} className={inputCls} /></div>
-            <p className="col-span-2 text-[11.5px] text-gray-500">The enquiry moves into the deals pipeline (quotations, revisions and billing live on the deal). Its follow-ups move with it.</p>
-          </div>
-        )}
+        <p className="text-[11.5px] text-gray-500">The quotation is made against this enquiry — it stays on the Leads board. Convert it to a deal only when the client agrees.</p>
         <ErrorNote text={error} />
       </div>
     </Modal>
@@ -166,9 +159,25 @@ function HandoverModal({ lead, meta, onClose, onDone }) {
 const fmtYmd = (v) => { const d = new Date(v); return isNaN(d) ? '' : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const LEAD_EDIT_KEYS = ['lead_name', 'contact_designation', 'company', 'phone', 'email', 'gstin', 'address', 'city', 'state', 'lead_source', 'source_detail', 'referral_name', 'referral_contact', 'project_name', 'timeline', 'value', 'owner_id', 'notes'];
 
+/** One label/value cell of the details grid. */
+const DetailRow = ({ label, children }) => (
+  <div className="grid grid-cols-[96px_1fr] gap-2 py-1.5 border-b border-gray-50 text-[13px] min-w-0">
+    <span className="text-gray-500 text-xs pt-0.5">{label}</span>
+    <span className="min-w-0 text-gray-900 break-words whitespace-pre-wrap">{children || '—'}</span>
+  </div>
+);
+/** One titled block; its fields flow 1 / 2 / 3 columns to fill the width. The whole card collapses. */
+const DetailGroup = ({ title, children }) => (
+  <div className="pt-3 first:pt-0">
+    <div className="text-[11px] font-semibold text-gray-500 uppercase tracking-wide mb-0.5">{title}</div>
+    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-0">{children}</div>
+  </div>
+);
+
 /** Enquiry details grouped the way the intake form asks for them; edited in place. */
 function LeadDetailsCard({ record, meta, onSaved }) {
   const [edit, setEdit] = useState(false);
+  const [open, setOpen] = useState(true);
   const [f, setF] = useState({});
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
@@ -179,8 +188,8 @@ function LeadDetailsCard({ record, meta, onSaved }) {
     try { await api(`/leads/${record.id}`, { method: 'PUT', body: f }); setEdit(false); onSaved(); } catch (e) { setError(e.message); } finally { setSaving(false); }
   };
   const ownerName = (id) => meta.people.find(p => Number(p.id) === Number(id))?.name || '—';
-  const Row = ({ label, children }) => <><dt className="text-gray-500 text-xs pt-0.5">{label}</dt><dd className="min-w-0 text-gray-900 break-words whitespace-pre-wrap">{children || '—'}</dd></>;
-  const Group = ({ title, children }) => <div className="pt-2.5 first:pt-0"><div className="text-[11px] font-semibold text-gray-500 uppercase tracking-wide mb-1">{title}</div><dl className="grid grid-cols-[100px_1fr] gap-y-1 text-[13px]">{children}</dl></div>;
+  const Row = DetailRow;
+  const Group = DetailGroup;
   const picked = (record.services || []).map(s => ({ ...s, sv: services.find(x => x.id === s.id) })).filter(s => s.sv);
 
   if (edit) {
@@ -213,10 +222,13 @@ function LeadDetailsCard({ record, meta, onSaved }) {
   return (
     <div className="bg-white border border-gray-200 rounded p-4">
       <div className="flex items-center justify-between mb-2">
-        <span className="text-xs font-semibold text-gray-700">Enquiry details</span>
+        <button onClick={() => setOpen(o => !o)} className="flex items-center gap-1 text-xs font-semibold text-gray-700 cursor-pointer hover:text-gray-900">
+          {open ? <ChevronDown size={14} /> : <ChevronRight size={14} />} Enquiry details
+        </button>
         <button onClick={() => setEdit(true)} className="text-xs text-blue-700 hover:underline cursor-pointer inline-flex items-center gap-1"><Pencil size={11} /> Edit</button>
       </div>
-      <div className="divide-y divide-gray-100 [&>*]:pb-2.5">
+      {open && (
+      <div>
         <Group title="Where it came from"><Row label="Source">{originText(record)}</Row></Group>
         <Group title="Contact">
           <Row label="Name">{[record.lead_name, record.contact_designation].filter(Boolean).join(', ')}</Row>
@@ -237,6 +249,7 @@ function LeadDetailsCard({ record, meta, onSaved }) {
         </Group>
         <Group title="Owner"><Row label="Owner">{ownerName(record.owner_id)}</Row></Group>
       </div>
+      )}
     </div>
   );
 }
@@ -320,6 +333,19 @@ export default function SalesRecordPage({ kind }) {
   const closed = isLead ? ['Lost', 'Unqualified', 'Converted to Deal'].includes(status) : ['Won', 'Lost'].includes(status);
   const onHold = status === 'On Hold';
   const openFollowups = data.followups.filter(f => ['Scheduled', 'Pending', 'Overdue'].includes(f.status));
+  // On a lead, show each logged call/email as a completed row in the follow-up table (its own record), so the thread reads: contact → outcome → next step. Communications live in the timeline; this folds them in as read-only done rows.
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const contactRows = isLead ? data.timeline
+    .filter(i => i.kind === 'communication' && i.meta?.channel !== 'Note' && !i.quotationId && !i.meta?.followupId)
+    .map(c => { const d = new Date(c.at); return {
+      id: c.id, type: c.meta?.channel || 'Call', status: 'Completed',
+      subject: c.meta?.direction === 'in' ? 'Client contacted us' : 'Contact',
+      date: `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`, time: `${pad2(d.getHours())}:${pad2(d.getMinutes())}`,
+      outcome: c.meta?.outcome || '', remarks: c.body || '', assignedName: c.by || '',
+    }; }) : [];
+  const followupItems = isLead
+    ? [...contactRows, ...data.followups].sort((a, b) => `${a.date}T${a.time}`.localeCompare(`${b.date}T${b.time}`))
+    : data.followups;
   const canQuote = Boolean(meta.me?.canQuote);
   const quotations = data.quotations || [];
   const decks = data.decks || [];
@@ -358,7 +384,9 @@ export default function SalesRecordPage({ kind }) {
     Approved: { text: `${qName} is approved: email it to the client or mark it as sent.`, button: openQuote },
     Sent: { text: `Waiting for the client on ${qName}: follow up, then record accepted / declined, or revise if they want changes.`, button: <>{openQuote}{reviseQuote}</> },
     Declined: { text: `The client declined ${qName}: revise it with their changes, or mark the deal lost.`, button: <>{reviseQuote}{openQuote}</> },
-    Accepted: { text: `${qName} was accepted: mark the deal won with the final value.`, button: wonStage && <button onClick={() => moveStage(wonStage)} className={btn.green}><Trophy size={13} /> Mark won</button> }
+    Accepted: isLead
+      ? { text: `${qName} was accepted — convert it to a deal to mark it won.`, button: <>{openQuote}<button onClick={() => setModal({ kind: 'convert' })} className={btn.green}><Trophy size={13} /> Convert to deal</button></> }
+      : { text: `${qName} was accepted: mark the deal won with the final value.`, button: wonStage && <button onClick={() => moveStage(wonStage)} className={btn.green}><Trophy size={13} /> Mark won</button> }
   }[latestQuote.status] || null;
   const latestDeck = !latestQuote && decks.length ? decks[0] : null;
   const nextAction = closed || onHold ? null
@@ -425,16 +453,19 @@ export default function SalesRecordPage({ kind }) {
         {/* Status / stage control */}
         <div className="mt-3 pt-3 border-t border-gray-100">
           {isLead ? (
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] text-gray-500 mr-1">Status:</span>
-              {['New', 'Contacted', 'Qualified'].map(s => (
-                <button key={s} disabled={closed} onClick={() => setLeadStatus(s)} className={`h-7 px-3 text-xs rounded border cursor-pointer disabled:cursor-default ${status === s ? 'bg-gray-900 text-white border-gray-900' : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50 disabled:opacity-50'}`}>{s}</button>
-              ))}
-              {!closed && <>
-                <button onClick={() => setModal({ kind: 'leadReason', target: 'Unqualified' })} className="h-7 px-3 text-xs rounded border border-gray-300 text-gray-600 hover:bg-gray-50 cursor-pointer">Unqualified</button>
-                <button onClick={() => setModal({ kind: 'leadReason', target: 'Lost' })} className="h-7 px-3 text-xs rounded border border-red-200 text-red-700 hover:bg-red-50 cursor-pointer inline-flex items-center gap-1"><XCircle size={12} /> Lost</button>
-              </>}
-              {(status === 'Lost' || status === 'Unqualified') && <button onClick={() => setLeadStatus('Contacted')} className="h-7 px-3 text-xs rounded border border-gray-300 text-gray-700 hover:bg-gray-50 cursor-pointer">Re-open</button>}
+            // One compact control instead of a row of five buttons. Qualified/Unqualified/Lost stay reachable here.
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[11px] text-gray-500">Status:</span>
+              <Badge text={status} tone={LEAD_STATUS_STYLE[status]} />
+              {!closed ? (
+                <Select value="" onChange={(e) => { const s = e.target.value; if (!s) return; e.target.value = ''; if (s === 'Unqualified' || s === 'Lost') setModal({ kind: 'leadReason', target: s }); else setLeadStatus(s); }} className="h-7 text-xs border border-gray-300 rounded px-2 bg-white cursor-pointer">
+                  <option value="">Change status…</option>
+                  {status !== 'Contacted' && <option value="Contacted">Contacted</option>}
+                  {status !== 'Qualified' && <option value="Qualified">Qualified</option>}
+                  <option value="Unqualified">Unqualified</option>
+                  <option value="Lost">Lost</option>
+                </Select>
+              ) : <button onClick={() => setLeadStatus('Contacted')} className="h-7 px-3 text-xs rounded border border-gray-300 text-gray-700 hover:bg-gray-50 cursor-pointer">Re-open</button>}
             </div>
           ) : (
             <div className="flex items-center gap-1 overflow-x-auto pb-1">
@@ -456,8 +487,10 @@ export default function SalesRecordPage({ kind }) {
 
       <ErrorNote text={error} />
 
-      <div className="grid lg:grid-cols-[1fr_380px] gap-4">
+      <div className={isLead ? 'space-y-4' : 'grid lg:grid-cols-[1fr_380px] gap-4'}>
         <div className="space-y-4 min-w-0">
+          {/* Lead page: enquiry details sit full-width above the timeline (deals keep them in the sidebar). */}
+          {isLead && <LeadDetailsCard record={rec} meta={meta} onSaved={load} />}
           {!isLead && (
             <div className="bg-white border border-gray-200 rounded p-4">
               <div className="flex items-center justify-between mb-3">
@@ -519,34 +552,66 @@ export default function SalesRecordPage({ kind }) {
             </div>
           )}
 
-          <div className="bg-white border border-gray-200 rounded p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+          {isLead ? (
+            // Lead page: keep the page short — the history opens in a modal.
+            <button onClick={() => setModal({ kind: 'timeline' })} className="w-full bg-white border border-gray-200 rounded p-4 flex items-center justify-between hover:border-gray-300 cursor-pointer text-left">
               <span className="text-[13px] font-semibold text-gray-900">Timeline</span>
-              <div className="flex gap-1">
-                {[['all', 'All'], ['communication', 'Calls & messages'], ...(isLead ? [] : [['quotation', 'Quotations']]), ['status', 'Status & schedule']].map(([kk, l]) => (
-                  <button key={kk} onClick={() => setFilter(kk)} className={`h-7 px-2.5 text-xs rounded border cursor-pointer ${filter === kk ? 'bg-gray-900 text-white border-gray-900' : 'bg-white border-gray-300 text-gray-600 hover:bg-gray-50'}`}>{l}</button>
-                ))}
+              <span className="text-xs text-blue-700 inline-flex items-center gap-1">View full history ({data.timeline.length}) <ChevronRight size={13} /></span>
+            </button>
+          ) : (
+            <div className="bg-white border border-gray-200 rounded p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span className="text-[13px] font-semibold text-gray-900">Timeline</span>
+                <div className="flex gap-1">
+                  {[['all', 'All'], ['communication', 'Calls & messages'], ['quotation', 'Quotations'], ['status', 'Status & schedule']].map(([kk, l]) => (
+                    <button key={kk} onClick={() => setFilter(kk)} className={`h-7 px-2.5 text-xs rounded border cursor-pointer ${filter === kk ? 'bg-gray-900 text-white border-gray-900' : 'bg-white border-gray-300 text-gray-600 hover:bg-gray-50'}`}>{l}</button>
+                  ))}
+                </div>
               </div>
+              <Timeline items={data.timeline} filter={filter} />
             </div>
-            <Timeline items={data.timeline} filter={filter} />
-          </div>
+          )}
+
+          {/* Lead page: follow-ups live here as a full table; the deal page keeps them in the sidebar. */}
+          {isLead && (
+            <div className="bg-white border border-gray-200 rounded p-4">
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-[13px] font-semibold text-gray-900">Follow-ups ({openFollowups.length})</span>
+                {!closed && <button onClick={() => setModal({ kind: 'schedule' })} className="text-xs text-blue-700 hover:underline cursor-pointer inline-flex items-center gap-1"><CalendarPlus size={13} /> Schedule</button>}
+              </div>
+              {!closed && openFollowups.length === 0 && <div className="mb-2 text-[12px] text-orange-800 bg-orange-50 border border-orange-200 rounded px-2.5 py-1.5 flex items-center gap-1.5"><AlertTriangle size={13} /> No next step planned.</div>}
+              <FollowupList items={followupItems} meta={meta} onChanged={afterContact} table emptyText={closed ? 'Closed.' : 'No follow-ups yet — use Schedule to plan the first one.'} />
+            </div>
+          )}
         </div>
 
-        <div className="space-y-4">
-          <div className="bg-white border border-gray-200 rounded p-4">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-semibold text-gray-700">Follow-ups ({openFollowups.length})</span>
-              {!closed && <button onClick={() => setModal({ kind: 'schedule' })} className="text-xs text-blue-700 hover:underline cursor-pointer">+ Schedule</button>}
+        {!isLead && (
+          <div className="space-y-4">
+            <div className="bg-white border border-gray-200 rounded p-4">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-semibold text-gray-700">Follow-ups ({openFollowups.length})</span>
+                {!closed && <button onClick={() => setModal({ kind: 'schedule' })} className="text-xs text-blue-700 hover:underline cursor-pointer">+ Schedule</button>}
+              </div>
+              {!closed && openFollowups.length === 0 && <div className="mb-2 text-[12px] text-orange-800 bg-orange-50 border border-orange-200 rounded px-2.5 py-1.5 flex items-center gap-1.5"><AlertTriangle size={13} /> No next step planned.</div>}
+              <FollowupList items={data.followups} meta={meta} onChanged={afterContact} emptyText={closed ? 'Closed.' : ''} />
             </div>
-            {!closed && openFollowups.length === 0 && <div className="mb-2 text-[12px] text-orange-800 bg-orange-50 border border-orange-200 rounded px-2.5 py-1.5 flex items-center gap-1.5"><AlertTriangle size={13} /> No next step planned.</div>}
-            <FollowupList items={data.followups} meta={meta} onChanged={afterContact} emptyText={closed ? 'Closed.' : ''} />
+            <DealDetailsCard record={rec} meta={meta} onSaved={load} />
           </div>
-          {isLead ? <LeadDetailsCard record={rec} meta={meta} onSaved={load} /> : <DealDetailsCard record={rec} meta={meta} onSaved={load} />}
-        </div>
+        )}
       </div>
 
       {modal?.kind === 'log' && <LogCommunicationModal meta={meta} leadId={isLead ? rec.id : null} dealId={isLead ? null : rec.id} onClose={() => setModal(null)} onSaved={afterContact} />}
       {modal?.kind === 'schedule' && <ScheduleModal meta={meta} leadId={isLead ? rec.id : null} dealId={isLead ? null : rec.id} onClose={() => setModal(null)} onSaved={() => { setModal(null); load(); }} />}
+      {modal?.kind === 'timeline' && (
+        <Modal title="Timeline" onClose={() => setModal(null)} width="max-w-2xl">
+          <div className="flex gap-1 flex-wrap mb-4">
+            {[['all', 'All'], ['communication', 'Calls & messages'], ['status', 'Status & schedule']].map(([kk, l]) => (
+              <button key={kk} onClick={() => setFilter(kk)} className={`h-7 px-2.5 text-xs rounded border cursor-pointer ${filter === kk ? 'bg-gray-900 text-white border-gray-900' : 'bg-white border-gray-300 text-gray-600 hover:bg-gray-50'}`}>{l}</button>
+            ))}
+          </div>
+          <div className="max-h-[60vh] overflow-y-auto pr-1"><Timeline items={data.timeline} filter={filter} /></div>
+        </Modal>
+      )}
       {modal?.kind === 'askQuote' && (
         <Modal title="The client asked for a quotation" onClose={() => setModal(null)} width="max-w-md"
           footer={<><button onClick={() => setModal(null)} className={btn.ghost}>Later</button><button onClick={startQuote} className={btn.primary}><FilePlus2 size={13} /> Create quotation now</button></>}>

@@ -192,13 +192,17 @@ export function FlowSteps({ steps }) {
 
 /** Steps for an enquiry (and the deal it becomes): enquiry -> contact -> requirement -> quotation -> sent -> negotiation -> won. */
 export const flowStepsFor = ({ isLead, rec, timeline = [], quotations = [], decks = [], lead }) => {
-  const contacted = timeline.some(i => i.kind === 'communication' && i.meta?.channel !== 'Note') || (isLead ? ['Contacted', 'Qualified', 'Converted to Deal'].includes(rec.status) : true);
-  const services = isLead ? (rec.services || []) : (lead?.services || []);
-  const requirement = isLead ? (rec.status === 'Qualified' || services.length > 0 || rec.status === 'Converted to Deal') : true;
+  const contacted = isLead ? timeline.some(i => i.kind === 'communication' && i.meta?.channel !== 'Note') : true;
   const docs = [...quotations, ...decks];
   const quoted = docs.length > 0;
-  const sent = docs.some(d => ['Sent', 'Accepted', 'Declined'].includes(d.status) || d.sentAt);
-  const revised = quotations.some(q => q.version > 1) || /negotiation/i.test(rec.deal_stage || '');
+  // Follow-up / call outcomes move the strip (never the lead's status): the requirement is clear once understood or a quote is asked for; a revise request means negotiation. Being at Quotation does not qualify the lead — it is still in process.
+  const outcomes = timeline.map(i => `${i.meta?.outcome || ''} ${i.title || ''}`).join(' ').toLowerCase();
+  const askedQuote = /asked for quotation/.test(outcomes);
+  const reqUnderstood = /requirement understood/.test(outcomes);
+  const reviseAsked = /revise quotation|revised quotation|negotiat/.test(outcomes);
+  const requirement = isLead ? (rec.status === 'Qualified' || rec.status === 'Converted to Deal' || quoted || reqUnderstood || askedQuote) : true;
+  const sent = docs.some(d => ['Sent', 'Accepted', 'Declined'].includes(d.status) || d.sentAt) || reviseAsked;
+  const revised = quotations.some(q => q.version > 1) || reviseAsked || /negotiation/i.test(rec.deal_stage || '');
   const won = !isLead && rec.status === 'Won';
   const accepted = docs.some(d => d.status === 'Accepted');
   const steps = [

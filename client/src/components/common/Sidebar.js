@@ -506,6 +506,7 @@ const Sidebar = ({ isOpen, toggleSidebar, onNavigate, currentPage }) => {
       <SubmenuItem label="Backlog & Sprints" page="backlog" icon={ListChecks} prefix="/it" />
       <SubmenuItem label="All Projects" page="projects" icon={Briefcase} prefix="/it" />
       <SubmenuItem label="Ticket Assignments" page="ticket-assignments" icon={ClipboardList} prefix="/it" />
+      <SubmenuItem label="Quotations" page="quotes" icon={FileStack} prefix="/sales" />
 
       <div className="p-2 text-xs text-[#1F2020] tracking-wider bg-gray-50/50 mt-2">People & Access</div>
       <SubmenuItem label="Manage Users" page="manage-users" icon={Users} to="/manage-users" />

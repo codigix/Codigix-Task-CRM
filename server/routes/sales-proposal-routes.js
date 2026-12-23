@@ -214,7 +214,10 @@ module.exports = function setupSalesProposalRoutes(app, pool) {
       const [l] = await q('SELECT lead_name, company FROM leads WHERE id = ?', [leadId]);
       if (!l) return res.status(404).json({ error: 'Enquiry not found' });
       name = l.company || l.lead_name;
-    } else return res.status(400).json({ error: 'Choose the deal or customer this proposal is for.' });
+    } else {
+      // Manual proposal: no deal/customer/enquiry. Client defaults here and is edited as "Prepared for" in the deck.
+      name = str(b.clientName, 200) || 'New client';
+    }
     const content = newContent(kind, { date: ymd(new Date()), preparedFor: name.trim() });
     const number = await nextNumber();
     const title = str(b.title, 200) || `${kind === 'marketing' ? 'Digital marketing proposal' : 'Project proposal'} for ${name.trim()}`;

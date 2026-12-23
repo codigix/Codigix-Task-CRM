@@ -23,15 +23,16 @@ export default function NewQuotationModal({ preset, onClose }) {
   const [format, setFormat] = useState(preset?.format || 'standard');
   const [dealId, setDealId] = useState(preset?.deal || '');
   const [title, setTitle] = useState('');
+  const [clientName, setClientName] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   useEffect(() => { api('/board?scope=all').then(d => setDeals(d.deals.filter(x => !['Won', 'Lost'].includes(x.status)))).catch(e => setError(e.message)); }, []);
 
   const go = async () => {
-    if (!dealId) { setError('Choose the deal this quotation is for.'); return; }
-    if (format === 'standard') { navigate(`${base}/quotation/new?deal=${dealId}`); return; }
+    // Any format can be made by hand with no deal; the client is then typed instead of taken from the deal.
+    if (format === 'standard') { navigate(`${base}/quotation/new${dealId ? `?deal=${dealId}` : ''}`); return; }
     setSaving(true); setError('');
-    try { const r = await proposalApi('', { method: 'POST', body: { dealId, kind: format, title } }); navigate(`${base}/proposal/${r.id}`); } catch (e) { setError(e.message); setSaving(false); }
+    try { const r = await proposalApi('', { method: 'POST', body: { dealId: dealId || undefined, kind: format, title, clientName: clientName.trim() || undefined } }); navigate(`${base}/proposal/${r.id}`, { state: { fresh: true } }); } catch (e) { setError(e.message); setSaving(false); }
   };
   return (
     <Modal title="New quotation" onClose={onClose} width="max-w-2xl" footer={<><button onClick={onClose} className={btn.ghost}>Cancel</button><button onClick={go} disabled={saving} className={btn.primary}>{saving && <Loader2 size={13} className="animate-spin" />} Create and edit</button></>}>
@@ -43,9 +44,10 @@ export default function NewQuotationModal({ preset, onClose }) {
             </button>
           ))}
         </div>
-        <div><label className={labelCls}>Deal</label>
-          <Select value={dealId} onChange={e => setDealId(e.target.value)} className={inputCls}><option value="">{deals ? 'Choose…' : 'Loading…'}</option>{(deals || []).map(d => <option key={d.id} value={d.id}>{d.name}{d.company ? ` · ${d.company}` : ''}</option>)}</Select>
-          <p className="text-[11px] text-gray-500 mt-1">Create the deal first from an enquiry (Convert to deal) or from the customer's page.</p></div>
+        <div><label className={labelCls}>Deal (optional)</label>
+          <Select value={dealId} onChange={e => setDealId(e.target.value)} className={inputCls}><option value="">{deals ? 'None — enter the client by hand' : 'Loading…'}</option>{(deals || []).map(d => <option key={d.id} value={d.id}>{d.name}{d.company ? ` · ${d.company}` : ''}</option>)}</Select>
+          <p className="text-[11px] text-gray-500 mt-1">Leave empty to make a manual {format === 'standard' ? 'quotation' : 'proposal'} and type the client details yourself.</p></div>
+        {format !== 'standard' && !dealId && <div><label className={labelCls}>Client name (optional)</label><input value={clientName} onChange={e => setClientName(e.target.value)} placeholder="e.g. Upase Process Equipments — or edit it inside" className={inputCls} /></div>}
         {format !== 'standard' && <div><label className={labelCls}>Title (optional)</label><input value={title} onChange={e => setTitle(e.target.value)} placeholder="e.g. ERP quotation for Upase Process Equipments" className={inputCls} /></div>}
         <ErrorNote text={error} />
       </div>

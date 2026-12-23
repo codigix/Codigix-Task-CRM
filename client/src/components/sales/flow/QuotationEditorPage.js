@@ -91,6 +91,7 @@ export default function QuotationEditorPage() {
   const { id } = useParams();
   const isNew = id === 'new';
   const dealParam = new URLSearchParams(window.location.search).get('deal');
+  const leadParam = new URLSearchParams(window.location.search).get('lead');
   const typeParam = new URLSearchParams(window.location.search).get('type');
   const navigate = useNavigate();
   const base = useSalesBase();
@@ -136,6 +137,19 @@ export default function QuotationEditorPage() {
             state: d.deal.company_state || lead?.state || '', gstin: d.deal.company_gstin || lead?.gstin || ''
           };
         } catch (e) { /* fill by hand */ }
+      } else if (leadParam) {
+        try {
+          const d = await api(`/leads/${leadParam}`);
+          lead = d.quote;
+          const contact = lead?.name || '';
+          client = {
+            name: lead?.company || lead?.name || '',
+            contact: contact && lead?.designation ? `${contact} (${lead.designation})` : contact,
+            email: lead?.email || '', phone: lead?.phone || '',
+            address: [lead?.address, lead?.city].filter(Boolean).join(', '),
+            state: lead?.state || '', gstin: lead?.gstin || ''
+          };
+        } catch (e) { /* fill by hand */ }
       }
       const services = meta.services || [];
       const fromLead = itemsFromServices(lead?.services, services);
@@ -149,7 +163,7 @@ export default function QuotationEditorPage() {
       });
       if (lead) setPrefill({ lines: fromLead.length, format: type, origin: originText(lead), requirement: lead.requirement, notes: lead.notes, timeline: lead.timeline });
     })();
-  }, [isNew, meta, dealParam, form, typeParam]);
+  }, [isNew, meta, dealParam, leadParam, form, typeParam]);
 
   const editable = isNew || (quote && ['Draft', 'Approved'].includes(quote.status));
   const t = useMemo(() => (form ? totalsOf(form.items, form.gstMode) : null), [form]);
@@ -166,8 +180,11 @@ export default function QuotationEditorPage() {
     setBusy('save'); setError('');
     try {
       if (isNew) {
-        if (!dealParam) throw new Error('Open the deal and use “New quotation”.');
-        const d = await api(`/deals/${dealParam}/quotations`, { method: 'POST', body: payload() });
+        const d = dealParam
+          ? await api(`/deals/${dealParam}/quotations`, { method: 'POST', body: payload() })
+          : leadParam
+            ? await api(`/leads/${leadParam}/quotations`, { method: 'POST', body: payload() })
+            : await api(`/quotations`, { method: 'POST', body: payload() });
         navigate(`${base}/quotation/${d.id}`, { replace: true });
       } else { await api(`/quotations/${id}`, { method: 'PUT', body: payload() }); await load(); }
       return true;
@@ -181,7 +198,7 @@ export default function QuotationEditorPage() {
   const removeDraft = async () => {
     if (!window.confirm('Delete this draft?')) return;
     setBusy('delete');
-    try { await apiDelete(`/quotations/${id}`); navigate(quote?.dealId ? `${base}/opportunity/${quote.dealId}` : `${base}/quotes`); } catch (e) { setError(e.message); setBusy(''); }
+    try { await apiDelete(`/quotations/${id}`); navigate(quote?.dealId ? `${base}/opportunity/${quote.dealId}` : quote?.leadId ? `${base}/enquiry/${quote.leadId}` : `${base}/quotes`); } catch (e) { setError(e.message); setBusy(''); }
   };
 
   if (!meta || !form || (!isNew && !quote)) return <div className="min-h-[60vh] flex items-center justify-center gap-2 text-sm text-gray-500">{error ? <span className="text-red-700">{error}</span> : <><Loader2 size={16} className="animate-spin" /> Loading…</>}</div>;
@@ -191,7 +208,7 @@ export default function QuotationEditorPage() {
 
   return (
     <div className="p-5 bg-[#F8FAFC] min-h-screen font-sans text-gray-900">
-      <button onClick={() => navigate(quote?.dealId || dealParam ? `${base}/opportunity/${quote?.dealId || dealParam}` : `${base}/quotes`)} className="text-xs text-gray-500 hover:text-gray-800 inline-flex items-center gap-1 mb-2 cursor-pointer"><ArrowLeft size={13} /> {quote?.deal?.name || 'Back'}</button>
+      <button onClick={() => navigate(quote?.dealId || dealParam ? `${base}/opportunity/${quote?.dealId || dealParam}` : quote?.leadId || leadParam ? `${base}/enquiry/${quote?.leadId || leadParam}` : `${base}/quotes`)} className="text-xs text-gray-500 hover:text-gray-800 inline-flex items-center gap-1 mb-2 cursor-pointer"><ArrowLeft size={13} /> {quote?.deal?.name || 'Back'}</button>
 
       {/* Header + actions */}
       <div className="bg-white border border-gray-200 rounded p-4 mb-4 flex flex-wrap items-center gap-3">

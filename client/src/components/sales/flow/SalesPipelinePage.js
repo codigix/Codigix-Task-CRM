@@ -100,7 +100,8 @@ export default function SalesPipelinePage({ mode }) {
   const location = useLocation();
   const [tab, setTab] = useState(() => mode || (new URLSearchParams(window.location.search).get('tab') === 'leads' ? 'leads' : 'deals'));
   // The sidebar's Enquiries / Deals links switch the tab while the page is open.
-  useEffect(() => { const t = new URLSearchParams(location.search).get('tab'); if (!mode && (t === 'leads' || t === 'deals')) setTab(t); }, [location.search, mode]);
+  // Leads → Deals in the sidebar reuses this same component, so the tab must follow `mode` too.
+  useEffect(() => { const t = new URLSearchParams(location.search).get('tab'); if (mode) setTab(mode); else if (t === 'leads' || t === 'deals') setTab(t); }, [location.search, mode]);
   // ?view=list opens the table (All Enquiries / Active Deals in the sidebar); without it the page is the board.
   const [view, setView] = useState(() => (new URLSearchParams(window.location.search).get('view') === 'list' ? 'list' : 'board'));
   useEffect(() => { setView(new URLSearchParams(location.search).get('view') === 'list' ? 'list' : 'board'); }, [location.search]);

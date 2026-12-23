@@ -219,6 +219,11 @@ module.exports = function setupSalesFlowRoutes(app, pool) {
   const canQuote = (req) => isMgr(req) || /executive/i.test(String(req.user?.role || ''));
   const who = (req) => ({ id: req.user?.id || null, name: req.user?.name || 'Someone' });
   const event = async (req, { leadId = null, dealId = null, quotationId = null, invoiceId = null, companyId = null, kind, title, body = null, meta = null, at = null }) => {
+    // A quotation made against a lead (no deal) still belongs on that lead's timeline: fill in its lead/deal from the quotation when neither was given.
+    if (quotationId && !leadId && !dealId) {
+      const [[e]] = await pool.query('SELECT lead_id, deal_id FROM estimations WHERE id = ?', [quotationId]);
+      if (e) { leadId = e.lead_id || null; dealId = e.deal_id || null; }
+    }
     const u = who(req);
     await pool.query('INSERT INTO sales_events (lead_id, deal_id, quotation_id, invoice_id, company_id, kind, title, body, meta, by_id, by_name, happened_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, COALESCE(?, NOW()))',
       [leadId, dealId, quotationId, invoiceId, companyId, kind, String(title).slice(0, 300), body, meta ? JSON.stringify(meta) : null, u.id, u.name, at]);
@@ -447,10 +452,7 @@ module.exports = function setupSalesFlowRoutes(app, pool) {
     const fus = await q(`SELECT f.*, CONCAT(f.scheduled_date, ' ', f.scheduled_time) AS at FROM followups f WHERE ${conds.join(' OR ')} ORDER BY f.scheduled_date DESC, f.scheduled_time DESC`, params);
     const names = await usersById();
     const items = ev.map(e => ({ id: `e-${e.id}`, kind: e.kind, title: e.title, body: e.body, meta: parseJson(e.meta, {}), by: e.by_name, at: e.happened_at, quotationId: e.quotation_id }));
-    fus.filter(f => f.status === 'Completed').forEach(f => items.push({
-      id: `f-${f.id}`, kind: 'followup_done', title: `${f.type} completed${f.outcome ? ` · ${f.outcome}` : ''}`, body: f.remarks || f.description || '',
-      meta: { type: f.type, subject: f.subject }, by: f.assigned_to_name || names.get(Number(f.assigned_to)) || '', at: f.updated_at || f.at
-    }));
+    // Completing a follow-up already writes a 'communication' event, so it is in `items`; no separate 'followup_done' row, or the timeline shows it twice.
     items.sort((a, b) => new Date(b.at) - new Date(a.at));
     const followups = fus.map(f => ({
       id: f.id, type: f.type, subject: f.subject, notes: f.description, date: ymd(f.scheduled_date), time: String(f.scheduled_time || '').slice(0, 5),
@@ -462,6 +464,17 @@ module.exports = function setupSalesFlowRoutes(app, pool) {
   };
 
   // ── Leads ─────────────────────────────────────────────────────────────
+  // Everything the enquiry captured, normalised, so a quotation (on the lead or its deal) starts from it.
+  const quoteLeadShape = (lead) => lead ? {
+    id: lead.id, name: lead.lead_name, email: lead.email, phone: lead.phone, company: lead.company, source: lead.lead_source,
+    sourceDetail: lead.source_detail || '', referralName: lead.referral_name || '', referralContact: lead.referral_contact || '',
+    designation: lead.contact_designation || '', address: lead.address || '', city: lead.city || '', state: lead.state || '', gstin: lead.gstin || '',
+    requirement: lead.project_name || '', notes: lead.notes || '', timeline: lead.timeline || '', value: Number(lead.value) || 0,
+    services: cleanReqServices(parseJson(lead.requirement_services, []))
+  } : null;
+  // A lead's own quotations: made against the lead before it ever becomes a deal.
+  const loadLeadQuotations = async (leadId) => (await q('SELECT * FROM estimations WHERE lead_id = ? AND deal_id IS NULL AND proposal_id IS NULL ORDER BY COALESCE(quote_base, estimation_number), version DESC, id DESC', [leadId])).map(shapeQuote);
+
   app.get('/api/sales-flow/leads/:id', async (req, res) => {
     try {
       if (!needUser(req, res)) return;
@@ -473,6 +486,7 @@ module.exports = function setupSalesFlowRoutes(app, pool) {
       const t = await timeline({ leadId: lead.id });
       res.json({
         lead: { ...lead, status: lead.lead_status === 'Not Contacted' ? 'New' : lead.lead_status, owner: names.get(Number(lead.owner_id)) || '', tags: parseJson(lead.tags, lead.tags), services: cleanReqServices(parseJson(lead.requirement_services, [])) },
+        quote: quoteLeadShape(lead), quotations: await loadLeadQuotations(lead.id), decks: (await deckRows()).filter(x => Number(x.leadId) === Number(lead.id) && !x.dealId),
         deal: deal || null, timeline: t.items, followups: t.followups
       });
     } catch (e) { fail(res, e, 'Could not load the lead'); }
@@ -606,6 +620,9 @@ module.exports = function setupSalesFlowRoutes(app, pool) {
       await conn.query("UPDATE leads SET lead_status = 'Converted to Deal', converted_deal_id = ?, converted_company_id = COALESCE(converted_company_id, ?), status_changed_at = NOW(), updated_at = NOW() WHERE id = ?", [dealId, companyId, lead.id]);
       // Open follow-ups carry over to the deal.
       await conn.query("UPDATE followups SET deal_id = ?, related_type = 'Deal', related_id = ? WHERE lead_id = ? AND status IN (?)", [dealId, dealId, lead.id, OPEN_FU]);
+      // Quotations and proposals made while it was still a lead carry over to the deal.
+      await conn.query('UPDATE estimations SET deal_id = ?, client_id = COALESCE(client_id, ?) WHERE lead_id = ? AND deal_id IS NULL', [dealId, companyId, lead.id]);
+      await conn.query('UPDATE sales_proposals SET deal_id = ?, company_id = COALESCE(company_id, ?) WHERE lead_id = ? AND deal_id IS NULL', [dealId, companyId, lead.id]);
       await conn.commit();
       await event(req, { leadId: lead.id, dealId, kind: 'converted', title: `Converted to deal: ${dealName}`, meta: { stage: stageRow?.name } });
       res.status(201).json({ dealId });
@@ -1065,6 +1082,65 @@ module.exports = function setupSalesFlowRoutes(app, pool) {
       const settings = await getSettings();
       res.json({ quotation: quote, events: await quoteEvents(quote.id), approvalLimit: settings.quotation.discountApprovalPct, canApprove: isMgr(req) });
     } catch (e) { fail(res, e, 'Could not load the quotation'); }
+  });
+
+  // Manual quotation: no deal/lead. Client is typed by hand; the rest is identical to a deal quotation.
+  app.post('/api/sales-flow/quotations', async (req, res) => {
+    let conn;
+    try {
+      if (!needUser(req, res)) return;
+      await ready;
+      const settings = await getSettings();
+      const items = cleanItems(req.body?.items, settings.quotation.defaultTaxPct);
+      if (!items.length) return res.status(400).json({ error: 'Add at least one item with a name and quantity.' });
+      const data = quoteInput(req.body || {}, settings);
+      if (!data.client.name) return res.status(400).json({ error: 'Enter the client name for a manual quotation.' });
+      const problem = planProblem(data); if (problem) return res.status(400).json({ error: problem });
+      const base = await nextBase(settings.quotation.prefix);
+      conn = await pool.getConnection();
+      await conn.beginTransaction();
+      const [ins] = await conn.query(`INSERT INTO estimations (estimation_number, quote_base, version, status, currency, estimate_by, created_by_name, amount, created_at, updated_at)
+        VALUES (?, ?, 1, 'Draft', ?, ?, ?, 0, NOW(), NOW())`, [base, base, data.currency, req.user.id, req.user.name]);
+      const t = await saveQuote(conn, ins.insertId, data, items);
+      await conn.commit();
+      await event(req, { quotationId: ins.insertId, kind: 'quotation', title: `Quotation ${base} drafted (manual)`, meta: { total: t.total } });
+      res.status(201).json({ id: ins.insertId });
+    } catch (e) {
+      if (conn) await conn.rollback().catch(() => {});
+      fail(res, e, 'Could not create the quotation');
+    } finally { if (conn) conn.release(); }
+  });
+
+  // Quote a lead without converting it: the quotation is stored against the lead (deal_id NULL), so the enquiry stays on the Leads board until it is explicitly converted.
+  app.post('/api/sales-flow/leads/:id/quotations', async (req, res) => {
+    let conn;
+    try {
+      if (!needUser(req, res)) return;
+      await ready;
+      const [lead] = await q('SELECT * FROM leads WHERE id = ?', [req.params.id]);
+      if (!lead) return res.status(404).json({ error: 'Lead not found' });
+      const settings = await getSettings();
+      const items = cleanItems(req.body?.items, settings.quotation.defaultTaxPct);
+      if (!items.length) return res.status(400).json({ error: 'Add at least one item with a name and quantity.' });
+      const fallbackClient = {
+        name: lead.company || lead.lead_name, contact: lead.lead_name || '', email: lead.email || '', phone: lead.phone || '',
+        address: [lead.address, lead.city].filter(Boolean).join(', '), state: lead.state || '', gstin: lead.gstin || ''
+      };
+      const data = quoteInput(req.body || {}, settings, fallbackClient);
+      const problem = planProblem(data); if (problem) return res.status(400).json({ error: problem });
+      const base = await nextBase(settings.quotation.prefix);
+      conn = await pool.getConnection();
+      await conn.beginTransaction();
+      const [ins] = await conn.query(`INSERT INTO estimations (estimation_number, quote_base, version, client_id, lead_id, status, currency, estimate_by, created_by_name, amount, created_at, updated_at)
+        VALUES (?, ?, 1, ?, ?, 'Draft', ?, ?, ?, 0, NOW(), NOW())`, [base, base, lead.converted_company_id || null, lead.id, data.currency, req.user.id, req.user.name]);
+      const t = await saveQuote(conn, ins.insertId, data, items);
+      await conn.commit();
+      await event(req, { leadId: lead.id, quotationId: ins.insertId, kind: 'quotation', title: `Quotation ${base} drafted`, meta: { total: t.total } });
+      res.status(201).json({ id: ins.insertId });
+    } catch (e) {
+      if (conn) await conn.rollback().catch(() => {});
+      fail(res, e, 'Could not create the quotation');
+    } finally { if (conn) conn.release(); }
   });
 
   app.post('/api/sales-flow/deals/:id/quotations', async (req, res) => {
