@@ -190,25 +190,34 @@ export function FlowSteps({ steps }) {
   );
 }
 
-/** Steps for an enquiry (and the deal it becomes): enquiry -> contact -> requirement -> quotation -> sent -> negotiation -> won. */
+/** A lead's short journey ends at qualification; the deal carries quotation -> sent -> negotiation -> won. */
 export const flowStepsFor = ({ isLead, rec, timeline = [], quotations = [], decks = [], lead }) => {
-  const contacted = isLead ? timeline.some(i => i.kind === 'communication' && i.meta?.channel !== 'Note') : true;
+  const outcomes = timeline.map(i => `${i.meta?.outcome || ''} ${i.title || ''}`).join(' ').toLowerCase();
+  // A lead is only: enquiry received -> first contact -> qualified (which creates the deal). Everything after lives on the deal.
+  if (isLead) {
+    const contacted = timeline.some(i => i.kind === 'communication' && i.meta?.channel !== 'Note');
+    const interested = /interested|requirement understood|asked for quotation|price discussed/.test(outcomes);
+    const qualified = rec.status === 'Converted to Deal';
+    const steps = [
+      { label: 'Enquiry received', done: true, hint: originText(rec) || '' },
+      { label: 'First contact', done: contacted, hint: contacted ? '' : 'Call the client and log how it went' },
+      { label: 'Qualified', done: qualified, hint: qualified ? '' : interested ? 'They are interested — qualify this into a deal' : 'Qualify once they show real interest' }
+    ];
+    const cur = steps.findIndex(s => !s.done);
+    if (cur >= 0) steps[cur].current = true;
+    return steps;
+  }
   const docs = [...quotations, ...decks];
   const quoted = docs.length > 0;
-  // Follow-up / call outcomes move the strip (never the lead's status): the requirement is clear once understood or a quote is asked for; a revise request means negotiation. Being at Quotation does not qualify the lead — it is still in process.
-  const outcomes = timeline.map(i => `${i.meta?.outcome || ''} ${i.title || ''}`).join(' ').toLowerCase();
-  const askedQuote = /asked for quotation/.test(outcomes);
-  const reqUnderstood = /requirement understood/.test(outcomes);
   const reviseAsked = /revise quotation|revised quotation|negotiat/.test(outcomes);
-  const requirement = isLead ? (rec.status === 'Qualified' || rec.status === 'Converted to Deal' || quoted || reqUnderstood || askedQuote) : true;
   const sent = docs.some(d => ['Sent', 'Accepted', 'Declined'].includes(d.status) || d.sentAt) || reviseAsked;
   const revised = quotations.some(q => q.version > 1) || reviseAsked || /negotiation/i.test(rec.deal_stage || '');
-  const won = !isLead && rec.status === 'Won';
+  const won = rec.status === 'Won';
   const accepted = docs.some(d => d.status === 'Accepted');
   const steps = [
-    { label: 'Enquiry received', done: true, hint: originText(isLead ? rec : (lead || {})) || '' },
-    { label: 'First contact', done: contacted, hint: contacted ? '' : 'Call the client and log how it went' },
-    { label: 'Requirement clear', done: requirement, hint: requirement ? '' : 'Pick the services asked for, mark Qualified' },
+    { label: 'Enquiry received', done: true, hint: originText(lead || {}) || '' },
+    { label: 'First contact', done: true, hint: '' },
+    { label: 'Requirement clear', done: true, hint: '' },
     { label: 'Quotation', done: quoted, hint: quoted ? '' : 'Create the quotation from this page' },
     { label: 'Sent to client', done: sent, hint: sent ? '' : 'Approve, then email or mark as sent' },
     { label: 'Negotiation', done: accepted || won, hint: revised ? 'Revised version: send it and get the answer' : 'Revise the quotation if they ask for changes' },

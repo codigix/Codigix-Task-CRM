@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams, useLocation } from 'react-router-dom';
 import {
-  ArrowLeft, Loader2, Save, Eye, Download, Mail, MessageCircle, CheckCircle2, XCircle, Trash2, Plus, FileText, ChevronDown, ChevronRight, SendHorizontal, Receipt
+  ArrowLeft, Loader2, Save, Eye, Download, Mail, MessageCircle, CheckCircle2, XCircle, Trash2, Plus, FileText, ChevronRight, SendHorizontal, Receipt, RotateCcw
 } from 'lucide-react';
 import { api, useSalesBase, useSalesMeta, money, money2, fmtWhen, Badge, Modal, ReasonModal, inputCls, labelCls, btn, ErrorNote } from './salesShared';
 import { proposalApi, proposalPdfUrl, Loading, Card, PROPOSAL_STATUS_STYLE } from './deskShared';
@@ -22,15 +22,15 @@ const Lines = ({ value, onChange, rows = 4, placeholder = 'One point per line', 
 );
 
 function Slide({ title, hint, on, onToggle, children, defaultOpen = false, canEdit }) {
-  const [open, setOpen] = useState(defaultOpen);
+  // Native <details>: the browser opens/closes it instantly, with no React re-render of this large page.
   return (
-    <div className={`bg-white border rounded ${on === false ? 'border-gray-200 opacity-70' : 'border-gray-200'}`}>
-      <div className="px-4 py-3 flex items-center gap-2">
-        <button onClick={() => setOpen(o => !o)} className="flex items-center gap-1.5 text-[13px] font-semibold cursor-pointer text-left flex-1 min-w-0">{open ? <ChevronDown size={14} /> : <ChevronRight size={14} />}<span className="truncate">{title}</span>{hint && <span className="text-[11.5px] text-gray-500 font-normal truncate">· {hint}</span>}</button>
-        {onToggle && <label className="text-[11.5px] text-gray-600 inline-flex items-center gap-1.5 cursor-pointer shrink-0"><input type="checkbox" disabled={!canEdit} checked={on !== false} onChange={e => onToggle(e.target.checked)} /> In the deck</label>}
-      </div>
-      {open && <div className="px-4 pb-4 pt-1 border-t border-gray-100 space-y-3">{children}</div>}
-    </div>
+    <details open={defaultOpen} className={`bg-white border rounded group ${on === false ? 'border-gray-200 opacity-70' : 'border-gray-200'}`}>
+      <summary className="px-4 py-3 flex items-center gap-2 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+        <span className="flex items-center gap-1.5 text-[13px] font-semibold text-left flex-1 min-w-0"><ChevronRight size={14} className="transition-transform group-open:rotate-90 shrink-0" /><span className="truncate">{title}</span>{hint && <span className="text-[11.5px] text-gray-500 font-normal truncate">· {hint}</span>}</span>
+        {onToggle && <label onClick={e => e.stopPropagation()} className="text-[11.5px] text-gray-600 inline-flex items-center gap-1.5 cursor-pointer shrink-0"><input type="checkbox" disabled={!canEdit} checked={on !== false} onChange={e => onToggle(e.target.checked)} /> In the deck</label>}
+      </summary>
+      <div className="px-4 pb-4 pt-1 border-t border-gray-100 space-y-3">{children}</div>
+    </details>
   );
 }
 
@@ -318,7 +318,9 @@ export default function ProposalBuilderPage() {
   const [modal, setModal] = useState(null);
   const [notice, setNotice] = useState('');
   // A deck the New-quotation dialog just created: it must leave no row unless the user saves it.
-  const fresh = !!useLocation().state?.fresh;
+  const navState = useLocation().state || {};
+  const fresh = !!navState.fresh;
+  const cameFromDeal = !!navState.fromDeal; // opened from the deal page -> offer "Back to deal" instead of "Proposals"
   const savedOnce = useRef(false);
   const delTimer = useRef(null);
   useEffect(() => {
@@ -394,13 +396,17 @@ export default function ProposalBuilderPage() {
   const disabled = !!locked;
   const optionsTotals = p.options;
   const sendable = ['Draft', 'Sent'].includes(p.status);
+  // Revise: once the client has seen it, make a new editable version (keeps this one in history).
+  const revisable = ['Sent', 'Declined', 'Accepted'].includes(p.status);
 
   return (
     <div className="p-5 bg-[#F8FAFC] min-h-screen font-sans text-gray-900">
-      <button onClick={() => navigate(`${base}/proposals`)} className="text-xs text-gray-500 hover:text-gray-800 inline-flex items-center gap-1 mb-2 cursor-pointer"><ArrowLeft size={13} /> Proposals</button>
+      {data.deal && cameFromDeal
+        ? <button onClick={() => navigate(`${base}/opportunity/${data.deal.id}`)} className="text-xs text-gray-500 hover:text-gray-800 inline-flex items-center gap-1 mb-2 cursor-pointer"><ArrowLeft size={13} /> Back to deal</button>
+        : <button onClick={() => navigate(`${base}/proposals`)} className="text-xs text-gray-500 hover:text-gray-800 inline-flex items-center gap-1 mb-2 cursor-pointer"><ArrowLeft size={13} /> Proposals</button>}
       <div className="bg-white border border-gray-200 rounded p-4 mb-4 flex flex-wrap items-center gap-3">
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2"><h1 className="text-[18px] font-semibold">{p.number}</h1><Badge text={p.status} tone={PROPOSAL_STATUS_STYLE[p.status]} /><Badge text={p.kind === 'marketing' ? 'Digital marketing' : 'Software / IT'} tone="bg-indigo-50 text-indigo-800 ring-indigo-200" />{dirty && <span className="text-[11px] text-orange-700">Unsaved changes</span>}{notice && <span className="text-[11px] text-emerald-700">{notice}</span>}</div>
+          <div className="flex flex-wrap items-center gap-2"><h1 className="text-[18px] font-semibold">{p.number}</h1><Badge text={p.status} tone={PROPOSAL_STATUS_STYLE[p.status]} />{p.version > 1 && <Badge text={`v${p.version}`} tone="bg-violet-50 text-violet-800 ring-violet-200" />}<Badge text={p.kind === 'marketing' ? 'Digital marketing' : 'Software / IT'} tone="bg-indigo-50 text-indigo-800 ring-indigo-200" />{dirty && <span className="text-[11px] text-orange-700">Unsaved changes</span>}{notice && <span className="text-[11px] text-emerald-700">{notice}</span>}</div>
           <input disabled={disabled} value={title} onChange={e => { setTitle(e.target.value); setDirty(true); }} className="mt-1 w-full max-w-xl text-[13px] border-b border-transparent hover:border-gray-300 focus:border-blue-500 outline-none bg-transparent" placeholder="Proposal title" />
           <div className="text-[12px] text-gray-500">{p.client}{data.deal && <> · <button onClick={() => navigate(`${base}/opportunity/${data.deal.id}`)} className="text-blue-700 hover:underline cursor-pointer">{data.deal.name}</button></>}{p.sentAt && ` · Sent ${fmtWhen(p.sentAt)}${p.sentTo ? ` to ${p.sentTo}` : ''}`}</div>
         </div>
@@ -408,7 +414,9 @@ export default function ProposalBuilderPage() {
           {!disabled && <button onClick={save} disabled={!!busy} className={btn.ghost}>{busy === 'save' ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />} Save</button>}
           <button onClick={() => preview(false)} disabled={!!busy} className={btn.ghost}><Eye size={13} /> Preview deck</button>
           <button onClick={() => preview(true)} disabled={!!busy} className={btn.ghost}><Download size={13} /> PDF</button>
-          {sendable && <><button onClick={async () => { if (await ensureSaved()) setModal('send'); }} className={btn.blue}><Mail size={13} /> Email to client</button><button onClick={async () => { if (await ensureSaved()) setModal('marksent'); }} className={btn.ghost}><MessageCircle size={13} /> Mark as sent</button></>}
+          {p.status === 'Draft' && <><button onClick={async () => { if (await ensureSaved()) setModal('send'); }} className={btn.blue}><Mail size={13} /> Email to client</button><button onClick={async () => { if (await ensureSaved()) setModal('marksent'); }} className={btn.ghost}><MessageCircle size={13} /> Mark as sent</button></>}
+          {p.status === 'Sent' && <button onClick={async () => { if (await ensureSaved()) setModal('send'); }} className={btn.ghost}><Mail size={13} /> Re-send</button>}
+          {revisable && <button onClick={() => setModal('revise')} className={btn.ghost}><RotateCcw size={13} /> Revise</button>}
         </div>
       </div>
       <ErrorNote text={error} />
@@ -526,11 +534,13 @@ export default function ProposalBuilderPage() {
             </div>
           </Card>
 
+          {data.versions && data.versions.length > 1 && <Card title="Versions"><ul className="space-y-1.5">{data.versions.slice().reverse().map(v => <li key={v.id}><button onClick={() => navigate(`${base}/proposal/${v.id}`, { state: cameFromDeal ? { fromDeal: data.deal?.id || true } : undefined })} className={`w-full text-left text-[12px] flex flex-wrap items-center gap-1.5 cursor-pointer ${v.id === p.id ? 'font-semibold text-gray-900' : 'text-gray-600 hover:text-gray-900'}`}><span>v{v.version}</span><Badge text={v.status} tone={PROPOSAL_STATUS_STYLE[v.status]} />{v.revisionNote && <span className="truncate text-gray-500">“{v.revisionNote}”</span>}</button></li>)}</ul></Card>}
+
           {data.events.length > 0 && <Card title="History"><ul className="space-y-2">{data.events.map(e => <li key={e.id} className="text-[12px]"><div className="text-gray-800">{e.title}</div><div className="text-[11px] text-gray-500">{fmtWhen(e.at)} · {e.by}</div></li>)}</ul></Card>}
         </div>
       </div>
 
-      {modal === 'send' && <SendModal proposal={p} onClose={() => setModal(null)} onDone={() => { setModal(null); load(); }} />}
+      {modal === 'send' && <SendModal proposal={p} onClose={() => setModal(null)} onDone={() => { setModal(null); if (data.deal?.id) navigate(`${base}/opportunity/${data.deal.id}`); else load(); }} />}
       {modal === 'marksent' && (
         <Modal title="Mark as sent" onClose={() => setModal(null)} width="max-w-sm">
           <p className="text-[12px] text-gray-600 mb-3">Shared the PDF another way? Download it, send it, then record how.</p>
@@ -539,6 +549,7 @@ export default function ProposalBuilderPage() {
       )}
       {modal === 'accept' && <AcceptModal multi={p.kind === 'marketing'} options={p.kind === 'marketing' ? p.options : c.options} onClose={() => setModal(null)} onConfirm={async (option) => { await proposalApi(`/${id}/respond`, { method: 'POST', body: p.kind === 'marketing' ? { accepted: true, variants: option } : { accepted: true, option } }); setModal(null); load(); }} />}
       {modal === 'decline' && <ReasonModal title="Client declined" reasonLabel="Why?" presets={['Price too high', 'Chose another vendor', 'Scope changed', 'Postponed']} confirmText="Save" tone="danger" onClose={() => setModal(null)} onConfirm={async ({ reason }) => { await proposalApi(`/${id}/respond`, { method: 'POST', body: { accepted: false, reason } }); setModal(null); load(); }} />}
+      {modal === 'revise' && <ReasonModal title={`Revise ${p.base} (v${p.version} → v${p.version + 1})`} reasonLabel="What changes in this revision?" presets={['Price revised after negotiation', 'Scope changed by client', 'Added services', 'Removed services', 'Timeline changed']} confirmText="Create new version" onClose={() => setModal(null)} onConfirm={async ({ reason }) => { const r = await proposalApi(`/${id}/revise`, { method: 'POST', body: { note: reason } }); setModal(null); navigate(`${base}/proposal/${r.id}`, { state: cameFromDeal ? { fromDeal: data.deal?.id || true } : undefined }); }} />}
     </div>
   );
 }

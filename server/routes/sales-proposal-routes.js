@@ -97,6 +97,10 @@ module.exports = function setupSalesProposalRoutes(app, pool) {
   const flow = app.locals.salesFlow;
   const { ready, getSettings, event, notify, usersById, isMgr, needUser, fail, ymd, fill, monthName } = flow;
 
+  const addCol = async (col, def) => {
+    const [[has]] = await pool.query('SELECT COUNT(*) n FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?', ['sales_proposals', col]);
+    if (!has.n) await pool.query(`ALTER TABLE sales_proposals ADD COLUMN \`${col}\` ${def}`);
+  };
   const schema = (async () => {
     await ready;
     await pool.query(`CREATE TABLE IF NOT EXISTS sales_proposals (
@@ -106,6 +110,11 @@ module.exports = function setupSalesProposalRoutes(app, pool) {
       created_by INT NULL, created_by_name VARCHAR(120) NULL, created_at DATETIME DEFAULT CURRENT_TIMESTAMP, updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
       UNIQUE KEY uq_sprop_number (proposal_number), KEY idx_sprop_deal (deal_id), KEY idx_sprop_company (company_id)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
+    // Versioned revisions: a proposal keeps a base number and version; a revision points to its parent and notes what changed.
+    await addCol('quote_base', 'VARCHAR(40) NULL');
+    await addCol('version', 'INT NOT NULL DEFAULT 1');
+    await addCol('parent_id', 'INT NULL');
+    await addCol('revision_note', 'VARCHAR(500) NULL');
   })().catch(e => console.error('sales proposals schema:', e.message));
   const route = (method, path, msg, fn) => app[method](`/api/sales-proposals${path}`, async (req, res) => {
     try { if (!needUser(req, res)) return; await schema; await fn(req, res); } catch (e) { fail(res, e, msg); }
@@ -127,7 +136,8 @@ module.exports = function setupSalesProposalRoutes(app, pool) {
     else { const co = priced.find(o => o.key === p.chosen_option); total = co ? co.totals.total : (totals.length ? Math.max(...totals) : 0); }
     return {
       total, ownerId: p.assignee_id || p.created_by || null, createdById: p.created_by || null, dealName: p.deal_name || '',
-      id: p.id, number: p.proposal_number, kind: p.kind, title: p.title, status: p.status, dealId: p.deal_id, companyId: p.company_id, leadId: p.lead_id,
+      id: p.id, number: p.proposal_number, base: p.quote_base || p.proposal_number, version: p.version || 1, parentId: p.parent_id || null, revisionNote: p.revision_note || null,
+      kind: p.kind, title: p.title, status: p.status, dealId: p.deal_id, companyId: p.company_id, leadId: p.lead_id,
       client: client.name, clientEmail: client.email, chosenOption: p.chosen_option, quotationId: p.quotation_id, sentAt: p.sent_at, sentTo: p.sent_to, respondedAt: p.responded_at, declineReason: p.decline_reason,
       createdBy: p.created_by_name, createdAt: p.created_at, updatedAt: p.updated_at, content,
       options: mk ? mk.options : priced.map(o => ({ key: o.key, name: o.name, ...o.totals })), minTotal: totals.length ? Math.min(...totals) : 0, maxTotal: mk ? mk.packageTotal : (totals.length ? Math.max(...totals) : 0)
@@ -231,10 +241,13 @@ module.exports = function setupSalesProposalRoutes(app, pool) {
     const p = await load(req.params.id);
     if (!p) return res.status(404).json({ error: 'Proposal not found' });
     const settings = await getSettings();
-    const events = (await q('SELECT * FROM sales_events WHERE kind = ? AND (deal_id <=> ? OR lead_id <=> ?) AND title LIKE ? ORDER BY happened_at DESC, id DESC', ['proposal', p.deal_id, p.lead_id, `%${p.proposal_number}%`]))
+    const base = p.quote_base || p.proposal_number;
+    const events = (await q("SELECT * FROM sales_events WHERE kind IN ('proposal','communication') AND (deal_id <=> ? OR lead_id <=> ?) AND title LIKE ? ORDER BY happened_at DESC, id DESC", [p.deal_id, p.lead_id, `%${base}%`]))
       .map(e => ({ id: e.id, title: e.title, body: e.body, by: e.by_name, at: e.happened_at }));
+    const versions = (await q('SELECT id, proposal_number, version, status, revision_note, created_at FROM sales_proposals WHERE COALESCE(quote_base, proposal_number) = ? ORDER BY version', [base]))
+      .map(v => ({ id: v.id, number: v.proposal_number, version: v.version, status: v.status, revisionNote: v.revision_note, createdAt: v.created_at }));
     const [deal] = p.deal_id ? await q('SELECT id, deal_name, deal_stage FROM deals WHERE id = ?', [p.deal_id]) : [];
-    res.json({ proposal: await shape(p), proposalSettings: settings.proposal, deal: deal ? { id: deal.id, name: deal.deal_name, stage: deal.deal_stage } : null, events });
+    res.json({ proposal: await shape(p), proposalSettings: settings.proposal, deal: deal ? { id: deal.id, name: deal.deal_name, stage: deal.deal_stage } : null, events, versions });
   });
 
   route('put', '/:id', 'Could not save the proposal', async (req, res) => {
@@ -309,6 +322,42 @@ module.exports = function setupSalesProposalRoutes(app, pool) {
     await markSent(req, p, to.join(', '));
     await event(req, { leadId: p.lead_id, dealId: p.deal_id, companyId: p.company_id, kind: 'communication', title: `Email to client · Proposal ${p.proposal_number} sent`, body: `To: ${to.join(', ')}\nSubject: ${subject}`, meta: { channel: 'Email', direction: 'out' } });
     res.json({ ok: true });
+  });
+  // Revise: a new editable version (Draft) copied from this one; the old version is kept as "Revised" in history.
+  route('post', '/:id/revise', 'Could not create the revision', async (req, res) => {
+    const p = await load(req.params.id);
+    if (!p) return res.status(404).json({ error: 'Proposal not found' });
+    if (!['Sent', 'Declined', 'Accepted'].includes(p.status)) return res.status(400).json({ error: 'Edit the draft instead; revise once the proposal has been sent.' });
+    const note = str(req.body?.note, 500);
+    if (!note) return res.status(400).json({ error: 'Say what changes in this revision.' });
+    const base = p.quote_base || p.proposal_number;
+    const [[mx]] = await pool.query('SELECT MAX(version) v FROM sales_proposals WHERE COALESCE(quote_base, proposal_number) = ?', [base]);
+    const version = (Number(mx?.v) || Number(p.version) || 1) + 1;
+    const conn = await pool.getConnection();
+    try {
+      await conn.beginTransaction();
+      const [ins] = await conn.query(
+        `INSERT INTO sales_proposals (proposal_number, quote_base, version, parent_id, kind, title, status, deal_id, company_id, lead_id, content, revision_note, created_by, created_by_name)
+         VALUES (?, ?, ?, ?, ?, ?, 'Draft', ?, ?, ?, ?, ?, ?, ?)`,
+        [`${base}-v${version}`, base, version, p.id, p.kind, p.title, p.deal_id, p.company_id, p.lead_id, JSON.stringify(parseJson(p.content, {})), note, p.created_by || req.user.id, p.created_by_name || req.user.name]);
+      await conn.query("UPDATE sales_proposals SET quote_base = COALESCE(quote_base, proposal_number), status = 'Revised', updated_at = NOW() WHERE id = ?", [p.id]);
+      await conn.commit();
+      await event(req, { leadId: p.lead_id, dealId: p.deal_id, companyId: p.company_id, kind: 'proposal', title: `Revision v${version} started · Proposal ${base}`, body: note });
+      // Revising after the client has seen it means the deal is in negotiation.
+      if (p.deal_id && p.sent_at) {
+        const [neg] = await q("SELECT id, name, probability, position FROM pipeline_stages WHERE LOWER(name) = 'negotiation'");
+        const [d] = await q('SELECT pipeline_stage_id FROM deals WHERE id = ?', [p.deal_id]);
+        const [cur] = d?.pipeline_stage_id ? await q('SELECT position FROM pipeline_stages WHERE id = ?', [d.pipeline_stage_id]) : [];
+        if (neg && (!cur || cur.position < neg.position)) {
+          await pool.query("UPDATE deals SET deal_stage = ?, pipeline_stage_id = ?, probability = ?, updated_at = NOW() WHERE id = ? AND status NOT IN ('Won','Lost')", [neg.name, neg.id, neg.probability, p.deal_id]);
+          await event(req, { dealId: p.deal_id, kind: 'stage', title: `Stage → ${neg.name} (proposal revised)` });
+        }
+      }
+      res.status(201).json({ id: ins.insertId });
+    } catch (err) {
+      await conn.rollback().catch(() => {});
+      throw err;
+    } finally { conn.release(); }
   });
   // One document: accepting the quotation (deck) sets up what billing needs. That is a hidden, already accepted
   // GST quotation (monthly months or payment milestones) behind this one; people only ever see this document.

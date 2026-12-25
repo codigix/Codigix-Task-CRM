@@ -185,5 +185,5 @@ export const proposalApi = async (path, opts = {}) => {
 };
 export const proposalPdfUrl = (id, download) => `${API_BASE_URL}/sales-proposals/${id}/pdf${download ? '?download=1' : ''}`;
 export const PROPOSAL_STATUS_STYLE = {
-  Draft: 'bg-gray-100 text-gray-700 ring-gray-300', Sent: ' text-blue-800 ring-blue-200', Accepted: ' text-emerald-800 ring-emerald-200', Declined: 'bg-red-50 text-red-700 ring-red-200'
+  Draft: 'bg-gray-100 text-gray-700 ring-gray-300', Sent: ' text-blue-800 ring-blue-200', Accepted: ' text-emerald-800 ring-emerald-200', Declined: 'bg-red-50 text-red-700 ring-red-200', Revised: 'bg-amber-50 text-amber-700 ring-amber-200'
 };

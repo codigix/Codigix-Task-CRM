@@ -611,6 +611,7 @@ module.exports = function setupSalesFlowRoutes(app, pool) {
         [lead.address || null, lead.city || null, lead.state || null, lead.gstin || null, lead.email || null, lead.phone || null, companyId]);
       }
       const [[first]] = await conn.query("SELECT id, name, probability FROM pipeline_stages WHERE COALESCE(status, 'Active') = 'Active' ORDER BY position, id LIMIT 1");
+      // A newly qualified lead enters the deal pipeline at its first stage, then moves forward as it is quoted and negotiated.
       const stageRow = b.stage ? (await conn.query('SELECT id, name, probability FROM pipeline_stages WHERE name = ?', [b.stage]))[0][0] : first;
       const [ins] = await conn.query(`INSERT INTO deals (deal_name, description, deal_value, currency, status, company_id, deal_stage, pipeline_stage_id, probability,
           assignee_id, expected_close_date, source, priority, lead_id, created_at, updated_at) VALUES (?, ?, ?, ?, 'Open', ?, ?, ?, ?, ?, ?, ?, 'Medium', ?, NOW(), NOW())`,
@@ -677,6 +678,8 @@ module.exports = function setupSalesFlowRoutes(app, pool) {
           requirement: lead.project_name || '', notes: lead.notes || '', timeline: lead.timeline || '', value: Number(lead.value) || 0,
           services: cleanReqServices(parseJson(lead.requirement_services, []))
         } : null,
+        // Raw enquiry row (services cleaned) so the deal page can show the same "Enquiry details" card as the lead page.
+        enquiry: lead ? { ...lead, services: cleanReqServices(parseJson(lead.requirement_services, [])) } : null,
         stages: await stages(), quotations: await loadQuotations(deal.id), decks: (await deckRows()).filter(x => Number(x.dealId) === Number(deal.id)), timeline: t.items, followups: t.followups
       });
     } catch (e) { fail(res, e, 'Could not load the deal'); }
